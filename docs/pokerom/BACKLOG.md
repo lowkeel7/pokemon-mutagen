@@ -120,7 +120,7 @@ P4 deep redesigns + content. Nothing deep lands before P2 (it multiplies merge c
 | DP-08 | Homestead | M | secret base / room decoration | design |
 | DP-09 | Daemon helper spirits, spirit core | C | story + system | design |
 | DP-10 | Evolution crosses / devolution, taxonomy-based trees | L | custom evolution methods | design |
-| DP-11 | More Eevee evolutions, new species | C | needs artists (no AI art) | design |
+| DP-11 | More Eevee evolutions, new species | C | needs art (AI art allowed since 2026-11-10, marked in PROVENANCE) | design |
 | DP-12 | Wearable items on sprites (toggleable) | C | sprite layers, space | design |
 | DP-13 | Limb loss in scenario battles, regrown by mutant Pokérus | C | forms + story | design |
 | DP-14 | Story: main lines across 3 time periods, Bill's lab time travel | C | maps reused with era palettes | design |

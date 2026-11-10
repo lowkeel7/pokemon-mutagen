@@ -20,9 +20,10 @@ this file is the working notes.
   (no arguments) rather than editing a PNG or SVG; it also writes `docs/theme/favicon.*`. The
   fonts come from `tools/brand/fonts.py` (pinned google/fonts commit, SHA-256 checked, Latin
   subsets); rerun it only to change the subset or the families, and add a PROVENANCE row.
-- **No generated imagery, ever.** The wordmark is the title banner's pixels, the sprites are the
-  game's, the mark and layouts are squares placed by code. A new letter in the banner font needs a
-  line in the README's AI disclosure.
+- **Generated imagery is allowed** (the owner, 2026-11-10: AI art may fill gaps in the art), though the
+  brand as built has none: the wordmark is the title banner's pixels, the sprites are the game's, the
+  mark and layouts are squares placed by code. Any AI-made piece, a new letter in the banner font
+  included, gets a PROVENANCE row saying so and a line in the README's AI disclosure.
 - **The site** is the mdbook in `docs/` (`cd docs && mdbook build`, mdbook 0.5.4 locally and in
   `.github/workflows/docs.yml`; keep the two equal). The theme is only `additional-css`/`js` in
   `docs/book.toml` plus `docs/theme/head.hbs` and the favicons: no `index.hbs` override, so mdbook

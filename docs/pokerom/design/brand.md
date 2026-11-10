@@ -131,5 +131,7 @@ are rows in [PROVENANCE.md](../PROVENANCE.md).
 ## Don'ts
 
 - No Nintendo marks in the brand assets: the Pokémon logotype stays on the in-game title screen only.
-- No generated images, anywhere. New letters in the banner font need a line in the README's disclosure.
+- Generated images are allowed since 2026-11-10 (the owner: AI art may fill gaps), though the brand has
+  none. Any AI-made piece, new letters in the banner font included, needs a PROVENANCE row saying so and
+  a line in the README's disclosure.
 - No second accent on an element, no gradients, no smoothed sprites, no wordmark in the strain colour.

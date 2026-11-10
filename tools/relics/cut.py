@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""The species parts' art (BACKLOG SG-09), cut from the donors' own sprites. No drawing, ever.
+"""The species parts' art (BACKLOG SG-09), cut from the donors' own sprites; the cuts are never drawn
+over. Where the game has no pixels for a part (often its back), drawn art may fill the gap: the owner
+allows AI-made art (2026-11-10), each piece marked AI-made in docs/pokerom/PROVENANCE.md.
 
     tools/relics/cut.py                 # writes graphics/relics/<part>.png and graphics/items/icons/<part>.png
     tools/relics/cut.py --palettes OUT  # the donors' 16 colours with their indices, to write the keep lists

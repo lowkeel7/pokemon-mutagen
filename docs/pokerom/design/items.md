@@ -292,4 +292,7 @@ the Starmie Gem's effect, now that nothing is consumed; whether "Feathers" meant
 the Sunflora part, which is its petals (SUNFLORA PETALS: the sprite has no seeds), or another name; the
 Shedinja shell as its two wing-shards (the whole shell is wider than a part's 32-pixel cell); the
 parts' art as a whole, which the owner finds poor (2026-11-09): the page is marked work in progress until
-it is redone.
+it is redone. The rework runs through the parts fitting room (`tools/relics/fitroom.py`, a phone page):
+the owner places and turns each part on every Pokémon, sets each one's body, picks how each part looks
+from behind and leaves notes; AI-made art may fill the gaps where the game has no pixels, such as a
+back the donor never shows (the owner, 2026-11-10), each piece marked in PROVENANCE.md.
