@@ -229,6 +229,9 @@ button { cursor: pointer; }
 .pad-side { display: grid; gap: 8px; flex: 1; min-width: 150px; }
 .btn[aria-pressed="true"] { border-color: var(--warn); color: var(--warn); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.turn-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.turn-row .btn { min-width: 60px; }
+.turn-val { min-width: 52px; text-align: center; font: 400 12px/1 var(--pixel); color: var(--accent); font-variant-numeric: tabular-nums; }
 textarea { width: 100%; min-height: 88px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); resize: vertical; line-height: 1.45; }
 .fitbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
@@ -254,9 +257,9 @@ textarea { width: 100%; min-height: 88px; padding: 10px 12px; border: 1px solid 
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
 .g { display: grid; gap: 4px; justify-items: center; padding: 6px 0 8px; border: 1px solid var(--line); border-radius: 10px; background: transparent; content-visibility: auto; contain-intrinsic-size: auto 160px; }
 .g-art { position: relative; width: 128px; height: 128px; overflow: hidden; border-radius: 6px; background: var(--stage); }
-.g-art img { position: absolute; display: block; }
+.g-art img, .g-art canvas { position: absolute; display: block; }
 .g-art .m { left: 0; top: 0; width: 128px; height: 128px; z-index: 1; }
-.g-art .p { width: 64px; height: 64px; z-index: 2; }
+.g-art .p { z-index: 2; }
 .g-art .p.behind { z-index: 0; }
 .g-art .p.hidden { opacity: .25; }
 .g-name { font-size: 10px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
@@ -344,14 +347,116 @@ function hookOf(p, v, kind) {
   return h ? h.slice() : hookDefault(p, slotOf(p), kind);
 }
 function pairOf(m, p) { const e = edits.mons[m.k]; return (e && e.pairs && e.pairs[p.k]) || {}; }
+const norm = a => { a = ((a % 360) + 360) % 360; return a > 180 ? a - 360 : a; };
+function lookOf(p) { return (edits.parts[p.k] || {}).look || 'game'; }
+// A turn, in degrees clockwise, adds up the same three ways a move does: the Pokemon's spot, the part, the pair.
+function turnOf(m, v, p, slot) {
+  const me = edits.mons[m.k], pe = edits.parts[p.k], pr = pairOf(m, p);
+  return norm(((me && me.turn && me.turn[v] && me.turn[v][slot]) || 0) + ((pe && pe.turn && pe.turn[v]) || 0) + ((pr.turn && pr.turn[v]) || 0));
+}
 function placeOf(m, v, p) {
   const slot = slotOf(p), kind = kindFor(m, slot);
   const s = spotOf(m, v, slot), h = hookOf(p, v, kind), pr = pairOf(m, p), o = pr[v] || [0, 0];
-  return { x: s[0] - h[0] + o[0], y: s[1] - h[1] + o[1], behind: slot === 'BACK' && v === 'f', hidden: !!pr.hide, slot, kind };
+  const ang = turnOf(m, v, p, slot), look = v === 'b' ? lookOf(p) : 'game';
+  const pl = { behind: slot === 'BACK' && v === 'f', hidden: !!pr.hide, gone: look === 'hidden', slot, kind, ang, look };
+  if (!ang) return Object.assign(pl, { x: s[0] - h[0] + o[0], y: s[1] - h[1] + o[1], size: 32 });
+  // The GBA turns a sprite about its middle in a 64x64 box; the box shifts so the hook stays on the spot.
+  const t = ang * Math.PI / 180, dx = h[0] - 16, dy = h[1] - 16;
+  const ox = Math.round(Math.cos(t) * dx - Math.sin(t) * dy), oy = Math.round(Math.sin(t) * dx + Math.cos(t) * dy);
+  return Object.assign(pl, { x: s[0] + o[0] - ox - 32, y: s[1] + o[1] - oy - 32, size: 64 });
+}
+
+// ---- a part's pixels come from the data, never read back from a canvas (some browsers blur readback on purpose) ----
+const pxCache = new Map();
+function pixelsOf(p, v) {
+  const key = p.k + '|' + v;
+  let d = pxCache.get(key);
+  if (!d) {
+    const hex = p.px[v];
+    d = new Uint8ClampedArray(hex.length * 4);
+    for (let i = 0; i < hex.length; i++) {
+      const c = parseInt(hex[i], 16);
+      if (!c) continue;
+      const rgb = p.pal[c];
+      d[i * 4] = rgb[0]; d[i * 4 + 1] = rgb[1]; d[i * 4 + 2] = rgb[2]; d[i * 4 + 3] = 255;
+    }
+    pxCache.set(key, d);
+  }
+  return d;
+}
+function mirrorPixels(d, n) {
+  const o = new Uint8ClampedArray(d.length);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const a = (y * n + x) * 4, b = (y * n + n - 1 - x) * 4;
+    o[b] = d[a]; o[b + 1] = d[a + 1]; o[b + 2] = d[a + 2]; o[b + 3] = d[a + 3];
+  }
+  return o;
+}
+// A plain back: the part's outline in its darkest colour, the inside in its commonest other colour. Its own colours, nothing drawn.
+function plainPixels(d, n) {
+  const counts = new Map();
+  let dark = 0, darkL = Infinity;
+  for (let i = 0; i < n * n; i++) {
+    if (!d[i * 4 + 3]) continue;
+    const k = (d[i * 4] << 16) | (d[i * 4 + 1] << 8) | d[i * 4 + 2];
+    counts.set(k, (counts.get(k) || 0) + 1);
+    const L = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+    if (L < darkL) { darkL = L; dark = k; }
+  }
+  let fill = dark, most = -1;
+  for (const [k, c] of counts) if (k !== dark && c > most) { most = c; fill = k; }
+  const o = new Uint8ClampedArray(d.length);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const i = y * n + x;
+    if (!d[i * 4 + 3]) continue;
+    const edge = x === 0 || y === 0 || x === n - 1 || y === n - 1 || !d[(i - 1) * 4 + 3] || !d[(i + 1) * 4 + 3] || !d[(i - n) * 4 + 3] || !d[(i + n) * 4 + 3];
+    const k = edge ? dark : fill;
+    o[i * 4] = (k >> 16) & 255; o[i * 4 + 1] = (k >> 8) & 255; o[i * 4 + 2] = k & 255; o[i * 4 + 3] = 255;
+  }
+  return o;
+}
+// The GBA's affine sprite: a double-size 64x64 box whose pixels read the 32x32 cell through an 8.8 fixed-point matrix, nearest pixel.
+function rotatePixels(d, deg) {
+  const o = new Uint8ClampedArray(64 * 64 * 4), t = deg * Math.PI / 180;
+  const pa = Math.round(Math.cos(t) * 256), pb = Math.round(Math.sin(t) * 256), pc = -pb, pd = pa;
+  for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
+    const dx = x - 32, dy = y - 32;
+    const tx = (pa * dx + pb * dy + 4096) >> 8, ty = (pc * dx + pd * dy + 4096) >> 8;
+    if (tx < 0 || ty < 0 || tx > 31 || ty > 31) continue;
+    const a = (ty * 32 + tx) * 4;
+    if (!d[a + 3]) continue;
+    const b = (y * 64 + x) * 4;
+    o[b] = d[a]; o[b + 1] = d[a + 1]; o[b + 2] = d[a + 2]; o[b + 3] = 255;
+  }
+  return o;
+}
+function cellPixels(p, v, look) {
+  if (v === 'f' || look === 'game') return pixelsOf(p, v);
+  if (look === 'hidden') return null;
+  const m = mirrorPixels(pixelsOf(p, 'f'), 32);
+  return look === 'plain' ? plainPixels(m, 32) : m;
+}
+const partCanvases = new Map();
+function partCanvas(p, v, look, ang) {
+  const key = [p.k, v, look, ang].join('|');
+  let c = partCanvases.get(key);
+  if (c) return c;
+  let d = cellPixels(p, v, look);
+  if (!d) return null;
+  let n = 32;
+  if (ang) { d = rotatePixels(d, ang); n = 64; }
+  c = document.createElement('canvas');
+  c.width = c.height = n;
+  const x = c.getContext('2d'), id = x.createImageData(n, n);
+  id.data.set(d);
+  x.putImageData(id, 0, 0);
+  if (partCanvases.size > 800) partCanvases.clear();
+  partCanvases.set(key, c);
+  return c;
 }
 function monEdit(k) { return edits.mons[k] || (edits.mons[k] = {}); }
 function partEdit(k) { return edits.parts[k] || (edits.parts[k] = {}); }
-function isChanged(m) { const e = edits.mons[m.k]; return !!(e && ((e.pts && Object.keys(e.pts).length) || (e.pairs && Object.keys(e.pairs).length) || (e.plan && Object.keys(e.plan).length))); }
+function isChanged(m) { const e = edits.mons[m.k]; return !!(e && ['pts', 'pairs', 'plan', 'turn'].some(f => e[f] && Object.keys(e[f]).length)); }
 function hasNote(e) { return !!(e && e.note && e.note.trim()); }
 function prune(o) {  // drop empty objects so a reset leaves nothing behind
   for (const k of Object.keys(o)) {
@@ -583,7 +688,7 @@ function renderList() {
         const e = edits.parts[p.k];
         return `<button class="row" data-open-part="${p.k}"><span class="thumb icon"><img class="px" src="${p.i}" alt="" width="48" height="48" loading="lazy"></span>
           <span class="row-main"><span class="row-title"><span>${esc(p.n)}</span></span><span class="row-sub">From ${esc(p.donor)} · lends ${esc(p.lends)} · ${esc(p.does)}</span></span>
-          <span class="pills">${hasNote(e) ? '<span class="pill note">Note</span>' : ''}${e && (e.hook || e.hat) ? '<span class="pill">Moved</span>' : ''}</span></button>`;
+          <span class="pills">${hasNote(e) ? '<span class="pill note">Note</span>' : ''}${e && (e.hook || e.hat || e.turn || e.look) ? '<span class="pill">Changed</span>' : ''}</span></button>`;
       }).join('');
     }).join('');
     return;
@@ -676,7 +781,7 @@ function moveHtml(m, p) {
   if (!p) return `<span class="h2">Try a part on</span><p class="hint">Pick a part above to see it on ${esc(m.n)}.</p>`;
   const pl = placeOf(m, ui.view, p);
   return `<div class="picked"><strong>${esc(p.n)}</strong><span class="hint">from ${esc(p.donor)} · worn on the ${SLOT_WORD[pl.slot]}${pl.kind === 'hat' ? ' · as a hat here' : ''}</span></div>
-    <span class="h2">Dragging moves</span>
+    <span class="h2">Moving and turning changes</span>
     <div class="scopes" role="radiogroup" aria-label="Dragging moves">${scopeLabels(m, p).map(([k, l, why]) =>
       `<button class="scope" role="radio" aria-checked="${ui.scope === k}" data-scope="${k}"><span class="sc-label">${esc(l)}</span><span class="sc-why">${esc(why)}</span></button>`).join('')}</div>
     <div class="nudge-row">
@@ -691,7 +796,33 @@ function moveHtml(m, p) {
         <button class="btn" data-reset>Put back where the game has it</button>
         <button class="btn" data-hide aria-pressed="${pl.hidden}">${pl.hidden ? 'Hidden on ' + esc(m.n) + ' · show' : 'Hide it on ' + esc(m.n)}</button>
       </div>
-    </div>`;
+    </div>
+    <div class="turn-row" role="group" aria-label="Turn">
+      <button class="btn" data-turn="-15" aria-label="Turn left 15 degrees">↺ 15°</button>
+      <button class="btn" data-turn="-1" aria-label="Turn left 1 degree">↺ 1°</button>
+      <span class="turn-val" aria-live="polite">${pl.ang}°</span>
+      <button class="btn" data-turn="1" aria-label="Turn right 1 degree">↻ 1°</button>
+      <button class="btn" data-turn="15" aria-label="Turn right 15 degrees">↻ 15°</button>
+    </div>
+    ${ui.view === 'b' ? lookHtml(p) : ''}`;
+}
+function lookOptions(p) {
+  const o = [['game', p.bm ? 'As cut (its front, mirrored)' : 'As cut (from ' + p.donor + "'s back)"]];
+  if (!p.bm) o.push(['mirror', 'Its front, mirrored']);
+  o.push(['plain', 'Plain back'], ['hidden', 'Not seen from behind']);
+  return o;
+}
+function lookHtml(p) {
+  const cur = lookOf(p);
+  return `<span class="h2">${esc(p.n)} from behind, on every Pokémon</span>
+    <div class="chips" role="radiogroup" aria-label="From behind">${lookOptions(p).map(([k, l]) => `<button class="chip" role="radio" aria-checked="${cur === k}" data-look="${k}">${esc(l)}</button>`).join('')}</div>`;
+}
+function turn(m, p, by) {
+  const v = ui.view, pl = placeOf(m, v, p);
+  const bump = (o, k) => { const a = norm((o[k] || 0) + by); if (a) o[k] = a; else delete o[k]; };
+  if (ui.scope === 'spot') { const e = monEdit(m.k); e.turn = e.turn || {}; e.turn[v] = e.turn[v] || {}; bump(e.turn[v], pl.slot); }
+  else if (ui.scope === 'part') { const e = partEdit(p.k); e.turn = e.turn || {}; bump(e.turn, v); }
+  else { const e = monEdit(m.k); e.pairs = e.pairs || {}; const q = e.pairs[p.k] = e.pairs[p.k] || {}; q.turn = q.turn || {}; bump(q.turn, v); }
 }
 function planHtml(m) {
   const pl = planOf(m), mine = (edits.mons[m.k] || {}).plan || {}, sh = SHAPES[m.s];
@@ -713,7 +844,8 @@ function hudHtml(m, p) {
   const words = [];
   if (d[0]) words.push(Math.abs(d[0]) + (d[0] > 0 ? ' RIGHT' : ' LEFT'));
   if (d[1]) words.push(Math.abs(d[1]) + (d[1] > 0 ? ' DOWN' : ' UP'));
-  return `<span>CELL AT ${pl.x},${pl.y}${pl.hidden ? ' · HIDDEN' : ''}</span><span>${words.length ? '<b>' + words.join(' ') + '</b> FROM THE GAME' : 'WHERE THE GAME HAS IT'}</span>`;
+  const left = pl.gone ? 'NOT SEEN FROM BEHIND' : `${pl.size === 64 ? 'BOX' : 'CELL'} AT ${pl.x},${pl.y}${pl.ang ? ' · TURNED ' + pl.ang + '°' : ''}${pl.hidden ? ' · HIDDEN' : ''}`;
+  return `<span>${left}</span><span>${words.length ? '<b>' + words.join(' ') + '</b> FROM THE GAME' : 'WHERE THE GAME HAS IT'}</span>`;
 }
 function sizeStage() {
   const c = $('#stage');
@@ -742,25 +874,28 @@ function drawStage() {
   ctx.fillRect(0, 0, W, W);
   grid(ctx, 64, S);
   const mi = img(v === 'f' ? m.f : m.b);
-  let pl = null, pi = null;
-  if (p) { pl = placeOf(m, v, p); pi = img(v === 'f' ? p.f : p.b); }
+  let pl = null, pc = null;
+  if (p) { pl = placeOf(m, v, p); pc = pl.gone ? null : partCanvas(p, v, pl.look, pl.ang); }
   const drawPart = () => {
-    if (!pi) return;
+    if (!pc) return;
     ctx.globalAlpha = pl.hidden ? 0.25 : 1;
-    ctx.drawImage(pi, pl.x * S, pl.y * S, 32 * S, 32 * S);
+    ctx.drawImage(pc, pl.x * S, pl.y * S, pl.size * S, pl.size * S);
     ctx.globalAlpha = 1;
   };
   if (pl && pl.behind) drawPart();
   if (mi) ctx.drawImage(mi, 0, 0, W, W);
   if (pl && !pl.behind) drawPart();
-  if (pl) {
+  if (pl) {  // the part's 32x32 cell, turned with it
+    const r = 16 * S;
+    ctx.save();
+    ctx.translate((pl.x + pl.size / 2) * S, (pl.y + pl.size / 2) * S);
+    ctx.rotate(pl.ang * Math.PI / 180);
     ctx.strokeStyle = cssVar('--accent-fill');
     ctx.globalAlpha = 0.7;
     ctx.setLineDash([S, S]);
     ctx.lineWidth = 1;
-    ctx.strokeRect(pl.x * S + 0.5, pl.y * S + 0.5, 32 * S - 1, 32 * S - 1);
-    ctx.setLineDash([]);
-    ctx.globalAlpha = 1;
+    ctx.strokeRect(-r + 0.5, -r + 0.5, 2 * r - 1, 2 * r - 1);
+    ctx.restore();
   }
   const hud = $('#hud');
   if (hud) hud.innerHTML = hudHtml(m, p);
@@ -788,11 +923,23 @@ function baseOf(m, p) {
 function commit(m, p) {
   if (ui.scope === 'part') save('parts', p.k); else save('mons', m.k);
 }
-function reset(m, p) {
+function reset(m, p) {  // the place and the turn, for what the drag changes, on this side
   const v = ui.view, pl = placeOf(m, v, p);
-  if (ui.scope === 'spot') { const e = edits.mons[m.k]; if (e && e.pts && e.pts[v]) delete e.pts[v][pl.slot]; save('mons', m.k); }
-  else if (ui.scope === 'part') { const e = edits.parts[p.k]; if (e && e[pl.kind]) delete e[pl.kind][v]; save('parts', p.k); }
-  else { const e = edits.mons[m.k]; if (e && e.pairs && e.pairs[p.k]) delete e.pairs[p.k][v]; save('mons', m.k); }
+  if (ui.scope === 'spot') {
+    const e = edits.mons[m.k];
+    if (e && e.pts && e.pts[v]) delete e.pts[v][pl.slot];
+    if (e && e.turn && e.turn[v]) delete e.turn[v][pl.slot];
+    save('mons', m.k);
+  } else if (ui.scope === 'part') {
+    const e = edits.parts[p.k];
+    if (e && e[pl.kind]) delete e[pl.kind][v];
+    if (e && e.turn) delete e.turn[v];
+    save('parts', p.k);
+  } else {
+    const e = edits.mons[m.k], q = e && e.pairs && e.pairs[p.k];
+    if (q) { delete q[v]; if (q.turn) delete q.turn[v]; }
+    save('mons', m.k);
+  }
   refreshMon();
 }
 function step(n) {
@@ -815,6 +962,7 @@ function renderPart() {
   screen.innerHTML = `<div id="part-asks">${askCards('part:' + p.k)}</div>
     <div class="cells"><figure><canvas class="cell" id="cell-b"></canvas><figcaption>BACK</figcaption></figure><figure><canvas class="cell" id="cell-f"></canvas><figcaption>FRONT</figcaption></figure></div>
     <dl class="facts"><div><dt>Cut from</dt><dd>${esc(p.donor)}</dd></div><div><dt>Lends</dt><dd>${esc(p.lends)}</dd></div><div><dt>Does</dt><dd>${esc(p.does)}</dd></div></dl>
+    <section class="panel" id="look-pick"></section>
     <section class="panel"><span class="h2">Worn on the</span><div class="chips" role="radiogroup" aria-label="Worn on the" id="slot-pick"></div>
       <p class="hint">Changing this puts the part back to the game's placement for that spot on every Pokémon.</p></section>
     <section class="panel"><label class="h2" for="part-note">Notes for ${esc(p.n)}</label>
@@ -831,6 +979,7 @@ function renderPart() {
 function refreshPart(first) {
   const p = PART.get(route.k);
   if (!p || !$('#slot-pick')) return;
+  $('#look-pick').innerHTML = lookHtml(p) + '<p class="hint">How it looks on your Pokémon in battle, where you see its back. A plain back keeps the outline and main colour and fills in the details, all from the part\'s own pixels.</p>';
   const cur = slotOf(p);
   $('#slot-pick').innerHTML = SLOTS.map(s => `<button class="chip" role="radio" aria-checked="${cur === s}" data-slot="${s}">${SLOT_WORD[s][0].toUpperCase() + SLOT_WORD[s].slice(1)}</button>`).join('');
   const note = $('#part-note'), saved = (edits.parts[p.k] || {}).note || '';
@@ -862,8 +1011,8 @@ function drawCells() {
     ctx.fillStyle = cssVar('--stage');
     ctx.fillRect(0, 0, W, W);
     grid(ctx, 32, CS);
-    const i = img(v === 'f' ? p.f : p.b);
-    if (i) ctx.drawImage(i, 0, 0, W, W);
+    const pc = partCanvas(p, v, v === 'b' ? lookOf(p) : 'game', 0);
+    if (pc) ctx.drawImage(pc, 0, 0, W, W);
   }
 }
 let galleryIO = null;
@@ -879,8 +1028,17 @@ function buildGallery(p) {
 function fillCell(el, p) {
   const m = MON.get(el.dataset.openMon), v = ui.gview, pl = placeOf(m, v, p);
   el.dataset.filled = '1';
-  el.firstElementChild.innerHTML = `<img class="px m" src="${v === 'f' ? m.f : m.b}" alt="">` +
-    `<img class="px p${pl.behind ? ' behind' : ''}${pl.hidden ? ' hidden' : ''}" src="${v === 'f' ? p.f : p.b}" alt="" style="left:${pl.x * 2}px;top:${pl.y * 2}px">`;
+  const art = el.firstElementChild;
+  art.innerHTML = `<img class="px m" src="${v === 'f' ? m.f : m.b}" alt="">`;
+  const src = pl.gone ? null : partCanvas(p, v, pl.look, pl.ang);
+  if (src) {
+    const c = document.createElement('canvas');
+    c.width = c.height = pl.size;
+    c.className = 'px p' + (pl.behind ? ' behind' : '') + (pl.hidden ? ' hidden' : '');
+    c.style.cssText = `left:${pl.x * 2}px;top:${pl.y * 2}px;width:${pl.size * 2}px;height:${pl.size * 2}px`;
+    c.getContext('2d').drawImage(src, 0, 0);
+    art.appendChild(c);
+  }
   el.setAttribute('aria-label', `${m.n} wearing ${p.n}`);
 }
 function refillGallery(p) {
@@ -908,6 +1066,16 @@ document.addEventListener('click', e => {
   else if (d.pstep) { const at = PARTS.findIndex(x => x.k === route.k), n = PARTS[at + (+d.pstep)]; if (n) { route = Object.assign({}, route, { k: n.k }); render(); window.scrollTo(0, 0); } }
   else if (d.view) { ui.view = d.view; remember(); refreshMon(); }
   else if (d.gview) { ui.gview = d.gview; remember(); document.querySelectorAll('[data-gview]').forEach(b => b.setAttribute('aria-pressed', b.dataset.gview === ui.gview)); refillGallery(PART.get(route.k)); }
+  else if (d.turn && m && p) { turn(m, p, +d.turn); commit(m, p); refreshMon(); }
+  else if (d.look) {
+    const pp = route.s === 'part' ? PART.get(route.k) : p;
+    if (pp) {
+      const e = partEdit(pp.k);
+      if (d.look === 'game') delete e.look; else e.look = d.look;
+      save('parts', pp.k);
+      if (route.s === 'part') refreshPart(); else refreshMon();
+    }
+  }
   else if ('part' in d && m) { ui.part = d.part; remember(); refreshMon(); }
   else if (d.scope && m) { ui.scope = d.scope; remember(); refreshMon(); }
   else if (d.nudge && m && p) { const [dx, dy] = d.nudge.split(',').map(Number); change(m, p, dx, dy); commit(m, p); refreshMon(); }

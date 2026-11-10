@@ -16,7 +16,11 @@ A spot is a point on the wearer per view and slot (HEAD the head line's middle, 
 BACK 4 px under it facing us and 14 facing away, BODY the drawn box's middle); a hook is the part's
 point that lands on it (16, 26 - dy for a head part, 16, 16 - dy otherwise), with a second hook, the
 hat (16, 29 - dy), for head parts on a wearer whose head is its body or who has none. With nothing
-moved this is exactly FindAnchor's placement.
+moved this is exactly FindAnchor's placement. A turn (degrees, clockwise) adds up the same three ways
+and pivots on the hook; the page draws it as the GBA's affine sprites would (a double-size 64x64 box,
+8.8 fixed-point matrix, nearest pixel), so what it shows is what the hardware can do. From behind a
+part can look as cut, as its front mirrored, plain (its outline and main colour, details filled: still
+its own pixels' colours, nothing drawn) or not be seen at all.
 """
 import argparse
 import base64
@@ -130,7 +134,10 @@ def build(shapes_csv):
         parts.append({"k": key, "n": title(spec["name"]), "donor": title(spec["donor"]), "slot": spec["anchor"],
                       "dy": spec.get("dy", 0), "lends": spec.get("lends", ""),
                       "does": f"{spec['ability']} (ability)" if spec.get("ability") else spec.get("effect", ""),
-                      "f": png(sheet[:cut.CELL], pal), "b": png(sheet[cut.CELL:], pal), "i": png(icon, pal)})
+                      "f": png(sheet[:cut.CELL], pal), "b": png(sheet[cut.CELL:], pal), "i": png(icon, pal),
+                      "bm": spec["back"] == cut.MIRROR, "pal": [list(c) for c in pal[:16]],
+                      "px": {v: "".join("%x" % i for r in rows for i in r)
+                             for v, rows in (("f", sheet[:cut.CELL]), ("b", sheet[cut.CELL:]))}})
     return {"mons": mons, "parts": parts}
 
 
