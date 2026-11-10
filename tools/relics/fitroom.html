@@ -207,11 +207,17 @@ button { cursor: pointer; }
 .tray-group { display: grid; gap: 4px; flex: none; }
 .tray-label { font-size: 10px; color: var(--muted); }
 .tray-items { display: flex; gap: 6px; }
-.tray-item { width: 56px; height: 56px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); scroll-snap-align: start; }
+.tray-item { width: 68px; min-height: 88px; display: grid; grid-template-rows: 48px auto; justify-items: center; align-content: start; gap: 2px; padding: 4px 2px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); scroll-snap-align: start; }
+.tray-name { font-size: 10px; line-height: 1.15; text-align: center; color: var(--text); overflow-wrap: anywhere; }
+.stage-name { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 8px; margin: 10px 0 0; text-align: center; }
+.stage-name strong { font-size: 18px; }
+.stage-name span { font-size: 13.5px; color: var(--muted); }
 .tray-item img { width: 48px; height: 48px; }
 .tray-item[aria-pressed="true"] { border: 2px solid var(--accent-fill); background: var(--accent-soft); }
-.tray-item.none { font-size: 12px; color: var(--muted); }
-.picked { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tray-item.none { font-size: 12px; color: var(--muted); align-content: center; grid-template-rows: auto; }
+.picked { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.picked-name { display: grid; gap: 2px; min-width: 0; }
+.picked-step { display: flex; gap: 6px; flex: none; }
 .picked strong { font-size: 17px; }
 .scopes { display: grid; gap: 6px; }
 .scope { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: transparent; text-align: left; }
@@ -229,9 +235,12 @@ button { cursor: pointer; }
 .pad-side { display: grid; gap: 8px; flex: 1; min-width: 150px; }
 .btn[aria-pressed="true"] { border-color: var(--warn); color: var(--warn); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.turn-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.turn-row .btn { min-width: 60px; }
-.turn-val { min-width: 52px; text-align: center; font: 400 12px/1 var(--pixel); color: var(--accent); font-variant-numeric: tabular-nums; }
+.tf-rows { display: grid; gap: 8px; }
+.tf-row { display: grid; grid-template-columns: 44px 40px minmax(0, 1fr) 40px 52px; align-items: center; gap: 6px; }
+.tf-label { font: 400 11px/1 var(--pixel); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tf-btn { height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 18px; }
+.tf-slider { width: 100%; margin: 0; accent-color: var(--accent-fill); }
+.tf-val { font: 400 12px/1 var(--pixel); color: var(--accent); text-align: right; font-variant-numeric: tabular-nums; }
 textarea { width: 100%; min-height: 88px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); resize: vertical; line-height: 1.45; }
 .fitbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
@@ -323,7 +332,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('fitroom.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('fitroom.' + k, JSON.stringify(v)); } catch (e) { /* convenience only */ } },
 };
-const ui = Object.assign({ tab: 'mons', q: '', filter: 'all', view: 'b', scope: 'spot', part: 'cubone_skull', gview: 'b' }, store.get('ui', {}));
+const ui = Object.assign({ tab: 'mons', q: '', filter: 'all', view: 'b', scope: 'pair', part: 'cubone_skull', gview: 'b' }, store.get('ui2', {}));
 let route = { s: 'home' };
 let stack = [];
 let homeScroll = 0;
@@ -349,21 +358,40 @@ function hookOf(p, v, kind) {
 function pairOf(m, p) { const e = edits.mons[m.k]; return (e && e.pairs && e.pairs[p.k]) || {}; }
 const norm = a => { a = ((a % 360) + 360) % 360; return a > 180 ? a - 360 : a; };
 function lookOf(p) { return (edits.parts[p.k] || {}).look || 'game'; }
-// A turn, in degrees clockwise, adds up the same three ways a move does: the Pokemon's spot, the part, the pair.
-function turnOf(m, v, p, slot) {
+// How a part is shaped on a wearer, each adding up (size multiplying) the same three ways a move does: the pair,
+// the Pokemon's spot, the part on every Pokemon. Spin is degrees clockwise all the way round; turn is degrees
+// about the up axis (the part narrows as it turns away); skew slants it; size is percent.
+const TF = {
+  turn: { label: 'Spin', unit: '°', lo: -180, hi: 180, step: 1, def: 0 },
+  size: { label: 'Size', unit: '%', lo: 25, hi: 300, step: 5, def: 100 },
+  yaw: { label: 'Turn', unit: '°', lo: -85, hi: 85, step: 1, def: 0 },
+  skew: { label: 'Skew', unit: '°', lo: -60, hi: 60, step: 1, def: 0 },
+};
+const clampTf = (f, a) => Math.max(TF[f].lo, Math.min(TF[f].hi, a));
+function tfOf(m, v, p, slot, f) {
   const me = edits.mons[m.k], pe = edits.parts[p.k], pr = pairOf(m, p);
-  return norm(((me && me.turn && me.turn[v] && me.turn[v][slot]) || 0) + ((pe && pe.turn && pe.turn[v]) || 0) + ((pr.turn && pr.turn[v]) || 0));
+  const a = me && me[f] && me[f][v] && me[f][v][slot], b = pe && pe[f] && pe[f][v], c = pr[f] && pr[f][v];
+  if (f === 'size') return clampTf('size', Math.round((a || 100) * (b || 100) * (c || 100) / 10000));
+  const t = (a || 0) + (b || 0) + (c || 0);
+  return f === 'turn' ? norm(t) : clampTf(f, t);
+}
+// The forward map from the part's pixels (about its cell's middle) to the screen: slant, narrow, size, then spin.
+function matrixOf(tf) {
+  const r = tf.turn * Math.PI / 180, k = Math.tan(tf.skew * Math.PI / 180), w = Math.cos(tf.yaw * Math.PI / 180), z = tf.size / 100;
+  const c = Math.cos(r), n = Math.sin(r);
+  return [z * c * w, z * (c * k - n), z * n * w, z * (n * k + c)];
 }
 function placeOf(m, v, p) {
   const slot = slotOf(p), kind = kindFor(m, slot);
   const s = spotOf(m, v, slot), h = hookOf(p, v, kind), pr = pairOf(m, p), o = pr[v] || [0, 0];
-  const ang = turnOf(m, v, p, slot), look = v === 'b' ? lookOf(p) : 'game';
-  const pl = { behind: slot === 'BACK' && v === 'f', hidden: !!pr.hide, gone: look === 'hidden', slot, kind, ang, look };
-  if (!ang) return Object.assign(pl, { x: s[0] - h[0] + o[0], y: s[1] - h[1] + o[1], size: 32 });
-  // The GBA turns a sprite about its middle in a 64x64 box; the box shifts so the hook stays on the spot.
-  const t = ang * Math.PI / 180, dx = h[0] - 16, dy = h[1] - 16;
-  const ox = Math.round(Math.cos(t) * dx - Math.sin(t) * dy), oy = Math.round(Math.sin(t) * dx + Math.cos(t) * dy);
-  return Object.assign(pl, { x: s[0] + o[0] - ox - 32, y: s[1] + o[1] - oy - 32, size: 64 });
+  const tf = { turn: tfOf(m, v, p, slot, 'turn'), size: tfOf(m, v, p, slot, 'size'), yaw: tfOf(m, v, p, slot, 'yaw'), skew: tfOf(m, v, p, slot, 'skew') };
+  const look = v === 'b' ? lookOf(p) : 'game';
+  const pl = { behind: slot === 'BACK' && v === 'f', hidden: !!pr.hide, gone: look === 'hidden', slot, kind, look, tf };
+  if (!tf.turn && !tf.yaw && !tf.skew && tf.size === 100) return Object.assign(pl, { x: s[0] - h[0] + o[0], y: s[1] - h[1] + o[1], size: 32, A: null });
+  // The GBA draws a shaped sprite about its middle; the box shifts so the hook stays on the spot.
+  const A = matrixOf(tf), dx = h[0] - 16, dy = h[1] - 16;
+  const ox = Math.round(A[0] * dx + A[1] * dy), oy = Math.round(A[2] * dx + A[3] * dy);
+  return Object.assign(pl, { x: s[0] + o[0] - ox - 64, y: s[1] + o[1] - oy - 64, size: 128, A });
 }
 
 // ---- a part's pixels come from the data, never read back from a canvas (some browsers blur readback on purpose) ----
@@ -415,17 +443,18 @@ function plainPixels(d, n) {
   }
   return o;
 }
-// The GBA's affine sprite: a double-size 64x64 box whose pixels read the 32x32 cell through an 8.8 fixed-point matrix, nearest pixel.
-function rotatePixels(d, deg) {
-  const o = new Uint8ClampedArray(64 * 64 * 4), t = deg * Math.PI / 180;
-  const pa = Math.round(Math.cos(t) * 256), pb = Math.round(Math.sin(t) * 256), pc = -pb, pd = pa;
-  for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
-    const dx = x - 32, dy = y - 32;
-    const tx = (pa * dx + pb * dy + 4096) >> 8, ty = (pc * dx + pd * dy + 4096) >> 8;
-    if (tx < 0 || ty < 0 || tx > 31 || ty > 31) continue;
-    const a = (ty * 32 + tx) * 4;
+// The GBA's affine sprite: each pixel of the box reads the cell through the inverse matrix in 8.8 fixed point, nearest pixel.
+function affinePixels(d, n, A, B) {
+  const det = A[0] * A[3] - A[1] * A[2];
+  const pa = Math.round(A[3] / det * 256), pb = Math.round(-A[1] / det * 256), pc = Math.round(-A[2] / det * 256), pd = Math.round(A[0] / det * 256);
+  const o = new Uint8ClampedArray(B * B * 4), half = B / 2, mid = (n / 2) * 256;
+  for (let y = 0; y < B; y++) for (let x = 0; x < B; x++) {
+    const dx = x - half, dy = y - half;
+    const tx = (pa * dx + pb * dy + mid) >> 8, ty = (pc * dx + pd * dy + mid) >> 8;
+    if (tx < 0 || ty < 0 || tx >= n || ty >= n) continue;
+    const a = (ty * n + tx) * 4;
     if (!d[a + 3]) continue;
-    const b = (y * 64 + x) * 4;
+    const b = (y * B + x) * 4;
     o[b] = d[a]; o[b + 1] = d[a + 1]; o[b + 2] = d[a + 2]; o[b + 3] = 255;
   }
   return o;
@@ -433,18 +462,19 @@ function rotatePixels(d, deg) {
 function cellPixels(p, v, look) {
   if (v === 'f' || look === 'game') return pixelsOf(p, v);
   if (look === 'hidden') return null;
+  if (look === 'draw' && p.px.d) return pixelsOf(p, 'd');
   const m = mirrorPixels(pixelsOf(p, 'f'), 32);
-  return look === 'plain' ? plainPixels(m, 32) : m;
+  return look === 'plain' || look === 'draw' ? plainPixels(m, 32) : m;  // until a back is drawn, the plain one stands in
 }
 const partCanvases = new Map();
-function partCanvas(p, v, look, ang) {
-  const key = [p.k, v, look, ang].join('|');
+function partCanvas(p, v, look, A) {
+  const key = [p.k, v, look, A ? A.map(a => a.toFixed(4)).join(',') : '1'].join('|');
   let c = partCanvases.get(key);
   if (c) return c;
   let d = cellPixels(p, v, look);
   if (!d) return null;
   let n = 32;
-  if (ang) { d = rotatePixels(d, ang); n = 64; }
+  if (A) { d = affinePixels(d, 32, A, 128); n = 128; }
   c = document.createElement('canvas');
   c.width = c.height = n;
   const x = c.getContext('2d'), id = x.createImageData(n, n);
@@ -471,7 +501,10 @@ let db = null, loaded = false, readOnly = false, lastError = '';
 const writer = { timers: new Map(), busy: new Set(), again: new Set(), dirty: new Map() };
 function save(coll, key, delay = 450) {
   const id = coll + '/' + docId(key);
+  const src = coll === 'mons' ? monEdit(key) : partEdit(key);
+  src.t = Date.now();
   writer.dirty.set(id, (writer.dirty.get(id) || 0) + 1);
+  keepUnsent(id, src);
   clearTimeout(writer.timers.get(id));
   writer.timers.set(id, setTimeout(() => flush(coll, key), delay));
   syncState();
@@ -484,28 +517,53 @@ async function flush(coll, key, retried) {
   const ver = writer.dirty.get(id);
   const src = coll === 'mons' ? edits.mons[key] : edits.parts[key];
   const body = prune(clone(src || {}));
-  body.t = Date.now();
   writer.busy.add(id);
   syncState();
   try {
     await db.doc(id).set(body);
-    if (writer.dirty.get(id) === ver) writer.dirty.delete(id);
+    if (writer.dirty.get(id) === ver) { writer.dirty.delete(id); dropUnsent(id); }
     lastError = '';
   } catch (e) {
     const code = e && e.code;
-    if (code === 'unavailable' && !retried) {
-      writer.busy.delete(id);
-      setTimeout(() => flush(coll, key, true), 800 + Math.random() * 800);
-      return;
-    }
     if (code === 'invalid_argument') readOnly = true;
-    lastError = code === 'quota_exceeded' ? 'storage is full' : code === 'invalid_argument' ? 'this view can only look' : 'saving failed, try again';
+    lastError = code === 'quota_exceeded' ? 'full' : code === 'invalid_argument' ? 'readonly' : 'retry';
   } finally {
     writer.busy.delete(id);
     if (writer.again.has(id)) { writer.again.delete(id); flush(coll, key); }
     syncState();
   }
 }
+// A change waits on this phone until the store has it, so a dropped signal or a locked screen loses nothing.
+function keepUnsent(id, src) { const u = store.get('unsent', {}); u[id] = prune(clone(src)); store.set('unsent', u); }
+function dropUnsent(id) { const u = store.get('unsent', {}); if (id in u) { delete u[id]; store.set('unsent', u); } }
+const restored = { mons: false, parts: false };
+function restoreUnsent(coll) {  // after the store's first full answer: send what this phone still holds, if newer
+  if (restored[coll]) return;
+  restored[coll] = true;
+  const u = store.get('unsent', {}), into = coll === 'mons' ? edits.mons : edits.parts, known = coll === 'mons' ? MON : PART;
+  for (const id of Object.keys(u)) {
+    const cut = id.indexOf('/');
+    if (id.slice(0, cut) !== coll) continue;
+    const key = keyOf(id.slice(cut + 1)), mine = u[id], theirs = into[key];
+    if (!known.has(key) || (theirs && (theirs.t || 0) >= (mine.t || 0))) { dropUnsent(id); continue; }
+    into[key] = mine;
+    writer.dirty.set(id, (writer.dirty.get(id) || 0) + 1);
+    flush(coll, key);
+  }
+  refresh();
+}
+function sendWaiting(all) {  // a write that failed, or one still waiting on its timer when the page goes away
+  for (const id of [...writer.dirty.keys()]) {
+    if (writer.busy.has(id) || (!all && writer.timers.has(id))) continue;
+    clearTimeout(writer.timers.get(id));
+    const cut = id.indexOf('/');
+    flush(id.slice(0, cut), keyOf(id.slice(cut + 1)));
+  }
+}
+setInterval(() => { if (db && !readOnly && writer.dirty.size) sendWaiting(false); }, 10000);
+window.addEventListener('online', () => sendWaiting(true));
+window.addEventListener('pagehide', () => sendWaiting(true));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendWaiting(true); });
 function applySnap(coll, snap) {
   const into = coll === 'mons' ? edits.mons : edits.parts, known = coll === 'mons' ? MON : PART;
   for (const ch of snap.docChanges()) {
@@ -527,8 +585,8 @@ async function connect() {
   const timer = setTimeout(() => { if (!loaded) { slow = true; syncState(); } }, 10000);
   const done = () => { if (!loaded) { loaded = true; slow = false; clearTimeout(timer); syncState(); } };
   const fail = e => { clearTimeout(timer); lastError = (e && e.code) === 'revoked' ? 'saving was turned off' : 'saved fits can’t load'; loaded = true; syncState(); };
-  db.collection('mons').onSnapshot(s => { applySnap('mons', s); if (!s.metadata.fromCache) done(); }, fail);
-  db.collection('parts').onSnapshot(s => applySnap('parts', s), fail);
+  db.collection('mons').onSnapshot(s => { applySnap('mons', s); if (!s.metadata.fromCache) { done(); restoreUnsent('mons'); } }, fail);
+  db.collection('parts').onSnapshot(s => { applySnap('parts', s); if (!s.metadata.fromCache) restoreUnsent('parts'); }, fail);
   db.collection('asks').onSnapshot(s => {
     asks = s.docs.map(x => Object.assign({ id: x.id }, x.data())).filter(a => a && typeof a.text === 'string' && !a.done);
     refresh();
@@ -539,7 +597,8 @@ function syncState() {
   let st, word;
   if (!db) { st = 'off'; word = 'Not saving here'; }
   else if (readOnly) { st = 'readonly'; word = 'View only'; }
-  else if (lastError) { st = 'error'; word = 'Not saved'; }
+  else if (lastError === 'full') { st = 'error'; word = 'Storage full'; }
+  else if (lastError) { st = 'error'; word = 'Retrying'; }
   else if (writer.dirty.size || writer.busy.size) { st = 'saving'; word = 'Saving'; }
   else if (!loaded) { st = slow ? 'slow' : 'loading'; word = slow ? 'Can’t reach saves' : 'Loading'; }
   else { st = 'saved'; word = 'Saved'; }
@@ -548,10 +607,11 @@ function syncState() {
   const note = $('#sync-note');
   if (note) {
     note.hidden = st !== 'off' && st !== 'error' && st !== 'readonly' && st !== 'slow';
-    note.textContent = st === 'off' ? 'Fits made in this view are not kept. Open this page in Claude, signed in, to save them.'
+    note.textContent = st === 'off' ? 'This view can’t reach the store. Your changes wait on this phone and go up the next time you open the page in Claude, signed in.'
       : st === 'readonly' ? 'This view can look but not change fits.'
       : st === 'slow' ? 'Your saved fits haven’t loaded yet. What you see may be missing your last changes.'
-      : 'Not saved: ' + lastError + '.';
+      : lastError === 'full' ? 'The store is full. Tell Claude; nothing new is saved until it has room.'
+      : 'No connection. Your changes are kept on this phone and go up as soon as it’s back.';
   }
 }
 
@@ -580,7 +640,7 @@ function back() {
   render();
   if (route.s === 'home') window.scrollTo(0, homeScroll);
 }
-function remember() { store.set('ui', ui); store.set('route', route.s === 'home' ? null : { s: route.s, k: route.k }); }
+function remember() { store.set('ui2', ui); store.set('route', route.s === 'home' ? null : { s: route.s, k: route.k }); }
 function render() {
   remember();
   if (route.s === 'mon' && MON.has(route.k)) renderMon();
@@ -719,7 +779,7 @@ function renderMon() {
     <button class="icon-btn" data-step="-1" aria-label="Previous Pokémon" ${at <= 0 ? 'disabled' : ''}>‹</button>
     <button class="icon-btn" data-step="1" aria-label="Next Pokémon" ${at < 0 || at >= list.length - 1 ? 'disabled' : ''}>›</button>`;
   screen.innerHTML = `<div id="mon-asks">${askCards('mon:' + m.k)}</div>
-    <div class="stage-box"><canvas class="stage" id="stage" tabindex="0"></canvas><div class="hud" id="hud"></div></div>
+    <div class="stage-box"><canvas class="stage" id="stage" tabindex="0"></canvas><p class="stage-name" id="stage-name"></p><div class="hud" id="hud"></div></div>
     <div class="row-between">
       <div class="seg" role="group" aria-label="Side"><button data-view="b" aria-pressed="${ui.view === 'b'}">Back</button><button data-view="f" aria-pressed="${ui.view === 'f'}">Front</button></div>
       <p class="hint" id="view-hint"></p>
@@ -745,6 +805,7 @@ function refreshMon(first) {
   const p = PART.get(ui.part) || null;
   $('#view-hint').textContent = ui.view === 'b' ? 'How your Pokémon looks in battle' : 'How it looks on its summary';
   $('#tray').innerHTML = trayHtml(p);
+  $('#stage-name').innerHTML = p ? `<strong>${esc(p.n)}</strong><span>on ${esc(m.n)} · ${SLOT_WORD[slotOf(p)]}${kindFor(m, slotOf(p)) === 'hat' ? ', as a hat' : ''}</span>` : `<strong>${esc(m.n)}</strong><span>no part on</span>`;
   $('#move').innerHTML = moveHtml(m, p);
   $('#plan').innerHTML = planHtml(m);
   const ma = $('#mon-asks');
@@ -764,7 +825,7 @@ function trayHtml(sel) {
     const ps = PARTS.filter(p => slotOf(p) === s);
     if (!ps.length) return '';
     return `<div class="tray-group"><span class="tray-label">${SLOT_WORD[s].toUpperCase()}</span><div class="tray-items">${ps.map(p =>
-      `<button class="tray-item" data-part="${p.k}" aria-pressed="${!!sel && sel.k === p.k}" title="${esc(p.n)}"><img class="px" src="${p.i}" alt="${esc(p.n)}" width="48" height="48"></button>`).join('')}</div></div>`;
+      `<button class="tray-item" data-part="${p.k}" aria-pressed="${!!sel && sel.k === p.k}" title="${esc(p.n)}"><img class="px" src="${p.i}" alt="" width="48" height="48"><span class="tray-name">${esc(p.n)}</span></button>`).join('')}</div></div>`;
   }).join('');
 }
 function scopeLabels(m, p) {
@@ -772,17 +833,18 @@ function scopeLabels(m, p) {
   const who = pl.slot !== 'HEAD' ? 'every Pokémon'
     : pl.kind === 'hat' ? (head === 'none' ? 'every Pokémon with no head' : 'every Pokémon whose head is its body') : 'every Pokémon with a head';
   return [
-    ['spot', `${m.n}'s ${w} spot`, `Every ${w} part on ${m.n} follows.`],
-    ['part', `${p.n} on ${who}`, `Moves this part the same way on all of them${pl.kind === 'hat' ? ', where it sits as a hat' : ''}.`],
-    ['pair', 'Only here', `Just ${p.n} on ${m.n}.`],
+    ['pair', `Only ${p.n} on ${m.n}`, `Each part fits ${m.n} its own way.`],
+    ['spot', `Every ${w} part on ${m.n}`, `Moves ${m.n}'s ${w} spot; every ${w} part follows.`],
+    ['part', `${p.n} on ${who}`, `The same change on all of them${pl.kind === 'hat' ? ', where it sits as a hat' : ''}.`],
   ];
 }
 function moveHtml(m, p) {
   if (!p) return `<span class="h2">Try a part on</span><p class="hint">Pick a part above to see it on ${esc(m.n)}.</p>`;
   const pl = placeOf(m, ui.view, p);
-  return `<div class="picked"><strong>${esc(p.n)}</strong><span class="hint">from ${esc(p.donor)} · worn on the ${SLOT_WORD[pl.slot]}${pl.kind === 'hat' ? ' · as a hat here' : ''}</span></div>
-    <span class="h2">Moving and turning changes</span>
-    <div class="scopes" role="radiogroup" aria-label="Dragging moves">${scopeLabels(m, p).map(([k, l, why]) =>
+  return `<div class="picked"><div class="picked-name"><strong>${esc(p.n)}</strong><span class="hint">from ${esc(p.donor)} · worn on the ${SLOT_WORD[pl.slot]}${pl.kind === 'hat' ? ' · as a hat here' : ''}</span></div>
+      <div class="picked-step"><button class="icon-btn" data-part-step="-1" aria-label="Previous part">‹</button><button class="icon-btn" data-part-step="1" aria-label="Next part">›</button></div></div>
+    <span class="h2">Changes apply to</span>
+    <div class="scopes" role="radiogroup" aria-label="Changes apply to">${scopeLabels(m, p).map(([k, l, why]) =>
       `<button class="scope" role="radio" aria-checked="${ui.scope === k}" data-scope="${k}"><span class="sc-label">${esc(l)}</span><span class="sc-why">${esc(why)}</span></button>`).join('')}</div>
     <div class="nudge-row">
       <div class="pad" role="group" aria-label="Move one pixel">
@@ -797,19 +859,21 @@ function moveHtml(m, p) {
         <button class="btn" data-hide aria-pressed="${pl.hidden}">${pl.hidden ? 'Hidden on ' + esc(m.n) + ' · show' : 'Hide it on ' + esc(m.n)}</button>
       </div>
     </div>
-    <div class="turn-row" role="group" aria-label="Turn">
-      <button class="btn" data-turn="-15" aria-label="Turn left 15 degrees">↺ 15°</button>
-      <button class="btn" data-turn="-1" aria-label="Turn left 1 degree">↺ 1°</button>
-      <span class="turn-val" aria-live="polite">${pl.ang}°</span>
-      <button class="btn" data-turn="1" aria-label="Turn right 1 degree">↻ 1°</button>
-      <button class="btn" data-turn="15" aria-label="Turn right 15 degrees">↻ 15°</button>
-    </div>
+    <div class="tf-rows">${Object.keys(TF).map(f => tfRow(m, p, f)).join('')}</div>
     ${ui.view === 'b' ? lookHtml(p) : ''}`;
+}
+function tfRow(m, p, f) {
+  const t = TF[f], val = ownTf(m, p, f);
+  return `<div class="tf-row"><label class="tf-label" for="tf-${f}">${t.label}</label>
+    <button class="tf-btn" data-tf="${f}" data-by="-${t.step}" aria-label="${t.label} down">−</button>
+    <input class="tf-slider" id="tf-${f}" type="range" min="${t.lo}" max="${t.hi}" step="${t.step}" value="${val}" data-tf-slider="${f}">
+    <button class="tf-btn" data-tf="${f}" data-by="${t.step}" aria-label="${t.label} up">+</button>
+    <span class="tf-val" id="tfv-${f}">${val}${t.unit}</span></div>`;
 }
 function lookOptions(p) {
   const o = [['game', p.bm ? 'As cut (its front, mirrored)' : 'As cut (from ' + p.donor + "'s back)"]];
   if (!p.bm) o.push(['mirror', 'Its front, mirrored']);
-  o.push(['plain', 'Plain back'], ['hidden', 'Not seen from behind']);
+  o.push(['plain', 'Plain back'], ['draw', p.px.d ? 'Drawn back' : 'Draw a new back (Claude)'], ['hidden', 'Not seen from behind']);
   return o;
 }
 function lookHtml(p) {
@@ -817,12 +881,28 @@ function lookHtml(p) {
   return `<span class="h2">${esc(p.n)} from behind, on every Pokémon</span>
     <div class="chips" role="radiogroup" aria-label="From behind">${lookOptions(p).map(([k, l]) => `<button class="chip" role="radio" aria-checked="${cur === k}" data-look="${k}">${esc(l)}</button>`).join('')}</div>`;
 }
-function turn(m, p, by) {
-  const v = ui.view, pl = placeOf(m, v, p);
-  const bump = (o, k) => { const a = norm((o[k] || 0) + by); if (a) o[k] = a; else delete o[k]; };
-  if (ui.scope === 'spot') { const e = monEdit(m.k); e.turn = e.turn || {}; e.turn[v] = e.turn[v] || {}; bump(e.turn[v], pl.slot); }
-  else if (ui.scope === 'part') { const e = partEdit(p.k); e.turn = e.turn || {}; bump(e.turn, v); }
-  else { const e = monEdit(m.k); e.pairs = e.pairs || {}; const q = e.pairs[p.k] = e.pairs[p.k] || {}; q.turn = q.turn || {}; bump(q.turn, v); }
+function scopeBox(m, p, f, make) {  // the object holding what the changes apply to's own value of f, on this side, and its key
+  const v = ui.view, slot = slotOf(p);
+  if (ui.scope === 'spot') {
+    const e = make ? monEdit(m.k) : edits.mons[m.k];
+    if (make) { e[f] = e[f] || {}; e[f][v] = e[f][v] || {}; }
+    return e && e[f] && e[f][v] ? [e[f][v], slot] : null;
+  }
+  if (ui.scope === 'part') {
+    const e = make ? partEdit(p.k) : edits.parts[p.k];
+    if (make) e[f] = e[f] || {};
+    return e && e[f] ? [e[f], v] : null;
+  }
+  const e = make ? monEdit(m.k) : edits.mons[m.k];
+  if (make) { e.pairs = e.pairs || {}; e.pairs[p.k] = e.pairs[p.k] || {}; e.pairs[p.k][f] = e.pairs[p.k][f] || {}; }
+  const q = e && e.pairs && e.pairs[p.k] && e.pairs[p.k][f];
+  return q ? [q, v] : null;
+}
+function ownTf(m, p, f) { const b = scopeBox(m, p, f, false); return b && b[0][b[1]] != null ? b[0][b[1]] : TF[f].def; }
+function setTf(m, p, f, val) {
+  val = f === 'turn' ? norm(val) : clampTf(f, val);
+  const b = scopeBox(m, p, f, true);
+  if (val === TF[f].def) delete b[0][b[1]]; else b[0][b[1]] = val;
 }
 function planHtml(m) {
   const pl = planOf(m), mine = (edits.mons[m.k] || {}).plan || {}, sh = SHAPES[m.s];
@@ -844,7 +924,8 @@ function hudHtml(m, p) {
   const words = [];
   if (d[0]) words.push(Math.abs(d[0]) + (d[0] > 0 ? ' RIGHT' : ' LEFT'));
   if (d[1]) words.push(Math.abs(d[1]) + (d[1] > 0 ? ' DOWN' : ' UP'));
-  const left = pl.gone ? 'NOT SEEN FROM BEHIND' : `${pl.size === 64 ? 'BOX' : 'CELL'} AT ${pl.x},${pl.y}${pl.ang ? ' · TURNED ' + pl.ang + '°' : ''}${pl.hidden ? ' · HIDDEN' : ''}`;
+  const t = pl.tf, shape = [t.turn ? 'SPIN ' + t.turn + '°' : '', t.size !== 100 ? 'SIZE ' + t.size + '%' : '', t.yaw ? 'TURN ' + t.yaw + '°' : '', t.skew ? 'SKEW ' + t.skew + '°' : ''].filter(Boolean).join(' · ');
+  const left = pl.gone ? 'NOT SEEN FROM BEHIND' : `${pl.size === 32 ? 'CELL' : 'BOX'} AT ${pl.x},${pl.y}${shape ? ' · ' + shape : ''}${pl.hidden ? ' · HIDDEN' : ''}${pl.look === 'draw' && !p.px.d ? ' · BACK TO BE DRAWN' : ''}`;
   return `<span>${left}</span><span>${words.length ? '<b>' + words.join(' ') + '</b> FROM THE GAME' : 'WHERE THE GAME HAS IT'}</span>`;
 }
 function sizeStage() {
@@ -875,7 +956,7 @@ function drawStage() {
   grid(ctx, 64, S);
   const mi = img(v === 'f' ? m.f : m.b);
   let pl = null, pc = null;
-  if (p) { pl = placeOf(m, v, p); pc = pl.gone ? null : partCanvas(p, v, pl.look, pl.ang); }
+  if (p) { pl = placeOf(m, v, p); pc = pl.gone ? null : partCanvas(p, v, pl.look, pl.A); }
   const drawPart = () => {
     if (!pc) return;
     ctx.globalAlpha = pl.hidden ? 0.25 : 1;
@@ -885,16 +966,18 @@ function drawStage() {
   if (pl && pl.behind) drawPart();
   if (mi) ctx.drawImage(mi, 0, 0, W, W);
   if (pl && !pl.behind) drawPart();
-  if (pl) {  // the part's 32x32 cell, turned with it
-    const r = 16 * S;
+  if (pl) {  // the part's 32x32 cell, shaped with it
+    const cx = (pl.x + pl.size / 2) * S, cy = (pl.y + pl.size / 2) * S, A = pl.A || [1, 0, 0, 1];
+    const corners = [[-16, -16], [16, -16], [16, 16], [-16, 16]].map(([u, w]) => [cx + (A[0] * u + A[1] * w) * S, cy + (A[2] * u + A[3] * w) * S]);
     ctx.save();
-    ctx.translate((pl.x + pl.size / 2) * S, (pl.y + pl.size / 2) * S);
-    ctx.rotate(pl.ang * Math.PI / 180);
     ctx.strokeStyle = cssVar('--accent-fill');
     ctx.globalAlpha = 0.7;
     ctx.setLineDash([S, S]);
     ctx.lineWidth = 1;
-    ctx.strokeRect(-r + 0.5, -r + 0.5, 2 * r - 1, 2 * r - 1);
+    ctx.beginPath();
+    corners.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b)));
+    ctx.closePath();
+    ctx.stroke();
     ctx.restore();
   }
   const hud = $('#hud');
@@ -923,23 +1006,12 @@ function baseOf(m, p) {
 function commit(m, p) {
   if (ui.scope === 'part') save('parts', p.k); else save('mons', m.k);
 }
-function reset(m, p) {  // the place and the turn, for what the drag changes, on this side
+function reset(m, p) {  // the place and the shape, for what the changes apply to, on this side
   const v = ui.view, pl = placeOf(m, v, p);
-  if (ui.scope === 'spot') {
-    const e = edits.mons[m.k];
-    if (e && e.pts && e.pts[v]) delete e.pts[v][pl.slot];
-    if (e && e.turn && e.turn[v]) delete e.turn[v][pl.slot];
-    save('mons', m.k);
-  } else if (ui.scope === 'part') {
-    const e = edits.parts[p.k];
-    if (e && e[pl.kind]) delete e[pl.kind][v];
-    if (e && e.turn) delete e.turn[v];
-    save('parts', p.k);
-  } else {
-    const e = edits.mons[m.k], q = e && e.pairs && e.pairs[p.k];
-    if (q) { delete q[v]; if (q.turn) delete q.turn[v]; }
-    save('mons', m.k);
-  }
+  for (const f of Object.keys(TF)) { const b = scopeBox(m, p, f, false); if (b) delete b[0][b[1]]; }
+  if (ui.scope === 'spot') { const e = edits.mons[m.k]; if (e && e.pts && e.pts[v]) delete e.pts[v][pl.slot]; save('mons', m.k); }
+  else if (ui.scope === 'part') { const e = edits.parts[p.k]; if (e && e[pl.kind]) delete e[pl.kind][v]; save('parts', p.k); }
+  else { const e = edits.mons[m.k], q = e && e.pairs && e.pairs[p.k]; if (q) delete q[v]; save('mons', m.k); }
   refreshMon();
 }
 function step(n) {
@@ -979,7 +1051,7 @@ function renderPart() {
 function refreshPart(first) {
   const p = PART.get(route.k);
   if (!p || !$('#slot-pick')) return;
-  $('#look-pick').innerHTML = lookHtml(p) + '<p class="hint">How it looks on your Pokémon in battle, where you see its back. A plain back keeps the outline and main colour and fills in the details, all from the part\'s own pixels.</p>';
+  $('#look-pick').innerHTML = lookHtml(p) + '<p class="hint">How it looks on your Pokémon in battle, where you see its back. A plain back keeps the outline and main colour and fills in the details. Pick “Draw a new back” and say in the notes below how its back should look; Claude draws it, and the plain back stands in until then.</p>';
   const cur = slotOf(p);
   $('#slot-pick').innerHTML = SLOTS.map(s => `<button class="chip" role="radio" aria-checked="${cur === s}" data-slot="${s}">${SLOT_WORD[s][0].toUpperCase() + SLOT_WORD[s].slice(1)}</button>`).join('');
   const note = $('#part-note'), saved = (edits.parts[p.k] || {}).note || '';
@@ -1011,7 +1083,7 @@ function drawCells() {
     ctx.fillStyle = cssVar('--stage');
     ctx.fillRect(0, 0, W, W);
     grid(ctx, 32, CS);
-    const pc = partCanvas(p, v, v === 'b' ? lookOf(p) : 'game', 0);
+    const pc = partCanvas(p, v, v === 'b' ? lookOf(p) : 'game', null);
     if (pc) ctx.drawImage(pc, 0, 0, W, W);
   }
 }
@@ -1030,7 +1102,7 @@ function fillCell(el, p) {
   el.dataset.filled = '1';
   const art = el.firstElementChild;
   art.innerHTML = `<img class="px m" src="${v === 'f' ? m.f : m.b}" alt="">`;
-  const src = pl.gone ? null : partCanvas(p, v, pl.look, pl.ang);
+  const src = pl.gone ? null : partCanvas(p, v, pl.look, pl.A);
   if (src) {
     const c = document.createElement('canvas');
     c.width = c.height = pl.size;
@@ -1066,7 +1138,14 @@ document.addEventListener('click', e => {
   else if (d.pstep) { const at = PARTS.findIndex(x => x.k === route.k), n = PARTS[at + (+d.pstep)]; if (n) { route = Object.assign({}, route, { k: n.k }); render(); window.scrollTo(0, 0); } }
   else if (d.view) { ui.view = d.view; remember(); refreshMon(); }
   else if (d.gview) { ui.gview = d.gview; remember(); document.querySelectorAll('[data-gview]').forEach(b => b.setAttribute('aria-pressed', b.dataset.gview === ui.gview)); refillGallery(PART.get(route.k)); }
-  else if (d.turn && m && p) { turn(m, p, +d.turn); commit(m, p); refreshMon(); }
+  else if (d.tf && m && p) { setTf(m, p, d.tf, ownTf(m, p, d.tf) + (+d.by)); commit(m, p); refreshMon(); }
+  else if (d.partStep && m) {
+    const order = SLOTS.flatMap(sl => PARTS.filter(x => slotOf(x) === sl)), at = order.findIndex(x => x.k === ui.part);
+    ui.part = order[(at + (+d.partStep) + order.length) % order.length].k;
+    remember(); refreshMon();
+    const sel = $('#tray [aria-pressed="true"]');
+    if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
   else if (d.look) {
     const pp = route.s === 'part' ? PART.get(route.k) : p;
     if (pp) {
@@ -1102,6 +1181,14 @@ document.addEventListener('input', e => {
   if (t.id === 'q') { clearTimeout(qTimer); qTimer = setTimeout(() => { ui.q = t.value; remember(); renderList(); }, 120); }
   else if (t.id === 'mon-note' && route.s === 'mon') { monEdit(route.k).note = t.value; save('mons', route.k, 900); }
   else if (t.id === 'part-note' && route.s === 'part') { partEdit(route.k).note = t.value; save('parts', route.k, 900); }
+  else if (t.dataset && t.dataset.tfSlider && route.s === 'mon') {  // live while the thumb moves; saved when it lets go
+    const m = MON.get(route.k), p = PART.get(ui.part), f = t.dataset.tfSlider;
+    if (m && p) { setTf(m, p, f, +t.value); $('#tfv-' + f).textContent = ownTf(m, p, f) + TF[f].unit; drawStage(); }
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target, m = route.s === 'mon' ? MON.get(route.k) : null, p = PART.get(ui.part);
+  if (t.dataset && t.dataset.tfSlider && m && p) { commit(m, p); refreshMon(); }
 });
 document.addEventListener('focusout', e => {
   const t = e.target;

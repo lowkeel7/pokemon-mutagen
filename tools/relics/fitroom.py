@@ -16,11 +16,13 @@ A spot is a point on the wearer per view and slot (HEAD the head line's middle, 
 BACK 4 px under it facing us and 14 facing away, BODY the drawn box's middle); a hook is the part's
 point that lands on it (16, 26 - dy for a head part, 16, 16 - dy otherwise), with a second hook, the
 hat (16, 29 - dy), for head parts on a wearer whose head is its body or who has none. With nothing
-moved this is exactly FindAnchor's placement. A turn (degrees, clockwise) adds up the same three ways
-and pivots on the hook; the page draws it as the GBA's affine sprites would (a double-size 64x64 box,
-8.8 fixed-point matrix, nearest pixel), so what it shows is what the hardware can do. From behind a
+moved this is exactly FindAnchor's placement. A part is also shaped: spin (all the way round), size,
+turn (about the up axis, so it narrows) and skew, each adding up (size multiplying) the same three ways
+and pivoting on the hook. The page draws them as the GBA's affine sprites would (one 2x2 matrix, 8.8
+fixed point, nearest pixel), so what it shows is what the hardware can do. From behind a
 part can look as cut, as its front mirrored, plain (its outline and main colour, details filled: still
-its own pixels' colours, nothing drawn) or not be seen at all.
+its own pixels' colours) or not be seen at all, or be drawn new where the owner asks for it (AI-made
+art may fill the gaps, the owner's word of 2026-11-10; a drawn back rides in the data as px.d).
 """
 import argparse
 import base64
