@@ -240,6 +240,7 @@ button { cursor: pointer; }
 .tf-label { font: 400 11px/1 var(--pixel); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .tf-btn { height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 18px; }
 .tf-slider { width: 100%; margin: 0; accent-color: var(--accent-fill); }
+.tf-flip { grid-column: 2 / -1; }
 .tf-val { font: 400 12px/1 var(--pixel); color: var(--accent); text-align: right; font-variant-numeric: tabular-nums; }
 textarea { width: 100%; min-height: 88px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); resize: vertical; line-height: 1.45; }
 .fitbar {
@@ -338,9 +339,10 @@ let stack = [];
 let homeScroll = 0;
 
 function planOf(m) {
-  const sh = SHAPES[m.s];
+  const sh = SHAPES[m.s], a = m.an && m.an.f;
+  const marked = a ? { head: a[19] & 2 ? 'merged' : 'head', arms: !!(a[19] & 1) } : {};  // read off its sprite
   return Object.assign({ head: 'head', build: 'biped', arms: false, tail: false, wings: false },
-    sh ? sh[1] : {}, OWNER_SAYS[m.k] || {}, (edits.mons[m.k] || {}).plan || {});
+    sh ? sh[1] : {}, marked, OWNER_SAYS[m.k] || {}, (edits.mons[m.k] || {}).plan || {});
 }
 function spotOf(m, v, slot) {
   const e = edits.mons[m.k], p = e && e.pts && e.pts[v] && e.pts[v][slot];
@@ -355,7 +357,89 @@ function hookOf(p, v, kind) {
   const e = edits.parts[p.k], h = e && e[kind] && e[kind][v];
   return h ? h.slice() : hookDefault(p, slotOf(p), kind);
 }
-function pairOf(m, p) { const e = edits.mons[m.k]; return (e && e.pairs && e.pairs[p.k]) || {}; }
+function pairOf(m, p) {  // yours where you've set it, else Claude's fit, else nothing (the game's placement)
+  const e = edits.mons[m.k], mine = e && e.pairs && e.pairs[p.k];
+  if (mine && Object.keys(mine).length) return mine;
+  return claudePair(m, p) || {};
+}
+function ownPair(m, p) {  // the pair record you change: Claude's fit becomes yours, as it stands, the first time you touch it
+  const e = monEdit(m.k);
+  e.pairs = e.pairs || {};
+  if (!e.pairs[p.k] || !Object.keys(e.pairs[p.k]).length) {
+    e.pairs[p.k] = clone(claudePair(m, p) || {});
+    delete e.pairs[p.k].by;
+  }
+  return e.pairs[p.k];
+}
+
+// ---- Claude's fit: each part worn by what it is (p.w, from fitroom.py's WEAR) on the body points marked on each sprite (m.an) ----
+const mid = (a, b) => [Math.round((a[0] + b[0]) / 2), Math.round((a[1] + b[1]) / 2)];
+const lerp = (a, b, t) => [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t)];
+function anat(m, v) {
+  const a = m.an && m.an[v];
+  if (!a) return null;
+  const pt = i => (a[i] < 0 ? null : [a[i], a[i + 1]]);
+  const o = { head: [a[0], a[1]], hw: Math.max(4, a[2]), tilt: a[3], crown: pt(4), eyes: pt(6), mouth: pt(8), hand: pt(10),
+    back: pt(12), waist: pt(14), tail: pt(16), h: Math.max(8, a[18]), flags: a[19] };
+  o.face = o.eyes && o.mouth ? mid(o.eyes, o.mouth) : o.eyes || o.mouth || o.head;
+  o.chest = lerp(o.head, o.waist || [o.head[0], Math.min(63, o.head[1] + o.hw)], 0.55);
+  o.brow = o.crown && o.eyes ? mid(o.crown, o.eyes) : o.crown || o.head;
+  return o;
+}
+const bbCache = new Map();
+function bboxOf(p, v) {
+  let b = bbCache.get(p.k + v);
+  if (!b) {
+    const d = pixelsOf(p, v);
+    let x0 = 32, y0 = 32, x1 = -1, y1 = -1;
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if (d[(y * 32 + x) * 4 + 3]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    b = x1 < 0 ? [0, 0, 31, 31] : [x0, y0, x1, y1];
+    bbCache.set(p.k + v, b);
+  }
+  return b;
+}
+function claudeFit(m, p, v) {
+  const base = p.w, A = anat(m, v), F = anat(m, 'f');
+  if (!base || !base.at || !A || !F) return null;
+  if (base.front && v === 'b') return { hide: true };
+  const r = base.hat && planOf(m).head !== 'head' ? Object.assign({}, base, base.hat) : base;
+  const at = r.at.map(k => A[k]).find(Boolean);
+  if (!at || (r.needs && !F[r.needs])) return { hide: true };
+  const dm = MON.get(p.dk), D = dm && anat(dm, 'f');
+  let size = 100;
+  const headW = X => X.hw * (X.flags & 2 ? 0.6 : 1);  // a Pokémon whose head is its body: the top of it is the head
+  if (D && r.fit === 'head') size = 100 * (r.k || 1) * headW(F) / headW(D);
+  else if (D && r.fit === 'body') size = 100 * (r.k || 1) * F.h / D.h;
+  size = Math.max(40, Math.min(250, Math.round(size / 5) * 5));
+  const faces = v === 'f' ? (A.flags & 8) !== 0 : (A.flags & 4) !== 0;
+  const flip = r.dir > 0 ? faces : r.dir < 0 ? !faces : false;
+  const Db = dm && anat(dm, 'b'), donorTilt = !D ? 0 : v === 'f' ? D.tilt : p.bm ? -D.tilt : Db ? Db.tilt : 0;
+  const bb = bboxOf(p, v), u = v === 'b' && r.dir ? 1 - r.grip[0] : r.grip[0];
+  const hook = [Math.round(bb[0] + u * (bb[2] - bb[0])), Math.round(bb[1] + r.grip[1] * (bb[3] - bb[1]))];
+  const turn = norm((r.tilt ? A.tilt - (flip ? -donorTilt : donorTilt) : 0) + (r.spin || 0) * (flip ? -1 : 1));
+  return { at, hook, size, turn, flip, behind: v === 'f' && !!r.behind };
+}
+const claudeCache = new Map();
+function claudePair(m, p) {  // Claude's fit for both sides, shaped like a pair record
+  const key = m.k + '|' + p.k;
+  if (claudeCache.has(key)) return claudeCache.get(key);
+  let out = null;
+  for (const v of ['f', 'b']) {
+    const c = claudeFit(m, p, v);
+    if (!c) continue;
+    out = out || { by: 'claude' };
+    if (c.hide) { out.hide = Object.assign(out.hide || {}, { [v]: true }); continue; }
+    const s = spotOf(m, v, slotOf(p));
+    out[v] = [c.at[0] - s[0], c.at[1] - s[1]];
+    (out.hook = out.hook || {})[v] = c.hook;
+    (out.behind = out.behind || {})[v] = c.behind;
+    if (c.turn) (out.turn = out.turn || {})[v] = c.turn;
+    if (c.size !== 100) (out.size = out.size || {})[v] = c.size;
+    if (c.flip) (out.flip = out.flip || {})[v] = true;
+  }
+  claudeCache.set(key, out);
+  return out;
+}
 const norm = a => { a = ((a % 360) + 360) % 360; return a > 180 ? a - 360 : a; };
 function lookOf(p) { return (edits.parts[p.k] || {}).look || 'game'; }
 // How a part is shaped on a wearer, each adding up (size multiplying) the same three ways a move does: the pair,
@@ -366,11 +450,13 @@ const TF = {
   size: { label: 'Size', unit: '%', lo: 25, hi: 300, step: 5, def: 100 },
   yaw: { label: 'Turn', unit: '°', lo: -85, hi: 85, step: 1, def: 0 },
   skew: { label: 'Skew', unit: '°', lo: -60, hi: 60, step: 1, def: 0 },
+  flip: { label: 'Flip', bool: true, def: false },
 };
 const clampTf = (f, a) => Math.max(TF[f].lo, Math.min(TF[f].hi, a));
 function tfOf(m, v, p, slot, f) {
   const me = edits.mons[m.k], pe = edits.parts[p.k], pr = pairOf(m, p);
   const a = me && me[f] && me[f][v] && me[f][v][slot], b = pe && pe[f] && pe[f][v], c = pr[f] && pr[f][v];
+  if (f === 'flip') return !!a !== !!b !== !!c;
   if (f === 'size') return clampTf('size', Math.round((a || 100) * (b || 100) * (c || 100) / 10000));
   const t = (a || 0) + (b || 0) + (c || 0);
   return f === 'turn' ? norm(t) : clampTf(f, t);
@@ -378,16 +464,19 @@ function tfOf(m, v, p, slot, f) {
 // The forward map from the part's pixels (about its cell's middle) to the screen: slant, narrow, size, then spin.
 function matrixOf(tf) {
   const r = tf.turn * Math.PI / 180, k = Math.tan(tf.skew * Math.PI / 180), w = Math.cos(tf.yaw * Math.PI / 180), z = tf.size / 100;
-  const c = Math.cos(r), n = Math.sin(r);
-  return [z * c * w, z * (c * k - n), z * n * w, z * (n * k + c)];
+  const c = Math.cos(r), n = Math.sin(r), x = tf.flip ? -w : w;
+  return [z * c * x, z * (c * k - n), z * n * x, z * (n * k + c)];
 }
 function placeOf(m, v, p) {
   const slot = slotOf(p), kind = kindFor(m, slot);
-  const s = spotOf(m, v, slot), h = hookOf(p, v, kind), pr = pairOf(m, p), o = pr[v] || [0, 0];
-  const tf = { turn: tfOf(m, v, p, slot, 'turn'), size: tfOf(m, v, p, slot, 'size'), yaw: tfOf(m, v, p, slot, 'yaw'), skew: tfOf(m, v, p, slot, 'skew') };
+  const s = spotOf(m, v, slot), pr = pairOf(m, p), o = pr[v] || [0, 0];
+  const h = pr.hook && pr.hook[v] ? pr.hook[v].slice() : hookOf(p, v, kind);
+  const tf = {};
+  for (const f of Object.keys(TF)) tf[f] = tfOf(m, v, p, slot, f);
   const look = v === 'b' ? lookOf(p) : 'game';
-  const pl = { behind: slot === 'BACK' && v === 'f', hidden: !!pr.hide, gone: look === 'hidden', slot, kind, look, tf };
-  if (!tf.turn && !tf.yaw && !tf.skew && tf.size === 100) return Object.assign(pl, { x: s[0] - h[0] + o[0], y: s[1] - h[1] + o[1], size: 32, A: null });
+  const pl = { behind: pr.behind && v in pr.behind ? !!pr.behind[v] : slot === 'BACK' && v === 'f', hidden: pr.hide === true || !!(pr.hide && pr.hide[v]),
+    gone: look === 'hidden', slot, kind, look, tf, claude: pr.by === 'claude' };
+  if (!tf.turn && !tf.yaw && !tf.skew && tf.size === 100 && !tf.flip) return Object.assign(pl, { x: s[0] - h[0] + o[0], y: s[1] - h[1] + o[1], size: 32, A: null });
   // The GBA draws a shaped sprite about its middle; the box shifts so the hook stays on the spot.
   const A = matrixOf(tf), dx = h[0] - 16, dy = h[1] - 16;
   const ox = Math.round(A[0] * dx + A[1] * dy), oy = Math.round(A[2] * dx + A[3] * dy);
@@ -500,6 +589,7 @@ function prune(o) {  // drop empty objects so a reset leaves nothing behind
 let db = null, loaded = false, readOnly = false, lastError = '';
 const writer = { timers: new Map(), busy: new Set(), again: new Set(), dirty: new Map() };
 function save(coll, key, delay = 450) {
+  claudeCache.clear();
   const id = coll + '/' + docId(key);
   const src = coll === 'mons' ? monEdit(key) : partEdit(key);
   src.t = Date.now();
@@ -565,6 +655,7 @@ window.addEventListener('online', () => sendWaiting(true));
 window.addEventListener('pagehide', () => sendWaiting(true));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendWaiting(true); });
 function applySnap(coll, snap) {
+  claudeCache.clear();
   const into = coll === 'mons' ? edits.mons : edits.parts, known = coll === 'mons' ? MON : PART;
   for (const ch of snap.docChanges()) {
     const key = keyOf(ch.doc.id);
@@ -668,7 +759,7 @@ function renderHome() {
   screen.innerHTML = `
     <section class="home-head">
       <h1>Put each part where it belongs</h1>
-      <p>Open a Pokémon, try parts on it and drag them into place. Set its body, leave notes, then mark it fitted. Claude reads every fit and note from here.</p>
+      <p>Open a Pokémon, try parts on it and fix where they sit. Each part starts on Claude’s fit, worked out from the part and the Pokémon’s body; anything you move becomes your fit. Mark a Pokémon fitted when it looks right. Claude reads every fit and note from here.</p>
       <div class="meter"><div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div><span class="meter-text" id="meter-text"></span></div>
       <p class="hint" id="sync-note" hidden></p>
     </section>
@@ -805,7 +896,9 @@ function refreshMon(first) {
   const p = PART.get(ui.part) || null;
   $('#view-hint').textContent = ui.view === 'b' ? 'How your Pokémon looks in battle' : 'How it looks on its summary';
   $('#tray').innerHTML = trayHtml(p);
-  $('#stage-name').innerHTML = p ? `<strong>${esc(p.n)}</strong><span>on ${esc(m.n)} · ${SLOT_WORD[slotOf(p)]}${kindFor(m, slotOf(p)) === 'hat' ? ', as a hat' : ''}</span>` : `<strong>${esc(m.n)}</strong><span>no part on</span>`;
+  const mine = !!(p && ((edits.mons[m.k] || {}).pairs || {})[p.k] && Object.keys(edits.mons[m.k].pairs[p.k]).length);
+  const whose = !p ? '' : mine ? 'your fit' : claudePair(m, p) ? 'Claude’s fit' : 'the game’s place';
+  $('#stage-name').innerHTML = p ? `<strong>${esc(p.n)}</strong><span>on ${esc(m.n)} · ${whose}</span>` : `<strong>${esc(m.n)}</strong><span>no part on</span>`;
   $('#move').innerHTML = moveHtml(m, p);
   $('#plan').innerHTML = planHtml(m);
   const ma = $('#mon-asks');
@@ -855,7 +948,7 @@ function moveHtml(m, p) {
         <button class="s" data-nudge="0,1" aria-label="Down one pixel">▼</button>
       </div>
       <div class="pad-side">
-        <button class="btn" data-reset>Put back where the game has it</button>
+        <button class="btn" data-reset>${ui.scope === 'pair' && claudePair(m, p) ? 'Back to Claude’s fit' : 'Put back where the game has it'}</button>
         <button class="btn" data-hide aria-pressed="${pl.hidden}">${pl.hidden ? 'Hidden on ' + esc(m.n) + ' · show' : 'Hide it on ' + esc(m.n)}</button>
       </div>
     </div>
@@ -864,6 +957,7 @@ function moveHtml(m, p) {
 }
 function tfRow(m, p, f) {
   const t = TF[f], val = ownTf(m, p, f);
+  if (t.bool) return `<div class="tf-row"><span class="tf-label">${t.label}</span><button class="btn tf-flip" data-flip aria-pressed="${!!val}">${val ? 'Flipped: facing the other way' : 'Face the other way'}</button></div>`;
   return `<div class="tf-row"><label class="tf-label" for="tf-${f}">${t.label}</label>
     <button class="tf-btn" data-tf="${f}" data-by="-${t.step}" aria-label="${t.label} down">−</button>
     <input class="tf-slider" id="tf-${f}" type="range" min="${t.lo}" max="${t.hi}" step="${t.step}" value="${val}" data-tf-slider="${f}">
@@ -893,14 +987,13 @@ function scopeBox(m, p, f, make) {  // the object holding what the changes apply
     if (make) e[f] = e[f] || {};
     return e && e[f] ? [e[f], v] : null;
   }
-  const e = make ? monEdit(m.k) : edits.mons[m.k];
-  if (make) { e.pairs = e.pairs || {}; e.pairs[p.k] = e.pairs[p.k] || {}; e.pairs[p.k][f] = e.pairs[p.k][f] || {}; }
-  const q = e && e.pairs && e.pairs[p.k] && e.pairs[p.k][f];
+  if (make) { const q = ownPair(m, p); q[f] = q[f] || {}; return [q[f], v]; }
+  const q = pairOf(m, p)[f];
   return q ? [q, v] : null;
 }
 function ownTf(m, p, f) { const b = scopeBox(m, p, f, false); return b && b[0][b[1]] != null ? b[0][b[1]] : TF[f].def; }
 function setTf(m, p, f, val) {
-  val = f === 'turn' ? norm(val) : clampTf(f, val);
+  val = f === 'flip' ? !!val : f === 'turn' ? norm(val) : clampTf(f, val);
   const b = scopeBox(m, p, f, true);
   if (val === TF[f].def) delete b[0][b[1]]; else b[0][b[1]] = val;
 }
@@ -911,7 +1004,7 @@ function planHtml(m) {
     <div class="chips" role="radiogroup" aria-label="Head">${radio('head', HEAD_OPTS)}</div>
     <div class="chips" role="radiogroup" aria-label="Legs">${radio('build', BUILD_OPTS)}</div>
     <div class="chips" role="group" aria-label="Has">${HAS_OPTS.map(([k, l]) => `<button class="chip" aria-pressed="${!!pl[k]}" data-has="${k}">${l}</button>`).join('')}</div>
-    <p class="hint">${Object.keys(mine).length ? 'Set by you.' : `A first guess from the Pokédex${sh ? ', which files it under ' + esc(sh[0]) : ''}${OWNER_SAYS[m.k] ? ' and what you said about it' : ''}. Fix what's wrong.`} When the head is the body, head parts sit on top as hats.</p>`;
+    <p class="hint">${Object.keys(mine).length ? 'Set by you.' : `A first guess from its sprite and the Pokédex${sh ? ', which files it under ' + esc(sh[0]) : ''}${OWNER_SAYS[m.k] ? ' and what you said about it' : ''}. Fix what's wrong.`} When the head is the body, head parts sit on top as hats.</p>`;
 }
 function hudHtml(m, p) {
   const v = ui.view;
@@ -924,7 +1017,7 @@ function hudHtml(m, p) {
   const words = [];
   if (d[0]) words.push(Math.abs(d[0]) + (d[0] > 0 ? ' RIGHT' : ' LEFT'));
   if (d[1]) words.push(Math.abs(d[1]) + (d[1] > 0 ? ' DOWN' : ' UP'));
-  const t = pl.tf, shape = [t.turn ? 'SPIN ' + t.turn + '°' : '', t.size !== 100 ? 'SIZE ' + t.size + '%' : '', t.yaw ? 'TURN ' + t.yaw + '°' : '', t.skew ? 'SKEW ' + t.skew + '°' : ''].filter(Boolean).join(' · ');
+  const t = pl.tf, shape = [t.flip ? 'FLIPPED' : '', t.turn ? 'SPIN ' + t.turn + '°' : '', t.size !== 100 ? 'SIZE ' + t.size + '%' : '', t.yaw ? 'TURN ' + t.yaw + '°' : '', t.skew ? 'SKEW ' + t.skew + '°' : ''].filter(Boolean).join(' · ');
   const left = pl.gone ? 'NOT SEEN FROM BEHIND' : `${pl.size === 32 ? 'CELL' : 'BOX'} AT ${pl.x},${pl.y}${shape ? ' · ' + shape : ''}${pl.hidden ? ' · HIDDEN' : ''}${pl.look === 'draw' && !p.px.d ? ' · BACK TO BE DRAWN' : ''}`;
   return `<span>${left}</span><span>${words.length ? '<b>' + words.join(' ') + '</b> FROM THE GAME' : 'WHERE THE GAME HAS IT'}</span>`;
 }
@@ -994,9 +1087,8 @@ function change(m, p, dx, dy, base) {
     e[pl.kind] = e[pl.kind] || {};
     e[pl.kind][v] = [b[0] - dx, b[1] - dy];
   } else {
-    const b = base || (pairOf(m, p)[v] || [0, 0]), e = monEdit(m.k);
-    e.pairs = e.pairs || {}; e.pairs[p.k] = e.pairs[p.k] || {};
-    e.pairs[p.k][v] = [b[0] + dx, b[1] + dy];
+    const b = base || (pairOf(m, p)[v] || [0, 0]);
+    ownPair(m, p)[v] = [b[0] + dx, b[1] + dy];
   }
 }
 function baseOf(m, p) {
@@ -1008,6 +1100,12 @@ function commit(m, p) {
 }
 function reset(m, p) {  // the place and the shape, for what the changes apply to, on this side
   const v = ui.view, pl = placeOf(m, v, p);
+  if (ui.scope === 'pair') {  // your fit of this pair goes; Claude's fit (or the game's) shows again
+    const e = edits.mons[m.k];
+    if (e && e.pairs) delete e.pairs[p.k];
+    save('mons', m.k); refreshMon();
+    return;
+  }
   for (const f of Object.keys(TF)) { const b = scopeBox(m, p, f, false); if (b) delete b[0][b[1]]; }
   if (ui.scope === 'spot') { const e = edits.mons[m.k]; if (e && e.pts && e.pts[v]) delete e.pts[v][pl.slot]; save('mons', m.k); }
   else if (ui.scope === 'part') { const e = edits.parts[p.k]; if (e && e[pl.kind]) delete e[pl.kind][v]; save('parts', p.k); }
@@ -1138,6 +1236,7 @@ document.addEventListener('click', e => {
   else if (d.pstep) { const at = PARTS.findIndex(x => x.k === route.k), n = PARTS[at + (+d.pstep)]; if (n) { route = Object.assign({}, route, { k: n.k }); render(); window.scrollTo(0, 0); } }
   else if (d.view) { ui.view = d.view; remember(); refreshMon(); }
   else if (d.gview) { ui.gview = d.gview; remember(); document.querySelectorAll('[data-gview]').forEach(b => b.setAttribute('aria-pressed', b.dataset.gview === ui.gview)); refillGallery(PART.get(route.k)); }
+  else if ('flip' in d && m && p) { setTf(m, p, 'flip', !ownTf(m, p, 'flip')); commit(m, p); refreshMon(); }
   else if (d.tf && m && p) { setTf(m, p, d.tf, ownTf(m, p, d.tf) + (+d.by)); commit(m, p); refreshMon(); }
   else if (d.partStep && m) {
     const order = SLOTS.flatMap(sl => PARTS.filter(x => slotOf(x) === sl)), at = order.findIndex(x => x.k === ui.part);
@@ -1160,8 +1259,8 @@ document.addEventListener('click', e => {
   else if (d.nudge && m && p) { const [dx, dy] = d.nudge.split(',').map(Number); change(m, p, dx, dy); commit(m, p); refreshMon(); }
   else if ('reset' in d && m && p) reset(m, p);
   else if ('hide' in d && m && p) {
-    const e = monEdit(m.k); e.pairs = e.pairs || {}; e.pairs[p.k] = e.pairs[p.k] || {};
-    if (e.pairs[p.k].hide) delete e.pairs[p.k].hide; else e.pairs[p.k].hide = true;
+    const q = ownPair(m, p);
+    if (q.hide) delete q.hide; else q.hide = true;
     save('mons', m.k); refreshMon();
   }
   else if (d.plan && m) { const e = monEdit(m.k); e.plan = Object.assign({}, e.plan, { [d.plan]: d.val }); save('mons', m.k); refreshMon(); }

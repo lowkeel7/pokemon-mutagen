@@ -41,6 +41,87 @@ import cut  # noqa: E402
 from PIL import Image  # noqa: E402
 
 OUT = os.path.join(ROOT, "build/fitroom")
+ANATOMY = os.path.join(HERE, "anatomy.json")
+
+# How each part is worn, read off what it is (its 3D shape and use) and the owner's fits on Sableye and Poliwhirl
+# (2026-11-10). at: the body points to try in turn (head, crown, eyes, mouth, hand, back, waist, tail, and the
+# derived face, chest, brow); grip: the part's own point that goes there, as fractions of its drawn box (x, y);
+# fit: what sizes it, the wearer's head ("head", by head widths) or its height ("body"), against the donor's, times
+# k; tilt: turns with the head (less the donor's own head tilt, which the cut carries); spin: degrees more; dir: 1 faces
+# the way the wearer faces (flipped if need be), -1 the other way (a plume that streams back);
+# behind: drawn behind the Pokémon when it faces us; front: not seen from behind; needs: hidden without that point;
+# hat: what changes on a Pokémon whose head is its body (a helm becomes a hat).
+HELM = dict(at=["eyes", "head"], grip=(0.58, 0.45), fit="head", k=1.5, tilt=1, dir=1,
+            hat=dict(at=["crown"], grip=(0.5, 1.0), spin=40, k=1.35))
+WEAR = {
+    "cubone_skull": HELM, "charizard_skull": HELM,
+    "head_shell": dict(at=["crown"], grip=(0.5, 0.7), fit="head", k=1.2, tilt=1, dir=1),
+    "arbok_venom": dict(at=["chest", "head"], grip=(0.5, 0.5), fit="head", front=1),
+    "togepi_shell": dict(at=["crown"], grip=(0.5, 0.3), fit="head", k=1.0, tilt=1, spin=180),
+    "pupitar_shell": dict(at=["crown"], grip=(0.5, 0.85), fit="head", k=1.2, tilt=1, dir=1),
+    "lotad_lily": dict(at=["crown"], grip=(0.5, 0.85), fit="head", k=0.8, tilt=1, dir=1),
+    "swellow_tail": dict(at=["tail", "back"], grip=(0.1, 0.95), fit="body", dir=1, behind=1),
+    "kirlia_antenna": dict(at=["crown"], grip=(0.5, 1.0), fit="head", tilt=1),
+    "breloom_cap": dict(at=["crown"], grip=(0.5, 0.8), fit="head", k=1.2, tilt=1, spin=-35, dir=1),
+    "hariyama_pants": dict(at=["waist"], grip=(0.5, 0.45), fit="body", needs="waist"),
+    "sableye_eyes": dict(at=["eyes"], grip=(0.5, 0.5), fit="head", tilt=1, front=1),
+    "roselia_rose": dict(at=["hand", "crown"], grip=(0.5, 0.95), fit="body"),
+    "sharpedo_skin": dict(at=["crown"], grip=(0.5, 1.0), fit="head", tilt=1, dir=1),
+    "flygon_eyes": dict(at=["eyes"], grip=(0.5, 0.5), fit="head", tilt=1, front=1),
+    "duskull_mask": dict(at=["eyes"], grip=(0.3, 0.4), fit="head", k=1.2, tilt=1, dir=1, front=1),
+    "metagross_cross": dict(at=["eyes"], grip=(0.5, 0.5), fit="head", k=1.35, tilt=1, front=1),
+    "bastiodon_shield": dict(at=["hand", "face"], grip=(0.5, 0.5), fit="body", dir=1),
+    "skuntank_oil": dict(at=["tail", "back"], grip=(0.05, 0.85), fit="body", dir=1, behind=1),
+    "scyther_wings": dict(at=["back"], grip=(0.5, 0.9), fit="body", behind=1),
+    "lapras_shell": dict(at=["back"], grip=(0.5, 0.65), fit="body", dir=1, behind=1),
+    "mareep_wool": dict(at=["chest", "head"], grip=(0.5, 0.5), fit="body", dir=1),
+    "sneasel_feather": dict(at=["crown"], grip=(0.4, 1.0), fit="head", tilt=1, dir=1),
+    "magcargo_shell": dict(at=["back"], grip=(0.5, 0.65), fit="body", dir=1, behind=1),
+    "kabutops_cleavers": dict(at=["hand", "mouth"], grip=(0.5, 1.0), fit="body"),
+    "pinsir_horns": dict(at=["crown"], grip=(0.5, 1.0), fit="head", k=0.85, tilt=1),
+    "beedrill_stinger": dict(at=["chest"], grip=(0.5, 0.5), fit="body"),
+    "pidgeot_feathers": dict(at=["crown"], grip=(0.1, 0.85), fit="head", tilt=1, dir=1, behind=1),
+    "predator_teeth": dict(at=["mouth"], grip=(0.5, 0.3), fit="head", tilt=1, dir=1),
+    "sandslash_claws": dict(at=["hand"], grip=(0.5, 0.5), fit="body", dir=1, needs="hand"),
+    "drill_horn": dict(at=["brow"], grip=(0.85, 0.7), fit="head", tilt=1, dir=1),
+    "bayleef_leaf_blade": dict(at=["crown"], grip=(0.5, 0.9), fit="head", tilt=1, dir=1),
+    "loudred_ears": dict(at=["head"], grip=(0.5, 0.5), fit="head", k=1.3, tilt=1),
+    "seviper_venom": dict(at=["mouth"], grip=(0.5, 0.2), fit="head", tilt=1),
+    "absol_blade": dict(at=["crown"], grip=(0.5, 0.95), fit="head", tilt=1, dir=1),
+    "empoleon_trident": dict(at=["crown"], grip=(0.5, 1.0), fit="head", tilt=1),
+    "mamoswine_tusk": dict(at=["mouth", "head"], grip=(0.5, 0.25), fit="head", tilt=1),
+    "octillery_cannon": dict(at=["mouth"], grip=(0.8, 0.5), fit="head", tilt=1, dir=1),
+    "haxorus_blade": dict(at=["face", "head"], grip=(0.5, 0.5), fit="head", tilt=1),
+    "tinkaton_hammer": dict(at=["hand", "mouth"], grip=(0.1, 0.85), fit="body", dir=1),
+    "boxing_gloves": dict(at=["chest"], grip=(0.5, 0.5), fit="head", needs="hand"),
+    "sceptile_tail": dict(at=["tail", "back"], grip=(0.6, 1.0), fit="body", dir=1, behind=1),
+    "bulbasaur_bulb": dict(at=["back"], grip=(0.5, 0.9), fit="body", dir=1, behind=1),
+    "heracross_shell": dict(at=["back"], grip=(0.5, 0.6), fit="body", dir=1, behind=1),
+    "shiftry_bark": dict(at=["waist", "chest"], grip=(0.5, 0.5), fit="body", dir=1),
+    "spoink_pearl": dict(at=["crown"], grip=(0.5, 1.0), fit="head", tilt=1),
+    "shinx_star": dict(at=["tail", "crown"], grip=(0.5, 0.9), fit="head"),
+    "shuckle_shell": dict(at=["back"], grip=(0.5, 0.6), fit="body", dir=1, behind=1),
+    "beautifly_proboscis": dict(at=["crown"], grip=(0.55, 0.0), fit="head", tilt=1, spin=170),
+    "hypno_pendulum": dict(at=["hand", "mouth"], grip=(0.0, 0.0), fit="body", dir=1),
+    "sunflora_petals": dict(at=["head"], grip=(0.5, 0.5), fit="head", k=1.1, behind=1),
+    "shedinja_shell": dict(at=["back"], grip=(0.5, 0.5), fit="body", behind=1),
+}
+POINTS = ["crown", "eyes", "mouth", "hand", "back", "waist", "tail"]
+
+
+def anatomy_row(a):
+    """One view's marked body points, packed: head x, y, width, tilt; then x, y of each of POINTS (-1, -1
+    when absent); height; flags (1 arms, 2 head is the body, 4 faces left, 8 faces right)."""
+    if not a or not a.get("head"):
+        return None
+    row = [int(round(v)) for v in a["head"][:4]]
+    for k in POINTS:
+        pt = a.get(k)
+        row += [int(round(pt[0])), int(round(pt[1]))] if pt else [-1, -1]
+    face = a.get("face")
+    row += [int(a.get("h") or 0), (1 if a.get("arms") else 0) | (2 if a.get("headIsBody") else 0)
+            | (4 if face == "left" else 8 if face == "right" else 0)]
+    return row
 SHAPES_URL = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv"
 
 
@@ -125,6 +206,12 @@ def build(shapes_csv):
         if fpts and bpts:
             mons.append({"k": folder, "n": title(name), "d": n, "s": shape.get(n, 0), "f": png(fr, p), "b": png(br, p),
                          "a": {"f": fpts, "b": bpts}, "x": {"f": fbox, "b": bbox}})
+    anat = json.load(open(ANATOMY)) if os.path.exists(ANATOMY) else {}
+    for m in mons:
+        a = anat.get(m["k"], {})
+        rows = {v: anatomy_row(a.get(v)) for v in ("f", "b")}
+        if rows["f"] and rows["b"]:
+            m["an"] = rows
     base = {m["k"]: m for m in mons}
     for m in mons:  # a regional form (rattata/alola) takes its species' Pokédex number and body shape
         b = base.get(m["k"].split("/")[0]) if "/" in m["k"] else None
@@ -137,7 +224,8 @@ def build(shapes_csv):
                       "dy": spec.get("dy", 0), "lends": spec.get("lends", ""),
                       "does": f"{spec['ability']} (ability)" if spec.get("ability") else spec.get("effect", ""),
                       "f": png(sheet[:cut.CELL], pal), "b": png(sheet[cut.CELL:], pal), "i": png(icon, pal),
-                      "bm": spec["back"] == cut.MIRROR, "pal": [list(c) for c in pal[:16]],
+                      "bm": spec["back"] == cut.MIRROR, "pal": [list(c) for c in pal[:16]], "dk": spec["donor"],
+                      "w": {k: (list(v) if isinstance(v, tuple) else v) for k, v in WEAR.get(key, {}).items()},
                       "px": {v: "".join("%x" % i for r in rows for i in r)
                              for v, rows in (("f", sheet[:cut.CELL]), ("b", sheet[cut.CELL:]))}})
     return {"mons": mons, "parts": parts}
@@ -152,6 +240,8 @@ def main():
     if not os.path.exists(shapes):
         urllib.request.urlretrieve(SHAPES_URL, shapes)
     data = json.dumps(build(shapes), separators=(",", ":"))
+    with open(os.path.join(OUT, "fitdata.json"), "w") as f:  # for tools/relics/fitsim.py
+        f.write(data)
     page = open(os.path.join(HERE, "fitroom.html")).read().replace("__FITDATA__", data.replace("</", "<\\/"))
     out = os.path.join(OUT, "fitroom.html")
     with open(out, "w") as f:
