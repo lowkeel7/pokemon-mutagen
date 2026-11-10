@@ -1,0 +1,994 @@
+<title>Parts Fitting Room</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Layout: one phone-width column. The stage is a lit light box with the GBA's 8x8 tile grid, in both
+   themes; the rest is the game's banner greys with the strain's magenta for what you act on and the
+   graft's green for what is done. A sticky bar on top, the "fitted, next" bar under the thumb. */
+:root {
+  --ink: #181018;
+  --bg: #F7F4F8;
+  --panel: #ECE6EE;
+  --line: #D9D0DC;
+  --text: #181018;
+  --muted: #625868;
+  --accent: #8A1E9C;
+  --accent-fill: #C43AD6;
+  --accent-soft: #F3DDF6;
+  --on-accent: #FFFFFF;
+  --good: #3F7A0A;
+  --good-fill: #A6F23A;
+  --good-soft: #E4F4CC;
+  --warn: #9A5300;
+  --stage: #FFFFFF;
+  --pad: #181018;
+  --stage-line: rgba(24, 16, 24, .06);
+  --stage-tile: rgba(24, 16, 24, .16);
+  --display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pixel: "Silkscreen", ui-monospace, "SF Mono", Menlo, monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #181018;
+    --panel: #292929;
+    --line: #4A4A4A;
+    --text: #EEEEEE;
+    --muted: #A9A0AC;
+    --accent: #E39BEE;
+    --accent-fill: #C43AD6;
+    --accent-soft: #3A1E40;
+    --on-accent: #FFFFFF;
+    --good: #A6F23A;
+    --good-fill: #A6F23A;
+    --good-soft: #263A12;
+    --warn: #F2B544;
+    --stage: #EFEAF0;
+    --pad: #4A4A4A;
+    --stage-line: rgba(24, 16, 24, .06);
+    --stage-tile: rgba(24, 16, 24, .16);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #181018;
+  --panel: #292929;
+  --line: #4A4A4A;
+  --text: #EEEEEE;
+  --muted: #A9A0AC;
+  --accent: #E39BEE;
+  --accent-fill: #C43AD6;
+  --accent-soft: #3A1E40;
+  --on-accent: #FFFFFF;
+  --good: #A6F23A;
+  --good-fill: #A6F23A;
+  --good-soft: #263A12;
+  --warn: #F2B544;
+  --stage: #EFEAF0;
+  --pad: #4A4A4A;
+  --stage-line: rgba(24, 16, 24, .06);
+  --stage-tile: rgba(24, 16, 24, .16);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.45 var(--display);
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+  padding-block: 0 112px;
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--bg);
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent-fill); outline-offset: 2px; }
+.px { image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; }
+.shell { max-width: 560px; margin: 0 auto; }
+
+/* bar */
+.bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  margin-left: calc(-1 * var(--gutter-l));
+  margin-right: calc(-1 * var(--gutter-r));
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.bar-title { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
+.bar-title strong { font-size: 18px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-title .dex { flex: none; }
+.icon-btn {
+  flex: none;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  font-size: 20px; line-height: 1;
+}
+.icon-btn:disabled { opacity: .35; cursor: default; }
+.sync { flex: none; font: 400 11px/1 var(--pixel); letter-spacing: .04em; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.sync::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--line); }
+.sync[data-state="saved"]::before { background: var(--good-fill); }
+.sync[data-state="saving"]::before, .sync[data-state="loading"]::before { background: var(--accent-fill); }
+.sync[data-state="off"]::before, .sync[data-state="error"]::before, .sync[data-state="slow"]::before, .sync[data-state="readonly"]::before { background: var(--warn); }
+.sync[data-state="off"], .sync[data-state="error"], .sync[data-state="slow"], .sync[data-state="readonly"] { color: var(--warn); }
+
+.dex, .label, .hud, .tray-label, .g-name { font-family: var(--pixel); letter-spacing: .04em; }
+.dex { font-size: 11px; color: var(--muted); }
+.h2 { display: block; margin: 0; font: 400 11px/1.2 var(--pixel); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.hint { margin: 0; font-size: 13.5px; color: var(--muted); }
+.panel { display: grid; gap: 10px; padding-block: 16px; border-top: 1px solid var(--line); }
+
+/* home */
+.home-head { display: grid; gap: 12px; padding-block: 20px 12px; }
+.home-head h1 { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 700; text-wrap: balance; }
+.home-head p { margin: 0; max-width: 60ch; color: var(--muted); }
+.meter { display: grid; gap: 6px; }
+.meter-track { height: 8px; background: var(--panel); border-radius: 2px; overflow: hidden; }
+.meter-fill { height: 100%; width: 0; background: var(--good-fill); }
+.meter-text { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meter-text b { color: var(--text); font-weight: 700; }
+.seg { display: inline-flex; padding: 3px; gap: 3px; background: var(--panel); border-radius: 12px; }
+.seg button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--text); box-shadow: 0 1px 2px rgba(24, 16, 24, .18); }
+.tabs { display: flex; }
+.tabs .seg { width: 100%; }
+.tabs .seg button { flex: 1; }
+.search { width: 100%; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--text);
+  font-size: 14px; font-variant-numeric: tabular-nums;
+}
+.chip[aria-pressed="true"], .chip[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent-fill); color: var(--accent); font-weight: 500; }
+.list-tools { display: grid; gap: 10px; padding-block: 12px; }
+.list { display: grid; }
+.row {
+  display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px;
+  width: 100%; min-height: 72px; padding: 4px 0;
+  border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left;
+  content-visibility: auto; contain-intrinsic-size: auto 73px;
+}
+.thumb { width: 64px; height: 64px; display: grid; place-items: center; background: var(--panel); border-radius: 8px; overflow: hidden; }
+.thumb img { width: 64px; height: 64px; }
+.thumb.icon img { width: 48px; height: 48px; }
+.row-main { display: grid; gap: 2px; min-width: 0; }
+.row-title { display: flex; align-items: baseline; gap: 8px; font-weight: 500; }
+.row-title span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-sub { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pills { display: flex; gap: 4px; }
+.pill { font: 400 10px/1 var(--pixel); letter-spacing: .04em; padding: 5px 6px; border-radius: 4px; background: var(--panel); color: var(--muted); }
+.pill.good { background: var(--good-soft); color: var(--good); }
+.pill.note { background: var(--accent-soft); color: var(--accent); }
+.group-head { display: flex; justify-content: space-between; align-items: baseline; padding-block: 18px 6px; }
+.empty { padding-block: 32px; color: var(--muted); text-align: center; }
+.credit { padding-block: 28px 0; font-size: 12.5px; color: var(--muted); max-width: 60ch; }
+
+/* asks from Claude */
+.asks { display: grid; gap: 8px; padding-block: 12px 0; }
+.ask { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--accent-fill); border-radius: 12px; background: var(--accent-soft); }
+.ask .label { font-size: 10px; color: var(--accent); text-transform: uppercase; }
+.ask p { margin: 0; white-space: pre-wrap; }
+.ask-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-weight: 500; }
+
+/* mon screen */
+.stage-box { position: relative; display: grid; justify-content: center; padding-block: 14px 10px; }
+.stage { display: block; border-radius: 6px; background: var(--stage); touch-action: none; box-shadow: 0 0 0 1px var(--line); cursor: grab; }
+.stage:active { cursor: grabbing; }
+.hud { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 8px; font-size: 11px; color: var(--muted); }
+.hud b { color: var(--accent); font-weight: 400; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-block: 4px 12px; }
+.tray { display: flex; gap: 14px; overflow-x: auto; padding-block: 4px 14px; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+.tray-group { display: grid; gap: 4px; flex: none; }
+.tray-label { font-size: 10px; color: var(--muted); }
+.tray-items { display: flex; gap: 6px; }
+.tray-item { width: 56px; height: 56px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); scroll-snap-align: start; }
+.tray-item img { width: 48px; height: 48px; }
+.tray-item[aria-pressed="true"] { border: 2px solid var(--accent-fill); background: var(--accent-soft); }
+.tray-item.none { font-size: 12px; color: var(--muted); }
+.picked { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.picked strong { font-size: 17px; }
+.scopes { display: grid; gap: 6px; }
+.scope { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: transparent; text-align: left; }
+.scope[aria-checked="true"] { border: 2px solid var(--accent-fill); padding: 9px 11px; background: var(--accent-soft); }
+.scope .sc-label { font-weight: 500; }
+.scope .sc-why { font-size: 13px; color: var(--muted); }
+.nudge-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.pad { display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); gap: 0; }
+.pad button { border: 0; background: var(--pad); color: #EEEEEE; font-size: 18px; }
+.pad .n { grid-area: 1 / 2; border-radius: 8px 8px 0 0; }
+.pad .w { grid-area: 2 / 1; border-radius: 8px 0 0 8px; }
+.pad .e { grid-area: 2 / 3; border-radius: 0 8px 8px 0; }
+.pad .s { grid-area: 3 / 2; border-radius: 0 0 8px 8px; }
+.pad .c { grid-area: 2 / 2; background: var(--pad); display: grid; place-items: center; font: 400 9px/1 var(--pixel); color: #9C9C9C; }
+.pad-side { display: grid; gap: 8px; flex: 1; min-width: 150px; }
+.btn[aria-pressed="true"] { border-color: var(--warn); color: var(--warn); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+textarea { width: 100%; min-height: 88px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); resize: vertical; line-height: 1.45; }
+.fitbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+  padding-top: 10px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+  background: var(--bg); border-top: 1px solid var(--line);
+}
+.fitbar-in { max-width: 560px; margin: 0 auto; display: flex; gap: 8px; }
+.primary { flex: 1; min-height: 50px; border: 0; border-radius: 12px; background: var(--accent-fill); color: var(--on-accent); font-weight: 700; font-size: 16px; }
+.done-btn { flex: 1; min-height: 50px; border: 1px solid var(--good); border-radius: 12px; background: var(--good-soft); color: var(--good); font-weight: 700; }
+.next-btn { flex: none; min-width: 96px; min-height: 50px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-weight: 500; }
+
+/* part screen */
+.cells { display: flex; gap: 12px; justify-content: center; padding-block: 16px 8px; }
+.cells figure { margin: 0; display: grid; gap: 6px; justify-items: center; }
+.cells figcaption { font: 400 11px/1 var(--pixel); color: var(--muted); }
+.cell { display: block; border-radius: 6px; background: var(--stage); box-shadow: 0 0 0 1px var(--line); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 16px; margin: 0; padding-block: 8px 16px; }
+.facts div { display: grid; gap: 2px; }
+.facts dt { font: 400 10px/1.2 var(--pixel); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.g { display: grid; gap: 4px; justify-items: center; padding: 6px 0 8px; border: 1px solid var(--line); border-radius: 10px; background: transparent; content-visibility: auto; contain-intrinsic-size: auto 160px; }
+.g-art { position: relative; width: 128px; height: 128px; overflow: hidden; border-radius: 6px; background: var(--stage); }
+.g-art img { position: absolute; display: block; }
+.g-art .m { left: 0; top: 0; width: 128px; height: 128px; z-index: 1; }
+.g-art .p { width: 64px; height: 64px; z-index: 2; }
+.g-art .p.behind { z-index: 0; }
+.g-art .p.hidden { opacity: .25; }
+.g-name { font-size: 10px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.g-name .ok { width: 8px; height: 8px; border-radius: 2px; background: var(--good-fill); }
+@media (prefers-reduced-motion: no-preference) {
+  .meter-fill { transition: width .4s ease; }
+}
+</style>
+
+<div class="shell">
+  <header class="bar" id="bar"></header>
+  <main id="screen"></main>
+</div>
+<div class="fitbar" id="fitbar" hidden><div class="fitbar-in" id="fitbar-in"></div></div>
+
+<script id="fitdata" type="application/json">__FITDATA__</script>
+<script>
+(() => {
+'use strict';
+const DATA = JSON.parse(document.getElementById('fitdata').textContent);
+const MONS = DATA.mons, PARTS = DATA.parts;
+const MON = new Map(MONS.map(m => [m.k, m]));
+const PART = new Map(PARTS.map(p => [p.k, p]));
+const SLOTS = ['HEAD', 'FACE', 'BODY', 'BACK'];
+const SLOT_WORD = { HEAD: 'head', FACE: 'face', BODY: 'body', BACK: 'back' };
+// The Pokedex's body shapes (PokeAPI) as each Pokemon's starting body; the owner corrects any of them.
+const SHAPES = {
+  1: ['only a head', { head: 'merged', build: 'float' }],
+  2: ['a serpent', { head: 'head', build: 'serpent' }],
+  3: ['fins', { head: 'merged', build: 'fish' }],
+  4: ['a head and arms', { head: 'merged', build: 'float', arms: true }],
+  5: ['a head and a base', { head: 'merged', build: 'float' }],
+  6: ['two legs and a tail', { head: 'head', build: 'biped', arms: true, tail: true }],
+  7: ['a head and legs', { head: 'merged', build: 'biped' }],
+  8: ['four legs', { head: 'head', build: 'quad', tail: true }],
+  9: ['one pair of wings', { head: 'head', build: 'biped', wings: true }],
+  10: ['tentacles or many legs', { head: 'merged', build: 'many' }],
+  11: ['several bodies', { head: 'head', build: 'multi' }],
+  12: ['two legs, no tail', { head: 'head', build: 'biped', arms: true }],
+  13: ['two or more pairs of wings', { head: 'head', build: 'many', wings: true }],
+  14: ['an insect body', { head: 'head', build: 'many' }],
+};
+const OWNER_SAYS = { gengar: { head: 'merged' } };  // "gengar is just a head body"
+const HEAD_OPTS = [['head', 'Has a head'], ['merged', 'Head is the body'], ['none', 'No head']];
+const BUILD_OPTS = [['biped', 'Two legs'], ['quad', 'Four legs'], ['serpent', 'Serpent'], ['fish', 'Fish'], ['float', 'No legs'], ['many', 'Many legs'], ['multi', 'Several bodies']];
+const HAS_OPTS = [['arms', 'Arms'], ['tail', 'Tail'], ['wings', 'Wings']];
+const WORD = Object.fromEntries([...HEAD_OPTS, ...BUILD_OPTS]);
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dexOf = m => '#' + String(m.bd || m.d).padStart(3, '0');
+const fmt = n => n.toLocaleString('en-US');
+const clone = o => JSON.parse(JSON.stringify(o));
+const docId = k => k.replace(/\//g, '~');
+const keyOf = id => id.replace(/~/g, '/');
+
+// ---- state: the game's guesses are in DATA; edits are the owner's, kept in the artifact's db ----
+const edits = { mons: Object.create(null), parts: Object.create(null) };
+let asks = [];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('fitroom.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('fitroom.' + k, JSON.stringify(v)); } catch (e) { /* convenience only */ } },
+};
+const ui = Object.assign({ tab: 'mons', q: '', filter: 'all', view: 'b', scope: 'spot', part: 'cubone_skull', gview: 'b' }, store.get('ui', {}));
+let route = { s: 'home' };
+let stack = [];
+let homeScroll = 0;
+
+function planOf(m) {
+  const sh = SHAPES[m.s];
+  return Object.assign({ head: 'head', build: 'biped', arms: false, tail: false, wings: false },
+    sh ? sh[1] : {}, OWNER_SAYS[m.k] || {}, (edits.mons[m.k] || {}).plan || {});
+}
+function spotOf(m, v, slot) {
+  const e = edits.mons[m.k], p = e && e.pts && e.pts[v] && e.pts[v][slot];
+  return p ? p.slice() : m.a[v][slot].slice();
+}
+function slotOf(p) { const e = edits.parts[p.k]; return (e && e.slot) || p.slot; }
+function kindFor(m, slot) { return slot === 'HEAD' && planOf(m).head !== 'head' ? 'hat' : 'hook'; }
+// The part's own point that lands on the spot. These defaults put every part exactly where the ROM's
+// FindAnchor puts it today (a head part's cell bottom 6 px under the head line; the others centred).
+function hookDefault(p, slot, kind) { return slot === 'HEAD' ? [16, (kind === 'hat' ? 29 : 26) - p.dy] : [16, 16 - p.dy]; }
+function hookOf(p, v, kind) {
+  const e = edits.parts[p.k], h = e && e[kind] && e[kind][v];
+  return h ? h.slice() : hookDefault(p, slotOf(p), kind);
+}
+function pairOf(m, p) { const e = edits.mons[m.k]; return (e && e.pairs && e.pairs[p.k]) || {}; }
+function placeOf(m, v, p) {
+  const slot = slotOf(p), kind = kindFor(m, slot);
+  const s = spotOf(m, v, slot), h = hookOf(p, v, kind), pr = pairOf(m, p), o = pr[v] || [0, 0];
+  return { x: s[0] - h[0] + o[0], y: s[1] - h[1] + o[1], behind: slot === 'BACK' && v === 'f', hidden: !!pr.hide, slot, kind };
+}
+function monEdit(k) { return edits.mons[k] || (edits.mons[k] = {}); }
+function partEdit(k) { return edits.parts[k] || (edits.parts[k] = {}); }
+function isChanged(m) { const e = edits.mons[m.k]; return !!(e && ((e.pts && Object.keys(e.pts).length) || (e.pairs && Object.keys(e.pairs).length) || (e.plan && Object.keys(e.plan).length))); }
+function hasNote(e) { return !!(e && e.note && e.note.trim()); }
+function prune(o) {  // drop empty objects so a reset leaves nothing behind
+  for (const k of Object.keys(o)) {
+    const v = o[k];
+    if (v && typeof v === 'object' && !Array.isArray(v)) { prune(v); if (!Object.keys(v).length) delete o[k]; }
+  }
+  return o;
+}
+
+// ---- the db: one doc per Pokemon or part the owner touched; asks are Claude's questions ----
+let db = null, loaded = false, readOnly = false, lastError = '';
+const writer = { timers: new Map(), busy: new Set(), again: new Set(), dirty: new Map() };
+function save(coll, key, delay = 450) {
+  const id = coll + '/' + docId(key);
+  writer.dirty.set(id, (writer.dirty.get(id) || 0) + 1);
+  clearTimeout(writer.timers.get(id));
+  writer.timers.set(id, setTimeout(() => flush(coll, key), delay));
+  syncState();
+}
+async function flush(coll, key, retried) {
+  const id = coll + '/' + docId(key);
+  writer.timers.delete(id);
+  if (!db || readOnly) { syncState(); return; }
+  if (writer.busy.has(id)) { writer.again.add(id); return; }
+  const ver = writer.dirty.get(id);
+  const src = coll === 'mons' ? edits.mons[key] : edits.parts[key];
+  const body = prune(clone(src || {}));
+  body.t = Date.now();
+  writer.busy.add(id);
+  syncState();
+  try {
+    await db.doc(id).set(body);
+    if (writer.dirty.get(id) === ver) writer.dirty.delete(id);
+    lastError = '';
+  } catch (e) {
+    const code = e && e.code;
+    if (code === 'unavailable' && !retried) {
+      writer.busy.delete(id);
+      setTimeout(() => flush(coll, key, true), 800 + Math.random() * 800);
+      return;
+    }
+    if (code === 'invalid_argument') readOnly = true;
+    lastError = code === 'quota_exceeded' ? 'storage is full' : code === 'invalid_argument' ? 'this view can only look' : 'saving failed, try again';
+  } finally {
+    writer.busy.delete(id);
+    if (writer.again.has(id)) { writer.again.delete(id); flush(coll, key); }
+    syncState();
+  }
+}
+function applySnap(coll, snap) {
+  const into = coll === 'mons' ? edits.mons : edits.parts, known = coll === 'mons' ? MON : PART;
+  for (const ch of snap.docChanges()) {
+    const key = keyOf(ch.doc.id);
+    if (!known.has(key) || writer.dirty.has(coll + '/' + ch.doc.id)) continue;  // our unsaved edits win
+    if (ch.type === 'removed') delete into[key];
+    else into[key] = clone(ch.doc.data() || {});
+  }
+  refresh();
+}
+async function connect() {
+  const c = window.claude;
+  if (!c || typeof c.use !== 'function') { syncState(); return; }
+  let d = null;
+  try { d = await c.use('db'); } catch (e) { d = null; }
+  if (!d) { syncState(); return; }
+  db = d;
+  syncState();
+  const timer = setTimeout(() => { if (!loaded) { slow = true; syncState(); } }, 10000);
+  const done = () => { if (!loaded) { loaded = true; slow = false; clearTimeout(timer); syncState(); } };
+  const fail = e => { clearTimeout(timer); lastError = (e && e.code) === 'revoked' ? 'saving was turned off' : 'saved fits can’t load'; loaded = true; syncState(); };
+  db.collection('mons').onSnapshot(s => { applySnap('mons', s); if (!s.metadata.fromCache) done(); }, fail);
+  db.collection('parts').onSnapshot(s => applySnap('parts', s), fail);
+  db.collection('asks').onSnapshot(s => {
+    asks = s.docs.map(x => Object.assign({ id: x.id }, x.data())).filter(a => a && typeof a.text === 'string' && !a.done);
+    refresh();
+  }, () => {});
+}
+let slow = false;
+function syncState() {
+  let st, word;
+  if (!db) { st = 'off'; word = 'Not saving here'; }
+  else if (readOnly) { st = 'readonly'; word = 'View only'; }
+  else if (lastError) { st = 'error'; word = 'Not saved'; }
+  else if (writer.dirty.size || writer.busy.size) { st = 'saving'; word = 'Saving'; }
+  else if (!loaded) { st = slow ? 'slow' : 'loading'; word = slow ? 'Can’t reach saves' : 'Loading'; }
+  else { st = 'saved'; word = 'Saved'; }
+  const el = $('#sync');
+  if (el) { el.dataset.state = st; el.textContent = word; el.title = lastError || word; }
+  const note = $('#sync-note');
+  if (note) {
+    note.hidden = st !== 'off' && st !== 'error' && st !== 'readonly' && st !== 'slow';
+    note.textContent = st === 'off' ? 'Fits made in this view are not kept. Open this page in Claude, signed in, to save them.'
+      : st === 'readonly' ? 'This view can look but not change fits.'
+      : st === 'slow' ? 'Your saved fits haven’t loaded yet. What you see may be missing your last changes.'
+      : 'Not saved: ' + lastError + '.';
+  }
+}
+
+// ---- rendering ----
+const bar = $('#bar'), screen = $('#screen'), fitbar = $('#fitbar'), fitbarIn = $('#fitbar-in');
+let refreshQueued = false;
+function refresh() {
+  if (refreshQueued) return;
+  refreshQueued = true;
+  requestAnimationFrame(() => {
+    refreshQueued = false;
+    if (route.s === 'mon') refreshMon();
+    else if (route.s === 'part') refreshPart();
+    else if (route.s === 'home') { renderMeter(); if ((document.activeElement || {}).id !== 'q') renderTools(); renderList(); renderHomeAsks(); }
+  });
+}
+function go(r) {
+  if (route.s === 'home') homeScroll = window.scrollY;
+  stack.push(route);
+  route = r;
+  render();
+  window.scrollTo(0, 0);
+}
+function back() {
+  route = stack.pop() || { s: 'home' };
+  render();
+  if (route.s === 'home') window.scrollTo(0, homeScroll);
+}
+function remember() { store.set('ui', ui); store.set('route', route.s === 'home' ? null : { s: route.s, k: route.k }); }
+function render() {
+  remember();
+  if (route.s === 'mon' && MON.has(route.k)) renderMon();
+  else if (route.s === 'part' && PART.has(route.k)) renderPart();
+  else { route = { s: 'home' }; renderHome(); }
+  syncState();
+}
+function askCards(to) {
+  const mine = asks.filter(a => a.to === to);
+  if (!mine.length) return '';
+  return '<div class="asks">' + mine.map(a => `<div class="ask"><span class="label">Claude asks</span><p>${esc(a.text)}</p>
+    <div class="ask-actions"><button class="btn" data-ask-done="${esc(a.id)}">Done</button></div></div>`).join('') + '</div>';
+}
+function onAskDone(id) {
+  if (!db) return;
+  asks = asks.filter(a => a.id !== id);
+  refresh();
+  db.doc('asks/' + id).update({ done: true }).catch(() => {});
+}
+
+// home
+function renderHome() {
+  fitbar.hidden = true;
+  bar.innerHTML = `<div class="bar-title"><strong>Parts Fitting Room</strong></div><span class="sync" id="sync"></span>`;
+  screen.innerHTML = `
+    <section class="home-head">
+      <h1>Put each part where it belongs</h1>
+      <p>Open a Pokémon, try parts on it and drag them into place. Set its body, leave notes, then mark it fitted. Claude reads every fit and note from here.</p>
+      <div class="meter"><div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div><span class="meter-text" id="meter-text"></span></div>
+      <p class="hint" id="sync-note" hidden></p>
+    </section>
+    <div id="home-asks"></div>
+    <div class="list-tools">
+      <div class="tabs"><div class="seg" role="group" aria-label="List">
+        <button data-tab="mons" aria-pressed="${ui.tab === 'mons'}">Pokémon <span class="dex">${fmt(MONS.length)}</span></button>
+        <button data-tab="parts" aria-pressed="${ui.tab === 'parts'}">Parts <span class="dex">${PARTS.length}</span></button>
+      </div></div>
+      <div id="tools"></div>
+    </div>
+    <div class="list" id="list"></div>
+    <p class="credit">Sprites are the game's own, front frame and back, as the ROM draws them. Each part starts where the game puts it today. Starting bodies come from the Pokédex's body shapes, via PokéAPI.</p>`;
+  renderTools();
+  renderMeter();
+  renderHomeAsks();
+  renderList();
+}
+function renderHomeAsks() {
+  const el = $('#home-asks');
+  if (!el) return;
+  const general = asks.filter(a => a.to === 'all');
+  const pointed = asks.filter(a => a.to && a.to !== 'all');
+  el.innerHTML = (general.length ? askCards('all') : '') + (pointed.length ? `<div class="asks">${pointed.map(a => {
+    const [kind, key] = String(a.to).split(':');
+    const thing = kind === 'mon' ? MON.get(key) : PART.get(key);
+    if (!thing) return '';
+    return `<div class="ask"><span class="label">Claude asks about ${esc(thing.n)}</span><p>${esc(a.text)}</p>
+      <div class="ask-actions"><button class="btn" data-open-${kind}="${esc(key)}">Open ${esc(thing.n)}</button></div></div>`;
+  }).join('')}</div>` : '');
+}
+function renderMeter() {
+  const fitted = MONS.filter(m => (edits.mons[m.k] || {}).done).length;
+  const notes = MONS.filter(m => hasNote(edits.mons[m.k])).length + PARTS.filter(p => hasNote(edits.parts[p.k])).length;
+  const f = $('#meter-fill'), t = $('#meter-text');
+  if (f) f.style.width = (100 * fitted / MONS.length).toFixed(2) + '%';
+  if (t) t.innerHTML = `<b>${fmt(fitted)}</b> of ${fmt(MONS.length)} Pokémon fitted · ${fmt(notes)} note${notes === 1 ? '' : 's'}`;
+}
+function renderTools() {
+  const el = $('#tools');
+  if (ui.tab === 'parts') { el.innerHTML = ''; return; }
+  const counts = { all: MONS.length, todo: 0, fitted: 0, changed: 0, notes: 0 };
+  for (const m of MONS) {
+    const e = edits.mons[m.k];
+    if (e && e.done) counts.fitted++; else counts.todo++;
+    if (isChanged(m)) counts.changed++;
+    if (hasNote(e)) counts.notes++;
+  }
+  const f = [['all', 'All'], ['todo', 'To fit'], ['fitted', 'Fitted'], ['changed', 'Moved'], ['notes', 'Notes']];
+  el.innerHTML = `<input class="search" id="q" type="search" placeholder="Search name or number" value="${esc(ui.q)}" autocomplete="off" aria-label="Search Pokémon">
+    <div class="filters" role="group" aria-label="Show">${f.map(([k, l]) => `<button class="chip" data-filter="${k}" aria-pressed="${ui.filter === k}">${l} ${fmt(counts[k])}</button>`).join('')}</div>`;
+}
+function monList() {
+  const q = ui.q.trim().toLowerCase().replace(/^#/, '');
+  return MONS.filter(m => {
+    const e = edits.mons[m.k];
+    if (ui.filter === 'todo' && e && e.done) return false;
+    if (ui.filter === 'fitted' && !(e && e.done)) return false;
+    if (ui.filter === 'changed' && !isChanged(m)) return false;
+    if (ui.filter === 'notes' && !hasNote(e)) return false;
+    if (!q) return true;
+    return m.n.toLowerCase().includes(q) || m.k.includes(q) || String(m.bd || m.d) === String(+q);
+  });
+}
+function planLine(m) {
+  const p = planOf(m), has = HAS_OPTS.filter(([k]) => p[k]).map(([, l]) => l.toLowerCase());
+  return [WORD[p.head], WORD[p.build].toLowerCase()].concat(has).join(' · ');
+}
+function renderList() {
+  const el = $('#list');
+  if (!el) return;
+  if (ui.tab === 'parts') {
+    el.innerHTML = SLOTS.map(s => {
+      const ps = PARTS.filter(p => slotOf(p) === s);
+      if (!ps.length) return '';
+      return `<div class="group-head"><span class="h2">Worn on the ${SLOT_WORD[s]}</span><span class="dex">${ps.length}</span></div>` + ps.map(p => {
+        const e = edits.parts[p.k];
+        return `<button class="row" data-open-part="${p.k}"><span class="thumb icon"><img class="px" src="${p.i}" alt="" width="48" height="48" loading="lazy"></span>
+          <span class="row-main"><span class="row-title"><span>${esc(p.n)}</span></span><span class="row-sub">From ${esc(p.donor)} · lends ${esc(p.lends)} · ${esc(p.does)}</span></span>
+          <span class="pills">${hasNote(e) ? '<span class="pill note">Note</span>' : ''}${e && (e.hook || e.hat) ? '<span class="pill">Moved</span>' : ''}</span></button>`;
+      }).join('');
+    }).join('');
+    return;
+  }
+  const list = monList();
+  el.innerHTML = list.length ? list.map(m => {
+    const e = edits.mons[m.k];
+    return `<button class="row" data-open-mon="${m.k}"><span class="thumb"><img class="px" src="${m.f}" alt="" width="64" height="64" loading="lazy"></span>
+      <span class="row-main"><span class="row-title"><span class="dex">${dexOf(m)}</span><span>${esc(m.n)}</span></span><span class="row-sub">${esc(planLine(m))}</span></span>
+      <span class="pills">${hasNote(e) ? '<span class="pill note">Note</span>' : ''}${e && e.done ? '<span class="pill good">Fitted</span>' : ''}</span></button>`;
+  }).join('') : `<p class="empty">No Pokémon match. Clear the search or pick All.</p>`;
+}
+
+// mon screen
+let S = 5, imgCache = new Map(), drag = null;
+function img(src) {
+  let i = imgCache.get(src);
+  if (!i) { i = new Image(); i.onload = () => { drawStage(); drawCells(); }; i.src = src; imgCache.set(src, i); }
+  return i.complete && i.naturalWidth ? i : null;
+}
+function navList() { return (route.list && route.list.length ? route.list : MONS.map(m => m.k)); }
+function renderMon() {
+  const m = MON.get(route.k);
+  const list = navList(), at = list.indexOf(m.k);
+  bar.innerHTML = `<button class="icon-btn" data-back aria-label="Back">‹</button>
+    <div class="bar-title"><strong>${esc(m.n)}</strong><span class="dex">${dexOf(m)}</span></div>
+    <span class="sync" id="sync"></span>
+    <button class="icon-btn" data-step="-1" aria-label="Previous Pokémon" ${at <= 0 ? 'disabled' : ''}>‹</button>
+    <button class="icon-btn" data-step="1" aria-label="Next Pokémon" ${at < 0 || at >= list.length - 1 ? 'disabled' : ''}>›</button>`;
+  screen.innerHTML = `<div id="mon-asks">${askCards('mon:' + m.k)}</div>
+    <div class="stage-box"><canvas class="stage" id="stage" tabindex="0"></canvas><div class="hud" id="hud"></div></div>
+    <div class="row-between">
+      <div class="seg" role="group" aria-label="Side"><button data-view="b" aria-pressed="${ui.view === 'b'}">Back</button><button data-view="f" aria-pressed="${ui.view === 'f'}">Front</button></div>
+      <p class="hint" id="view-hint"></p>
+    </div>
+    <div class="tray" id="tray" aria-label="Parts"></div>
+    <section class="panel" id="move"></section>
+    <section class="panel" id="plan"></section>
+    <section class="panel">
+      <label class="h2" for="mon-note">Notes for ${esc(m.n)}</label>
+      <textarea id="mon-note" rows="3" placeholder="Anything about parts on ${esc(m.n)}. For example: Sableye's own eyes show through the Cubone Skull's eye holes."></textarea>
+      <p class="hint">For anything the controls above can't say. Claude reads it with the fits.</p>
+    </section>`;
+  $('#mon-note').value = (edits.mons[m.k] || {}).note || '';
+  fitbar.hidden = false;
+  sizeStage();
+  refreshMon(true);
+  const sel = $('#tray [aria-pressed="true"]');
+  if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function refreshMon(first) {
+  const m = MON.get(route.k);
+  if (!m || !$('#stage')) return;
+  const p = PART.get(ui.part) || null;
+  $('#view-hint').textContent = ui.view === 'b' ? 'How your Pokémon looks in battle' : 'How it looks on its summary';
+  $('#tray').innerHTML = trayHtml(p);
+  $('#move').innerHTML = moveHtml(m, p);
+  $('#plan').innerHTML = planHtml(m);
+  const ma = $('#mon-asks');
+  if (ma && !first) ma.innerHTML = askCards('mon:' + m.k);
+  const note = $('#mon-note');
+  const saved = (edits.mons[m.k] || {}).note || '';
+  if (note && document.activeElement !== note && note.value !== saved && !writer.dirty.has('mons/' + docId(m.k))) note.value = saved;
+  const done = !!(edits.mons[m.k] || {}).done;
+  fitbarIn.innerHTML = done
+    ? `<button class="done-btn" data-undone>Fitted ✓ · undo</button><button class="next-btn" data-step="1">Next ›</button>`
+    : `<button class="primary" data-fitted>Mark fitted, next ›</button>`;
+  drawStage();
+}
+function trayHtml(sel) {
+  const none = `<div class="tray-group"><span class="tray-label">&nbsp;</span><div class="tray-items"><button class="tray-item none" data-part="" aria-pressed="${!sel}">None</button></div></div>`;
+  return none + SLOTS.map(s => {
+    const ps = PARTS.filter(p => slotOf(p) === s);
+    if (!ps.length) return '';
+    return `<div class="tray-group"><span class="tray-label">${SLOT_WORD[s].toUpperCase()}</span><div class="tray-items">${ps.map(p =>
+      `<button class="tray-item" data-part="${p.k}" aria-pressed="${!!sel && sel.k === p.k}" title="${esc(p.n)}"><img class="px" src="${p.i}" alt="${esc(p.n)}" width="48" height="48"></button>`).join('')}</div></div>`;
+  }).join('');
+}
+function scopeLabels(m, p) {
+  const pl = placeOf(m, ui.view, p), w = SLOT_WORD[pl.slot], head = planOf(m).head;
+  const who = pl.slot !== 'HEAD' ? 'every Pokémon'
+    : pl.kind === 'hat' ? (head === 'none' ? 'every Pokémon with no head' : 'every Pokémon whose head is its body') : 'every Pokémon with a head';
+  return [
+    ['spot', `${m.n}'s ${w} spot`, `Every ${w} part on ${m.n} follows.`],
+    ['part', `${p.n} on ${who}`, `Moves this part the same way on all of them${pl.kind === 'hat' ? ', where it sits as a hat' : ''}.`],
+    ['pair', 'Only here', `Just ${p.n} on ${m.n}.`],
+  ];
+}
+function moveHtml(m, p) {
+  if (!p) return `<span class="h2">Try a part on</span><p class="hint">Pick a part above to see it on ${esc(m.n)}.</p>`;
+  const pl = placeOf(m, ui.view, p);
+  return `<div class="picked"><strong>${esc(p.n)}</strong><span class="hint">from ${esc(p.donor)} · worn on the ${SLOT_WORD[pl.slot]}${pl.kind === 'hat' ? ' · as a hat here' : ''}</span></div>
+    <span class="h2">Dragging moves</span>
+    <div class="scopes" role="radiogroup" aria-label="Dragging moves">${scopeLabels(m, p).map(([k, l, why]) =>
+      `<button class="scope" role="radio" aria-checked="${ui.scope === k}" data-scope="${k}"><span class="sc-label">${esc(l)}</span><span class="sc-why">${esc(why)}</span></button>`).join('')}</div>
+    <div class="nudge-row">
+      <div class="pad" role="group" aria-label="Move one pixel">
+        <button class="n" data-nudge="0,-1" aria-label="Up one pixel">▲</button>
+        <button class="w" data-nudge="-1,0" aria-label="Left one pixel">◀</button>
+        <span class="c" aria-hidden="true">1PX</span>
+        <button class="e" data-nudge="1,0" aria-label="Right one pixel">▶</button>
+        <button class="s" data-nudge="0,1" aria-label="Down one pixel">▼</button>
+      </div>
+      <div class="pad-side">
+        <button class="btn" data-reset>Put back where the game has it</button>
+        <button class="btn" data-hide aria-pressed="${pl.hidden}">${pl.hidden ? 'Hidden on ' + esc(m.n) + ' · show' : 'Hide it on ' + esc(m.n)}</button>
+      </div>
+    </div>`;
+}
+function planHtml(m) {
+  const pl = planOf(m), mine = (edits.mons[m.k] || {}).plan || {}, sh = SHAPES[m.s];
+  const radio = (field, opts) => opts.map(([k, l]) => `<button class="chip" role="radio" aria-checked="${pl[field] === k}" data-plan="${field}" data-val="${k}">${l}</button>`).join('');
+  return `<span class="h2">Body</span>
+    <div class="chips" role="radiogroup" aria-label="Head">${radio('head', HEAD_OPTS)}</div>
+    <div class="chips" role="radiogroup" aria-label="Legs">${radio('build', BUILD_OPTS)}</div>
+    <div class="chips" role="group" aria-label="Has">${HAS_OPTS.map(([k, l]) => `<button class="chip" aria-pressed="${!!pl[k]}" data-has="${k}">${l}</button>`).join('')}</div>
+    <p class="hint">${Object.keys(mine).length ? 'Set by you.' : `A first guess from the Pokédex${sh ? ', which files it under ' + esc(sh[0]) : ''}${OWNER_SAYS[m.k] ? ' and what you said about it' : ''}. Fix what's wrong.`} When the head is the body, head parts sit on top as hats.</p>`;
+}
+function hudHtml(m, p) {
+  const v = ui.view;
+  if (!p) return `<span>No part on</span><span>${v === 'b' ? 'BACK' : 'FRONT'} 64×64</span>`;
+  const pl = placeOf(m, v, p);
+  let d;
+  if (ui.scope === 'spot') { const a = m.a[v][pl.slot], s = spotOf(m, v, pl.slot); d = [s[0] - a[0], s[1] - a[1]]; }
+  else if (ui.scope === 'part') { const h = hookOf(p, v, pl.kind), def = hookDefault(p, pl.slot, pl.kind); d = [def[0] - h[0], def[1] - h[1]]; }
+  else d = (pairOf(m, p)[v] || [0, 0]);
+  const words = [];
+  if (d[0]) words.push(Math.abs(d[0]) + (d[0] > 0 ? ' RIGHT' : ' LEFT'));
+  if (d[1]) words.push(Math.abs(d[1]) + (d[1] > 0 ? ' DOWN' : ' UP'));
+  return `<span>CELL AT ${pl.x},${pl.y}${pl.hidden ? ' · HIDDEN' : ''}</span><span>${words.length ? '<b>' + words.join(' ') + '</b> FROM THE GAME' : 'WHERE THE GAME HAS IT'}</span>`;
+}
+function sizeStage() {
+  const c = $('#stage');
+  if (!c) return;
+  const avail = Math.min(screen.clientWidth || 340, 480);
+  S = Math.max(3, Math.min(7, Math.floor(avail / 64)));
+  const dpr = window.devicePixelRatio || 1;
+  c.width = 64 * S * dpr; c.height = 64 * S * dpr;
+  c.style.width = c.style.height = 64 * S + 'px';
+}
+function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function grid(ctx, n, s) {
+  ctx.fillStyle = cssVar('--stage-line');
+  if (s >= 4) for (let i = 1; i < n; i++) { ctx.fillRect(i * s, 0, 1, n * s); ctx.fillRect(0, i * s, n * s, 1); }
+  ctx.fillStyle = cssVar('--stage-tile');
+  for (let i = 8; i < n; i += 8) { ctx.fillRect(i * s, 0, 1, n * s); ctx.fillRect(0, i * s, n * s, 1); }
+}
+function drawStage() {
+  const c = $('#stage');
+  if (!c || route.s !== 'mon') return;
+  const m = MON.get(route.k), p = PART.get(ui.part) || null, v = ui.view;
+  const ctx = c.getContext('2d'), dpr = window.devicePixelRatio || 1, W = 64 * S;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = cssVar('--stage');
+  ctx.fillRect(0, 0, W, W);
+  grid(ctx, 64, S);
+  const mi = img(v === 'f' ? m.f : m.b);
+  let pl = null, pi = null;
+  if (p) { pl = placeOf(m, v, p); pi = img(v === 'f' ? p.f : p.b); }
+  const drawPart = () => {
+    if (!pi) return;
+    ctx.globalAlpha = pl.hidden ? 0.25 : 1;
+    ctx.drawImage(pi, pl.x * S, pl.y * S, 32 * S, 32 * S);
+    ctx.globalAlpha = 1;
+  };
+  if (pl && pl.behind) drawPart();
+  if (mi) ctx.drawImage(mi, 0, 0, W, W);
+  if (pl && !pl.behind) drawPart();
+  if (pl) {
+    ctx.strokeStyle = cssVar('--accent-fill');
+    ctx.globalAlpha = 0.7;
+    ctx.setLineDash([S, S]);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(pl.x * S + 0.5, pl.y * S + 0.5, 32 * S - 1, 32 * S - 1);
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+  }
+  const hud = $('#hud');
+  if (hud) hud.innerHTML = hudHtml(m, p);
+}
+function change(m, p, dx, dy, base) {
+  const v = ui.view, pl = placeOf(m, v, p);
+  if (ui.scope === 'spot') {
+    const b = base || spotOf(m, v, pl.slot), e = monEdit(m.k);
+    e.pts = e.pts || {}; e.pts[v] = e.pts[v] || {};
+    e.pts[v][pl.slot] = [b[0] + dx, b[1] + dy];
+  } else if (ui.scope === 'part') {
+    const b = base || hookOf(p, v, pl.kind), e = partEdit(p.k);
+    e[pl.kind] = e[pl.kind] || {};
+    e[pl.kind][v] = [b[0] - dx, b[1] - dy];
+  } else {
+    const b = base || (pairOf(m, p)[v] || [0, 0]), e = monEdit(m.k);
+    e.pairs = e.pairs || {}; e.pairs[p.k] = e.pairs[p.k] || {};
+    e.pairs[p.k][v] = [b[0] + dx, b[1] + dy];
+  }
+}
+function baseOf(m, p) {
+  const v = ui.view, pl = placeOf(m, v, p);
+  return ui.scope === 'spot' ? spotOf(m, v, pl.slot) : ui.scope === 'part' ? hookOf(p, v, pl.kind) : (pairOf(m, p)[v] || [0, 0]).slice();
+}
+function commit(m, p) {
+  if (ui.scope === 'part') save('parts', p.k); else save('mons', m.k);
+}
+function reset(m, p) {
+  const v = ui.view, pl = placeOf(m, v, p);
+  if (ui.scope === 'spot') { const e = edits.mons[m.k]; if (e && e.pts && e.pts[v]) delete e.pts[v][pl.slot]; save('mons', m.k); }
+  else if (ui.scope === 'part') { const e = edits.parts[p.k]; if (e && e[pl.kind]) delete e[pl.kind][v]; save('parts', p.k); }
+  else { const e = edits.mons[m.k]; if (e && e.pairs && e.pairs[p.k]) delete e.pairs[p.k][v]; save('mons', m.k); }
+  refreshMon();
+}
+function step(n) {
+  const list = navList(), at = list.indexOf(route.k), k = list[at + n];
+  if (!k) { if (n > 0) back(); return; }
+  route = Object.assign({}, route, { k });
+  render();
+  window.scrollTo(0, 0);
+}
+
+// part screen
+function renderPart() {
+  const p = PART.get(route.k), at = PARTS.indexOf(p);
+  fitbar.hidden = true;
+  bar.innerHTML = `<button class="icon-btn" data-back aria-label="Back">‹</button>
+    <div class="bar-title"><strong>${esc(p.n)}</strong></div>
+    <span class="sync" id="sync"></span>
+    <button class="icon-btn" data-pstep="-1" aria-label="Previous part" ${at <= 0 ? 'disabled' : ''}>‹</button>
+    <button class="icon-btn" data-pstep="1" aria-label="Next part" ${at >= PARTS.length - 1 ? 'disabled' : ''}>›</button>`;
+  screen.innerHTML = `<div id="part-asks">${askCards('part:' + p.k)}</div>
+    <div class="cells"><figure><canvas class="cell" id="cell-b"></canvas><figcaption>BACK</figcaption></figure><figure><canvas class="cell" id="cell-f"></canvas><figcaption>FRONT</figcaption></figure></div>
+    <dl class="facts"><div><dt>Cut from</dt><dd>${esc(p.donor)}</dd></div><div><dt>Lends</dt><dd>${esc(p.lends)}</dd></div><div><dt>Does</dt><dd>${esc(p.does)}</dd></div></dl>
+    <section class="panel"><span class="h2">Worn on the</span><div class="chips" role="radiogroup" aria-label="Worn on the" id="slot-pick"></div>
+      <p class="hint">Changing this puts the part back to the game's placement for that spot on every Pokémon.</p></section>
+    <section class="panel"><label class="h2" for="part-note">Notes for ${esc(p.n)}</label>
+      <textarea id="part-note" rows="3" placeholder="Anything about this part: the cut, its size, where it should sit, what it should cover."></textarea></section>
+    <section class="panel"><div class="row-between"><span class="h2">On every Pokémon</span>
+      <div class="seg" role="group" aria-label="Side"><button data-gview="b" aria-pressed="${ui.gview === 'b'}">Back</button><button data-gview="f" aria-pressed="${ui.gview === 'f'}">Front</button></div></div>
+      <p class="hint">Tap one to fit it there.</p>
+      <div class="gallery" id="gallery"></div></section>`;
+  $('#part-note').value = (edits.parts[p.k] || {}).note || '';
+  sizeCells();
+  refreshPart(true);
+  buildGallery(p);
+}
+function refreshPart(first) {
+  const p = PART.get(route.k);
+  if (!p || !$('#slot-pick')) return;
+  const cur = slotOf(p);
+  $('#slot-pick').innerHTML = SLOTS.map(s => `<button class="chip" role="radio" aria-checked="${cur === s}" data-slot="${s}">${SLOT_WORD[s][0].toUpperCase() + SLOT_WORD[s].slice(1)}</button>`).join('');
+  const note = $('#part-note'), saved = (edits.parts[p.k] || {}).note || '';
+  if (note && document.activeElement !== note && note.value !== saved && !writer.dirty.has('parts/' + docId(p.k))) note.value = saved;
+  if (!first) { const pa = $('#part-asks'); if (pa) pa.innerHTML = askCards('part:' + p.k); refillGallery(p); }
+  drawCells();
+}
+let CS = 5;
+function sizeCells() {
+  const avail = Math.min(screen.clientWidth || 340, 480);
+  CS = Math.max(3, Math.min(6, Math.floor((avail - 12) / 2 / 32)));
+  const dpr = window.devicePixelRatio || 1;
+  for (const id of ['cell-f', 'cell-b']) {
+    const c = $('#' + id);
+    if (!c) continue;
+    c.width = c.height = 32 * CS * dpr;
+    c.style.width = c.style.height = 32 * CS + 'px';
+  }
+}
+function drawCells() {
+  if (route.s !== 'part') return;
+  const p = PART.get(route.k);
+  for (const v of ['f', 'b']) {
+    const c = $('#cell-' + v);
+    if (!c) continue;
+    const ctx = c.getContext('2d'), dpr = window.devicePixelRatio || 1, W = 32 * CS;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = cssVar('--stage');
+    ctx.fillRect(0, 0, W, W);
+    grid(ctx, 32, CS);
+    const i = img(v === 'f' ? p.f : p.b);
+    if (i) ctx.drawImage(i, 0, 0, W, W);
+  }
+}
+let galleryIO = null;
+function buildGallery(p) {
+  const g = $('#gallery');
+  if (galleryIO) galleryIO.disconnect();
+  g.innerHTML = MONS.map(m => `<button class="g" data-open-mon="${m.k}" data-from-part="1"><span class="g-art"></span><span class="g-name">${(edits.mons[m.k] || {}).done ? '<span class="ok"></span>' : ''}${esc(m.n)}</span></button>`).join('');
+  galleryIO = new IntersectionObserver(entries => {
+    for (const en of entries) if (en.isIntersecting) { fillCell(en.target, p); galleryIO.unobserve(en.target); }
+  }, { rootMargin: '600px 0px' });
+  g.querySelectorAll('.g').forEach(el => galleryIO.observe(el));
+}
+function fillCell(el, p) {
+  const m = MON.get(el.dataset.openMon), v = ui.gview, pl = placeOf(m, v, p);
+  el.dataset.filled = '1';
+  el.firstElementChild.innerHTML = `<img class="px m" src="${v === 'f' ? m.f : m.b}" alt="">` +
+    `<img class="px p${pl.behind ? ' behind' : ''}${pl.hidden ? ' hidden' : ''}" src="${v === 'f' ? p.f : p.b}" alt="" style="left:${pl.x * 2}px;top:${pl.y * 2}px">`;
+  el.setAttribute('aria-label', `${m.n} wearing ${p.n}`);
+}
+function refillGallery(p) {
+  document.querySelectorAll('#gallery .g[data-filled]').forEach(el => fillCell(el, p));
+}
+
+// ---- events ----
+document.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  const d = t.dataset;
+  const m = route.s === 'mon' ? MON.get(route.k) : null;
+  const p = PART.get(ui.part) || null;
+  if ('back' in d) back();
+  else if (d.tab) { ui.tab = d.tab; renderHome(); }
+  else if (d.filter) { ui.filter = d.filter; renderTools(); renderList(); remember(); }
+  else if (d.openMon) {
+    const fromPart = 'fromPart' in d && route.s === 'part';
+    if (fromPart) { ui.part = route.k; ui.view = ui.gview; }
+    go({ s: 'mon', k: d.openMon, list: route.s === 'home' && ui.tab === 'mons' ? monList().map(x => x.k) : null });
+  }
+  else if (d.openPart) go({ s: 'part', k: d.openPart });
+  else if (d.askDone) onAskDone(d.askDone);
+  else if (d.step) step(+d.step);
+  else if (d.pstep) { const at = PARTS.findIndex(x => x.k === route.k), n = PARTS[at + (+d.pstep)]; if (n) { route = Object.assign({}, route, { k: n.k }); render(); window.scrollTo(0, 0); } }
+  else if (d.view) { ui.view = d.view; remember(); refreshMon(); }
+  else if (d.gview) { ui.gview = d.gview; remember(); document.querySelectorAll('[data-gview]').forEach(b => b.setAttribute('aria-pressed', b.dataset.gview === ui.gview)); refillGallery(PART.get(route.k)); }
+  else if ('part' in d && m) { ui.part = d.part; remember(); refreshMon(); }
+  else if (d.scope && m) { ui.scope = d.scope; remember(); refreshMon(); }
+  else if (d.nudge && m && p) { const [dx, dy] = d.nudge.split(',').map(Number); change(m, p, dx, dy); commit(m, p); refreshMon(); }
+  else if ('reset' in d && m && p) reset(m, p);
+  else if ('hide' in d && m && p) {
+    const e = monEdit(m.k); e.pairs = e.pairs || {}; e.pairs[p.k] = e.pairs[p.k] || {};
+    if (e.pairs[p.k].hide) delete e.pairs[p.k].hide; else e.pairs[p.k].hide = true;
+    save('mons', m.k); refreshMon();
+  }
+  else if (d.plan && m) { const e = monEdit(m.k); e.plan = Object.assign({}, e.plan, { [d.plan]: d.val }); save('mons', m.k); refreshMon(); }
+  else if (d.has && m) { const e = monEdit(m.k); e.plan = Object.assign({}, e.plan, { [d.has]: !planOf(m)[d.has] }); save('mons', m.k); refreshMon(); }
+  else if ('fitted' in d && m) { monEdit(m.k).done = true; save('mons', m.k, 0); step(1); }
+  else if ('undone' in d && m) { const e = monEdit(m.k); delete e.done; save('mons', m.k, 0); refreshMon(); }
+  else if (d.slot && route.s === 'part') {
+    const pp = PART.get(route.k), e = partEdit(pp.k);
+    if (d.slot === pp.slot) delete e.slot; else e.slot = d.slot;
+    delete e.hook; delete e.hat;
+    save('parts', pp.k); refreshPart();
+  }
+});
+let qTimer = 0;
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'q') { clearTimeout(qTimer); qTimer = setTimeout(() => { ui.q = t.value; remember(); renderList(); }, 120); }
+  else if (t.id === 'mon-note' && route.s === 'mon') { monEdit(route.k).note = t.value; save('mons', route.k, 900); }
+  else if (t.id === 'part-note' && route.s === 'part') { partEdit(route.k).note = t.value; save('parts', route.k, 900); }
+});
+document.addEventListener('focusout', e => {
+  const t = e.target;
+  const coll = t.id === 'mon-note' ? 'mons' : t.id === 'part-note' ? 'parts' : null;
+  if (!coll || !route.k) return;
+  const id = coll + '/' + docId(route.k);
+  if (writer.timers.has(id)) { clearTimeout(writer.timers.get(id)); flush(coll, route.k); }
+});
+document.addEventListener('pointerdown', e => {
+  if (e.target.id !== 'stage') return;
+  const m = MON.get(route.k), p = PART.get(ui.part);
+  if (!m || !p) return;
+  e.target.setPointerCapture(e.pointerId);
+  drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, base: baseOf(m, p), dx: 0, dy: 0 };
+});
+document.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const m = MON.get(route.k), p = PART.get(ui.part);
+  const dx = Math.round((e.clientX - drag.x0) / S), dy = Math.round((e.clientY - drag.y0) / S);
+  if (dx === drag.dx && dy === drag.dy) return;
+  drag.dx = dx; drag.dy = dy;
+  change(m, p, dx, dy, drag.base);
+  drawStage();
+});
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const m = MON.get(route.k), p = PART.get(ui.part), moved = drag.dx || drag.dy;
+  drag = null;
+  if (m && p && moved) { commit(m, p); refreshMon(); }
+}
+document.addEventListener('pointerup', endDrag);
+document.addEventListener('pointercancel', endDrag);
+document.addEventListener('keydown', e => {
+  if (e.target.id !== 'stage') return;
+  const k = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+  const m = MON.get(route.k), p = PART.get(ui.part);
+  if (!k || !m || !p) return;
+  e.preventDefault();
+  change(m, p, k[0], k[1]); commit(m, p); refreshMon();
+});
+let resizeTimer = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (route.s === 'mon') { sizeStage(); drawStage(); } if (route.s === 'part') { sizeCells(); drawCells(); } }, 150);
+});
+
+// ---- start ----
+function start(saved) {
+  const r = (saved && saved.route) || store.get('route', null);
+  if (r && ((r.s === 'mon' && MON.has(r.k)) || (r.s === 'part' && PART.has(r.k)))) { stack = [{ s: 'home' }]; route = r; }
+  render();
+  connect();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ route }));
+if (hot && typeof hot.ready === 'function') hot.ready(start); else start((hot && hot.data) || {});
+})();
+</script>
