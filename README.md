@@ -55,8 +55,10 @@ with them; it ships only a patch, never a ROM.
 Most of the code changes in this fork were written with an AI coding assistant (Claude Code), from
 the maintainer's direction, and tested with the automated checks below. The title banner's M, G and
 N and the version's 1 were drawn by that assistant in Heart & Soul's existing pixel font, at the
-maintainer's request; everything else in the art, and all music and story text, is Heart & Soul's
-or credited in PROVENANCE.md. The brand (the cover above, the site's look, the icons) is composed by
+maintainer's request. The species parts' sprites may be redrawn or edited by that assistant to look
+like the donor Pokémon's own sprites; each such piece is listed in PROVENANCE.md, so far the Tinkaton
+hammer. Everything else in the art, and all music and story text, is Heart & Soul's or credited in
+PROVENANCE.md. The brand (the cover above, the site's look, the icons) is composed by
 a script, `tools/brand/brand.py`, from the game's own pixels, the banner's letters, its sprites
 and type icons, and two open-licence fonts; nothing in it is a generated image
 ([brand notes](docs/pokerom/design/brand.md)). Heart & Soul's own disclosure is in

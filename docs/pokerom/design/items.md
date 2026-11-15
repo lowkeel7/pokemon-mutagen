@@ -295,4 +295,8 @@ parts' art as a whole, which the owner finds poor (2026-11-09): the page is mark
 it is redone. The rework runs through the parts fitting room (`tools/relics/fitroom.py`, a phone page):
 the owner places and turns each part on every Pokémon, sets each one's body, picks how each part looks
 from behind and leaves notes; AI-made art may fill the gaps where the game has no pixels, such as a
-back the donor never shows (the owner, 2026-11-10), each piece marked in PROVENANCE.md.
+back the donor never shows (the owner, 2026-11-10), each piece marked in PROVENANCE.md. Since 2026-11-15
+the cuts themselves may be redrawn so the parts look like the donors' own sprites: a drawn view in
+`tools/relics/drawn/` takes the place of its cut (cut.py), in the donor's 16 colours by index, with the
+donor's outline, shading and light. The Tinkaton hammer was first (the cut had been halved by dropping
+every other pixel, a blob).
