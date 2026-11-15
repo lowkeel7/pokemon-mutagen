@@ -209,6 +209,7 @@ button { cursor: pointer; }
 .tray-items { display: flex; gap: 6px; }
 .tray-item { width: 68px; min-height: 88px; display: grid; grid-template-rows: 48px auto; justify-items: center; align-content: start; gap: 2px; padding: 4px 2px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); scroll-snap-align: start; }
 .tray-name { font-size: 10px; line-height: 1.15; text-align: center; color: var(--text); overflow-wrap: anywhere; }
+.stage-name .why { flex-basis: 100%; font-style: normal; font-size: 12px; color: var(--muted, #6b6b76); line-height: 1.35; }
 .stage-name { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 8px; margin: 10px 0 0; text-align: center; }
 .stage-name strong { font-size: 18px; }
 .stage-name span { font-size: 13.5px; color: var(--muted); }
@@ -360,14 +361,16 @@ function hookOf(p, v, kind) {
 function pairOf(m, p) {  // yours where you've set it, else Claude's fit, else nothing (the game's placement)
   const e = edits.mons[m.k], mine = e && e.pairs && e.pairs[p.k];
   if (mine && Object.keys(mine).length) return mine;
-  return claudePair(m, p) || {};
+  return claudeAny(m, p) || {};
 }
 function ownPair(m, p) {  // the pair record you change: Claude's fit becomes yours, as it stands, the first time you touch it
   const e = monEdit(m.k);
   e.pairs = e.pairs || {};
   if (!e.pairs[p.k] || !Object.keys(e.pairs[p.k]).length) {
-    e.pairs[p.k] = clone(claudePair(m, p) || {});
+    e.pairs[p.k] = clone(claudeAny(m, p) || {});
     delete e.pairs[p.k].by;
+    delete e.pairs[p.k].v;
+    delete e.pairs[p.k].why;
   }
   return e.pairs[p.k];
 }
@@ -419,6 +422,85 @@ function claudeFit(m, p, v) {
   const turn = norm((r.tilt ? A.tilt - (flip ? -donorTilt : donorTilt) : 0) + (r.spin || 0) * (flip ? -1 : 1));
   return { at, hook, size, turn, flip, behind: v === 'f' && !!r.behind };
 }
+// ---- Claude's fit v2 (tools/relics/fit2.py's twin): the part sized and placed by what it is (p.w2, tools/relics/wear.py) on the
+// measured geometry of the sprite (m.g, from tools/relics/geometry.json) and what the Pokémon is (m.pf, profiles.json) ----
+const FRONT_FACES = ['left', 'front'], BACK_FACES = ['away', 'right'];
+const MEAS_WORD = { headW: 'head width', chestW: 'chest width', backW: 'back width', waistW: 'waist', bodyH: 'height', bodyW: 'width' };
+const CARRY = { hand: 'held in its hand', paw: 'clutched to its chest', claw: 'held in its claws', pincer: 'gripped in a pincer', tentacle: 'held in a tentacle',
+  vine: 'held in a vine', mouth: 'carried in its mouth', none: 'leaning on it, nothing to hold it with', psychic: 'floating beside it' };
+const HEAD_ATS = ['crown', 'brow', 'eyes', 'face', 'jaw', 'ear', 'mouth'];
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+function claudeFit2(m, p, v) {
+  const spec = p.w2, M0 = m.g && m.g[v], F = m.g && m.g.f;
+  if (!spec || !M0 || !F) return null;
+  if (spec.front && v === 'b') return { hide: true, why: 'Nothing of it shows from behind.' };
+  const pf = m.pf || {}, headKind = planOf(m).head;
+  const r = Object.assign({}, spec), why = [], M = Object.assign({}, M0);
+  if (headKind !== 'head' && (spec.wear_as === 'HEAD' || HEAD_ATS.includes(spec.at))) {
+    M.headW = Math.min(M.headW, Math.max(4, Math.floor(M.bodyW * 65 / 100)));  // sized to the top of a head that is the body
+    if (spec.hat) { Object.assign(r, spec.hat); why.push('its head is its body, so this sits on top like a hat'); }
+  }
+  if (v === 'b' && spec.back) Object.assign(r, spec.back);
+  const grip = pf.grip || F.grip, mode = pf.tool || grip;
+  if (spec.modes) {
+    let mm = spec.modes[mode] || spec.modes[grip] || spec.modes.none;
+    if (mm === 'hands') mm = { at: 'hands', grip: spec.grip };
+    Object.assign(r, mm);
+    why.push(CARRY[mode] || '');
+  }
+  const box = bboxOf(p, v), bw = box[2] - box[0] + 1, bh = box[3] - box[1] + 1;
+  const [measure, f] = r.fit;
+  let at, size;
+  if (r.at === 'hands') {
+    const byHead = 100 * f * M[measure] / Math.max(4, bw / 2);
+    if (M.handD && M.handD >= 6) {
+      at = [Math.floor((M.hand[0] + M.hand2[0]) / 2), Math.floor((M.hand[1] + M.hand2[1]) / 2)];
+      size = clamp(100 * M.handD / Math.max(4, bw / 2), byHead * 0.8, byHead * 1.4);
+      why.push('one on each hand');
+    } else if (M.hand) { at = M.hand.slice(); size = byHead; why.push('on the hand that shows, the pair as one'); }
+    else { at = M.chest.slice(); size = byHead; why.push('no hand in view, so carried at the chest'); }
+  } else {
+    at = M[r.at];
+    if (at == null && spec.fallback) { at = M[spec.fallback]; why.push(`no ${r.at} on it, so it goes at the ${spec.fallback.replace('lowback', 'small of the back')}`); }
+    if (at == null) at = M.chest;
+    at = at.slice();
+    size = 100 * f * M[measure] / Math.max(4, measure === 'bodyH' ? Math.max(bw, bh) : bw);
+  }
+  size = clamp(Math.round(size * (r.size || 1) / 5) * 5, 40, ['chestW', 'backW', 'waistW'].includes(measure) ? 175 : 250);
+  const faces = M.faces, def = v === 'f' ? FRONT_FACES : BACK_FACES;
+  const flip = !!r.dir && !def.includes(faces) && faces !== 'up';
+  const u = (v === 'b' && p.bm && r.dir) ? 1 - r.grip[0] : r.grip[0];
+  const hook = [Math.round(box[0] + u * (bw - 1)), Math.round(box[1] + r.grip[1] * (bh - 1))];
+  const turn = (r.tilt ? M.tilt : 0) + (r.spin || 0) * (flip ? -1 : 1);
+  const yaw = (faces === 'left' || faces === 'right') ? (r.yaw_profile || 0) : 0;
+  why.unshift(`${spec.what.split(':')[0]}; sized to its ${MEAS_WORD[measure]} (${Math.floor(M[measure])} px → ${size}%)`);
+  return { at, hook, size, turn: norm(turn), yaw, flip, behind: !!r.behind && v === 'f', why: why.filter(Boolean).join('; ') + '.' };
+}
+const claude2Cache = new Map();
+function claudePair2(m, p) {
+  if (!m.g || !p.w2) return null;
+  const key = m.k + '|' + p.k + '|' + planOf(m).head;
+  if (claude2Cache.has(key)) return claude2Cache.get(key);
+  let out = null;
+  for (const v of ['f', 'b']) {
+    const c = claudeFit2(m, p, v);
+    if (!c) continue;
+    out = out || { by: 'claude', v: 2 };
+    (out.why = out.why || {})[v] = c.why;
+    if (c.hide) { out.hide = Object.assign(out.hide || {}, { [v]: true }); continue; }
+    const s = spotOf(m, v, slotOf(p));
+    out[v] = [c.at[0] - s[0], c.at[1] - s[1]];
+    (out.hook = out.hook || {})[v] = c.hook;
+    (out.behind = out.behind || {})[v] = c.behind;
+    if (c.turn) (out.turn = out.turn || {})[v] = c.turn;
+    if (c.size !== 100) (out.size = out.size || {})[v] = c.size;
+    if (c.yaw) (out.yaw = out.yaw || {})[v] = c.yaw;
+    if (c.flip) (out.flip = out.flip || {})[v] = true;
+  }
+  claude2Cache.set(key, out);
+  return out;
+}
+function claudeAny(m, p) { return claudePair2(m, p) || claudePair(m, p); }
 const claudeCache = new Map();
 function claudePair(m, p) {  // Claude's fit for both sides, shaped like a pair record
   const key = m.k + '|' + p.k;
@@ -897,8 +979,10 @@ function refreshMon(first) {
   $('#view-hint').textContent = ui.view === 'b' ? 'How your Pokémon looks in battle' : 'How it looks on its summary';
   $('#tray').innerHTML = trayHtml(p);
   const mine = !!(p && ((edits.mons[m.k] || {}).pairs || {})[p.k] && Object.keys(edits.mons[m.k].pairs[p.k]).length);
-  const whose = !p ? '' : mine ? 'your fit' : claudePair(m, p) ? 'Claude’s fit' : 'the game’s place';
-  $('#stage-name').innerHTML = p ? `<strong>${esc(p.n)}</strong><span>on ${esc(m.n)} · ${whose}</span>` : `<strong>${esc(m.n)}</strong><span>no part on</span>`;
+  const cl = p && claudeAny(m, p);
+  const whose = !p ? '' : mine ? 'your fit' : cl ? 'Claude’s fit' : 'the game’s place';
+  const why = p && !mine && cl && cl.why ? (cl.why[ui.view] || '') : '';
+  $('#stage-name').innerHTML = p ? `<strong>${esc(p.n)}</strong><span>on ${esc(m.n)} · ${whose}</span>${why ? `<em class="why">${esc(why)}</em>` : ''}` : `<strong>${esc(m.n)}</strong><span>no part on</span>`;
   $('#move').innerHTML = moveHtml(m, p);
   $('#plan').innerHTML = planHtml(m);
   const ma = $('#mon-asks');
@@ -948,7 +1032,7 @@ function moveHtml(m, p) {
         <button class="s" data-nudge="0,1" aria-label="Down one pixel">▼</button>
       </div>
       <div class="pad-side">
-        <button class="btn" data-reset>${ui.scope === 'pair' && claudePair(m, p) ? 'Back to Claude’s fit' : 'Put back where the game has it'}</button>
+        <button class="btn" data-reset>${ui.scope === 'pair' && claudeAny(m, p) ? 'Back to Claude’s fit' : 'Put back where the game has it'}</button>
         <button class="btn" data-hide aria-pressed="${pl.hidden}">${pl.hidden ? 'Hidden on ' + esc(m.n) + ' · show' : 'Hide it on ' + esc(m.n)}</button>
       </div>
     </div>
@@ -1344,5 +1428,6 @@ function start(saved) {
 const hot = window.claude && window.claude.hot;
 if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ route }));
 if (hot && typeof hot.ready === 'function') hot.ready(start); else start((hot && hot.data) || {});
+window.__fit = { claudePair2, MON, PART };  // for tools/relics/fitsim.py's check of the page against fit2.py
 })();
 </script>

@@ -16,9 +16,14 @@ import os
 
 from PIL import Image, ImageDraw
 
+import fit2
+import wear
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 DATA = os.path.join(ROOT, "build/fitroom/fitdata.json")
+GEOMETRY = os.path.join(HERE, "geometry.json")
+PROFILES = os.path.join(HERE, "profiles.json")
 SLOTS = ["HEAD", "FACE", "BODY", "BACK"]
 SHAPE_HEAD = {1: "merged", 2: "head", 3: "merged", 4: "merged", 5: "merged", 6: "head", 7: "merged", 8: "head",
               9: "head", 10: "merged", 11: "head", 12: "head", 13: "head", 14: "head"}
@@ -48,10 +53,54 @@ def norm(a):
 class Fit:
     """Placement as the page does it: spot - hook + pair nudge, then a shape (spin, size, turn, skew) about the hook."""
 
-    def __init__(self, data, edits):
+    def __init__(self, data, edits, geometry=None, profiles=None):
         self.mons = {m["k"]: m for m in data["mons"]}
         self.parts = {p["k"]: p for p in data["parts"]}
         self.edits = edits
+        self.geometry = geometry if geometry is not None else (json.load(open(GEOMETRY)) if os.path.exists(GEOMETRY) else {})
+        self.profiles = profiles if profiles is not None else (json.load(open(PROFILES)) if os.path.exists(PROFILES) else {})
+        self._measures = {}
+
+    def measures(self, m, v):
+        """fit2's measures for one view of a Pokémon, from its marked geometry and its sprite's pixels (None without marks)."""
+        key = (m["k"], v)
+        if key not in self._measures:
+            g = self.geometry.get(m["k"], {}).get(v)
+            self._measures[key] = fit2.measures(mon_rows(m, v), g) if g else None
+        return self._measures[key]
+
+    def claude_pair2(self, m, p):
+        """Claude's fit v2 for both sides, shaped like a pair record, or None when the Pokémon has no geometry."""
+        F = self.measures(m, "f")
+        if not F:
+            return None
+        spec = wear.WEAR.get(p["k"])
+        if not spec:
+            return None
+        cells = {"f": p["px"]["f"], "b": p["px"]["b"], "bm": p["bm"]}
+        out = {"by": "claude", "v": 2}
+        for v in ("f", "b"):
+            c = fit2.fit(spec, self.measures(m, v), F, v, cells, self.profiles.get(m["k"]), self.plan_head(m))
+            if not c:
+                continue
+            if c.get("hide"):
+                out.setdefault("hide", {})[v] = True
+                out.setdefault("why", {})[v] = c["why"]
+                continue
+            s = self.spot(m, v, self.slot(p))
+            out[v] = [c["at"][0] - s[0], c["at"][1] - s[1]]
+            out.setdefault("hook", {})[v] = c["hook"]
+            out.setdefault("behind", {})[v] = c["behind"]
+            out.setdefault("why", {})[v] = c["why"]
+            if c["turn"]:
+                out.setdefault("turn", {})[v] = c["turn"]
+            if c["size"] != 100:
+                out.setdefault("size", {})[v] = c["size"]
+            if c.get("yaw"):
+                out.setdefault("yaw", {})[v] = c["yaw"]
+            if c["flip"]:
+                out.setdefault("flip", {})[v] = True
+        return out
 
     def plan_head(self, m):
         e = self.edits["mons"].get(m["k"], {}).get("plan", {})
@@ -83,7 +132,7 @@ class Fit:
         mine = self.edits["mons"].get(m["k"], {}).get("pairs", {}).get(p["k"])
         if mine:
             return mine
-        return self.claude_pair(m, p) or {}
+        return self.claude_pair2(m, p) or self.claude_pair(m, p) or {}
 
     def anat(self, m, v):
         a = m.get("an", {}).get(v)
@@ -267,6 +316,13 @@ def mon_image(m, v):
     return Image.open(io.BytesIO(base64.b64decode(m[v].split(",", 1)[1]))).convert("RGBA")
 
 
+def mon_rows(m, v):
+    """The sprite's 64 rows of palette indices (the page's PNG is the frame as cut.frame reads it)."""
+    im = Image.open(io.BytesIO(base64.b64decode(m[v].split(",", 1)[1])))
+    px = im.load()
+    return [[px[x, y] for x in range(64)] for y in range(64)]
+
+
 def compose(fit, m, p, v, margin=16):
     """The wearer with the part on, in a (64 + 2 margin) square, as the page draws it (pair hidden = faint)."""
     W = 64 + 2 * margin
@@ -315,15 +371,25 @@ def sheet(out, fit, tiles, scale=3, cols=6):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["sheet"])
+    ap.add_argument("cmd", choices=["sheet", "review", "merge"])
     ap.add_argument("out")
     ap.add_argument("--edits")
     ap.add_argument("--mon", action="append", default=[])
     ap.add_argument("--parts", nargs="*")
     ap.add_argument("--edited-only", action="store_true", help="only the parts the owner fitted on each Pokémon")
+    ap.add_argument("--src", help="merge: the directory of the helpers' NN.json files")
     args = ap.parse_args()
+    if args.cmd == "merge":
+        n, problems = merge_geometry(args.src, GEOMETRY)
+        print(f"{GEOMETRY}: {n} Pokémon with both views; {len(problems)} problems")
+        for pr in problems:
+            print(" ", pr)
+        return
     data, edits = load(args.edits)
     fit = Fit(data, edits)
+    if args.cmd == "review":
+        review(args.out, fit, args.mon, args.parts)
+        return
     tiles = []
     for k in args.mon:
         m = fit.mons[k]
@@ -337,8 +403,62 @@ def main():
     print(args.out, len(tiles), "tiles")
 
 
-if __name__ == "__main__":
-    main()
+
+def review(out, fit, keys, part_keys, scale=3):
+    """A sheet of each Pokémon wearing each part, front then back, with the fit's size and why under each pair."""
+    tiles = []
+    for k in keys:
+        m = fit.mons[k]
+        for pk in part_keys or list(fit.parts):
+            p = fit.parts[pk]
+            pr = fit.pair(m, p)
+            pair_img = Image.new("RGBA", (2 * 96, 96 + 24), (24, 16, 24, 255))
+            for i, v in enumerate(("f", "b")):
+                pair_img.paste(compose(fit, m, p, v), (i * 96, 0))
+            dr = ImageDraw.Draw(pair_img)
+            sz = pr.get("size", {})
+            dr.text((2, 97), f"{m['n']} · {p['n']} · f {sz.get('f', 100)}% b {sz.get('b', 100)}%", fill=(238, 238, 238))
+            why = (pr.get("why") or {}).get("f", "")
+            dr.text((2, 109), why[:60], fill=(190, 190, 200))
+            tiles.append(pair_img)
+    cols = 3
+    tw, th = tiles[0].size
+    rows = (len(tiles) + cols - 1) // cols
+    im = Image.new("RGB", (cols * (tw * scale // 3 + 6) + 6, rows * (th * scale // 3 + 6) + 6), (24, 16, 24))
+    for i, t in enumerate(tiles):
+        t2 = t.resize((tw * scale // 3, th * scale // 3), Image.NEAREST).convert("RGB")
+        im.paste(t2, (6 + (i % cols) * (tw * scale // 3 + 6), 6 + (i // cols) * (th * scale // 3 + 6)))
+    im.save(out)
+    print(out, len(tiles), "pairs")
+
+
+def merge_geometry(src_dir, out):
+    """Gather the helpers' sheets (src_dir/NN.json, each {folder: {f: {...}, b: {...}}}) into geometry.json, checking
+    every point lies in the frame and every head box is a box."""
+    merged, problems = {}, []
+    for f in sorted(os.listdir(src_dir)):
+        if not f.endswith(".json"):
+            continue
+        got = json.load(open(os.path.join(src_dir, f)))
+        for k, views in got.items():
+            for v in ("f", "b"):
+                a = views.get(v)
+                if not a or not a.get("head"):
+                    problems.append(f"{f} {k} {v}: no head box")
+                    continue
+                hb = a["head"]
+                if len(hb) != 4 or not (0 <= hb[0] <= hb[2] <= 63 and 0 <= hb[1] <= hb[3] <= 63):
+                    problems.append(f"{f} {k} {v}: head box {hb}")
+                for name in ("eyes", "mouth", "chest", "back", "waist", "tail"):
+                    pt = a.get(name)
+                    if pt is not None and not (isinstance(pt, list) and len(pt) == 2 and all(isinstance(c, (int, float)) and 0 <= c <= 63 for c in pt)):
+                        problems.append(f"{f} {k} {v}: {name} {pt}")
+                for h in a.get("hands") or []:
+                    if not (isinstance(h, list) and len(h) == 2 and all(0 <= c <= 63 for c in h)):
+                        problems.append(f"{f} {k} {v}: hand {h}")
+            merged[k] = views
+    json.dump(merged, open(out, "w"), indent=0, sort_keys=True)
+    return sum(1 for a in merged.values() if "f" in a and "b" in a), problems
 
 
 def grid_tile(m, v, scale=3):
@@ -430,3 +550,7 @@ def points_sheet(out, fit, anat, keys, views=("f", "b"), cols=6):
     for i, t in enumerate(tiles):
         im.paste(t, ((i % cols) * (tw + 4), (i // cols) * (th + 4)))
     im.save(out)
+
+
+if __name__ == "__main__":
+    main()

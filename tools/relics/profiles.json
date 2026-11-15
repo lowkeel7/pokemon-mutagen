@@ -1,0 +1,858 @@
+{
+"bulbasaur": {
+"is": "A seed frog on four legs: a wide, low head, a bulb planted on its back, no hands; it works with its mouth and keeps its vines tucked away.",
+"grip": "mouth",
+"says": {
+"bulbasaur_bulb": "its own bulb, so the part sits over the one it has",
+"lapras_shell": "strapped over its own bulb",
+"magcargo_shell": "over the bulb",
+"heracross_shell": "over the bulb"
+}
+},
+"ivysaur": {
+"is": "The seed frog with a bud opening on its back, heavier and lower; still no hands, still the mouth.",
+"grip": "mouth",
+"says": {
+"bulbasaur_bulb": "a second bulb beside its own bud"
+}
+},
+"venusaur": {
+"is": "A great flower on a wide back, a head low between the shoulders; no hands, a big mouth.",
+"grip": "mouth",
+"says": {
+"sunflora_petals": "a flower round the face to match the one on its back",
+"bulbasaur_bulb": "a bulb at the foot of its own flower"
+}
+},
+"charmander": {
+"is": "A small upright lizard with stubby arms that clutch rather than grip, and a flame at the tip of its tail.",
+"grip": "paw",
+"says": {
+"swellow_tail": "fixed at the tail's base, clear of the flame",
+"sceptile_tail": "at the tail's base, the flame still showing"
+}
+},
+"charmeleon": {
+"is": "A lean upright lizard with clawed hands that can hold a tool, a horn on the back of its head, a tail flame.",
+"grip": "claw"
+},
+"charizard": {
+"is": "A winged dragon-lizard with clawed hands, two horns at the back of a long head; the skull's helmet sits forward of the horns.",
+"grip": "claw",
+"says": {
+"charizard_skull": "the skull cut in its own colours, over its own long head",
+"scyther_wings": "a second pair of wings under its own"
+}
+},
+"squirtle": {
+"is": "A small turtle on two legs with stubby arms and a shell on its back; the arms clutch, they do not grip.",
+"grip": "paw",
+"says": {
+"lapras_shell": "a shell over its own shell",
+"magcargo_shell": "over its own shell",
+"heracross_shell": "over its own shell",
+"togepi_shell": "an eggshell cap for a turtle already in a shell"
+}
+},
+"wartortle": {
+"is": "A turtle on two legs with feathery ears and tail, a shell on its back; stubby clutching arms.",
+"grip": "paw",
+"says": {
+"lapras_shell": "over its own shell"
+}
+},
+"blastoise": {
+"is": "A heavy turtle with cannons rising from its shell, thick arms that clutch; back parts sit between the cannons.",
+"grip": "paw",
+"says": {
+"lapras_shell": "over its own shell, between the cannons",
+"octillery_cannon": "a third cannon, at the mouth"
+}
+},
+"caterpie": {
+"is": "A caterpillar: a round head with a red feeler on top, segments behind, no limbs to speak of; a tool rests against it.",
+"grip": "none",
+"says": {
+"kirlia_antenna": "beside its own feeler"
+}
+},
+"metapod": {
+"is": "A chrysalis: one crescent shape, the head end at the top, nothing that moves; everything worn sits on the shell.",
+"grip": "none",
+"head": "merged"
+},
+"butterfree": {
+"is": "A butterfly with a round head, big red eyes, tiny hands under the chin that clutch; wings behind.",
+"grip": "paw",
+"says": {
+"flygon_eyes": "goggles over eyes already as big as goggles",
+"scyther_wings": "a second pair of wings behind its own"
+}
+},
+"weedle": {
+"is": "A grub with a stinger horn on its head and one on its tail, no limbs; it carries things in its mouth.",
+"grip": "mouth",
+"says": {
+"drill_horn": "a second horn beside its own stinger"
+}
+},
+"kakuna": {
+"is": "A yellow cocoon with stubby arms folded on its front, no hands that open; things lean on it.",
+"grip": "none",
+"head": "merged"
+},
+"beedrill": {
+"is": "A wasp with stinger arms and a stinger tail; the arm stingers can carry a tool but not grip it.",
+"grip": "claw",
+"says": {
+"beedrill_stinger": "its own stingers, worn on its own stinger arms"
+}
+},
+"pidgey": {
+"is": "A small bird: a beak, wings, no hands; it carries a tool in its beak.",
+"grip": "mouth"
+},
+"pidgeotto": {
+"is": "A bird with a crest and talons; a tool goes in its beak.",
+"grip": "mouth",
+"says": {
+"pidgeot_feathers": "a crest like the one it will grow"
+}
+},
+"pidgeot": {
+"is": "A big bird with a long head crest streaming back; a tool in the beak.",
+"grip": "mouth",
+"says": {
+"pidgeot_feathers": "its own crest, worn over its own"
+}
+},
+"rattata": {
+"is": "A rat on its hind legs, front paws that clutch; big front teeth.",
+"grip": "paw",
+"says": {
+"predator_teeth": "a bigger set of teeth over its own"
+}
+},
+"raticate": {
+"is": "A heavy rat with front paws that clutch and great front teeth.",
+"grip": "paw",
+"says": {
+"predator_teeth": "over teeth already its best weapon"
+}
+},
+"spearow": {
+"is": "A small, scrappy bird: beak and wings; a tool in the beak.",
+"grip": "mouth"
+},
+"fearow": {
+"is": "A long-necked bird with a long beak and a red comb; a tool in the beak.",
+"grip": "mouth"
+},
+"ekans": {
+"is": "A snake: a head, a long coiled body, no limbs; it carries a tool in its mouth.",
+"grip": "mouth"
+},
+"arbok": {
+"is": "A cobra with a wide hood marked with a face; a tool in its mouth; chest parts go on the hood.",
+"grip": "mouth",
+"says": {
+"arbok_venom": "its own hood mark, over the one it has"
+}
+},
+"pikachu": {
+"is": "A mouse on two legs with short arms that clutch, long ears, a lightning tail.",
+"grip": "paw"
+},
+"raichu": {
+"is": "A bigger mouse with short arms that clutch, curled ears, a long tail.",
+"grip": "paw"
+},
+"sandshrew": {
+"is": "A small armoured shrew with clawed forepaws that can hold.",
+"grip": "claw"
+},
+"sandslash": {
+"is": "A spined shrew with big clawed forepaws.",
+"grip": "claw",
+"says": {
+"sandslash_claws": "its own claws, on its own paw"
+}
+},
+"nidoran_f": {
+"is": "A small spiny creature on four legs, no hands; a tool in the mouth.",
+"grip": "mouth"
+},
+"nidorina": {
+"is": "A spiny creature on four legs; a tool in the mouth.",
+"grip": "mouth"
+},
+"nidoqueen": {
+"is": "A heavy armoured biped with real hands.",
+"grip": "hand"
+},
+"nidoran_m": {
+"is": "A small spiny creature on four legs with a horn on its brow; a tool in the mouth.",
+"grip": "mouth",
+"says": {
+"drill_horn": "beside its own horn"
+}
+},
+"nidorino": {
+"is": "A spiny creature on four legs with a bigger horn; a tool in the mouth.",
+"grip": "mouth",
+"says": {
+"drill_horn": "beside its own horn"
+}
+},
+"nidoking": {
+"is": "A horned armoured biped with real hands and a thick tail.",
+"grip": "hand",
+"says": {
+"drill_horn": "a drill beside its own horn"
+}
+},
+"clefairy": {
+"is": "A small round fairy with little hands that grip.",
+"grip": "hand"
+},
+"clefable": {
+"is": "A fairy with long ears and hands that grip.",
+"grip": "hand"
+},
+"vulpix": {
+"is": "A fox on four legs with six tails and curled forelocks; a tool in the mouth.",
+"grip": "mouth"
+},
+"ninetales": {
+"is": "A fox on four legs with nine tails and a long mane; a tool in the mouth.",
+"grip": "mouth"
+},
+"jigglypuff": {
+"is": "A ball with a face, stubby arms that clutch, a curl on top; its head is its body, so head parts sit on top.",
+"grip": "paw",
+"head": "merged"
+},
+"wigglytuff": {
+"is": "A soft ball with long ears and short arms; its head is its body.",
+"grip": "paw",
+"head": "merged"
+},
+"zubat": {
+"is": "A bat with no eyes, a fanged mouth and wings, no hands; a tool in its mouth. Eye parts give it eyes where eyes would be.",
+"grip": "mouth",
+"says": {
+"sableye_eyes": "it has none of its own, so these sit where eyes would be",
+"flygon_eyes": "eyes for an eyeless bat"
+}
+},
+"golbat": {
+"is": "A bat that is mostly mouth, with wings and small eyes; a tool in the mouth.",
+"grip": "mouth"
+},
+"oddish": {
+"is": "A walking radish: a round body with leaves on top, a face, tiny feet and no arms; things lean on it.",
+"grip": "none",
+"head": "merged",
+"says": {
+"lotad_lily": "a lily pad among its leaves",
+"sunflora_petals": "a flower round its face, above its own leaves"
+}
+},
+"gloom": {
+"is": "A drooling weed with a flower on its head and stubby arms that clutch.",
+"grip": "paw",
+"says": {
+"sunflora_petals": "a second flower round its face"
+}
+},
+"vileplume": {
+"is": "A great flower on a short body with stubby arms; head parts sit on the flower.",
+"grip": "paw",
+"says": {
+"sunflora_petals": "petals round the face under its own great flower"
+}
+},
+"paras": {
+"is": "A bug on six legs with two pincer-claws in front and two mushrooms on its back.",
+"grip": "pincer",
+"says": {
+"breloom_cap": "a third mushroom, on its head"
+}
+},
+"parasect": {
+"is": "A crab-bug under a mushroom cap that has become its head; the cap is where a helmet sits.",
+"grip": "pincer",
+"says": {
+"breloom_cap": "a mushroom cap on a mushroom cap"
+}
+},
+"venonat": {
+"is": "A fuzzy ball with big eyes and stubby arms; its head is its body.",
+"grip": "paw",
+"head": "merged",
+"says": {
+"flygon_eyes": "goggles over its own big compound eyes"
+}
+},
+"venomoth": {
+"is": "A moth with big wings and small hands under its head that clutch.",
+"grip": "paw",
+"says": {
+"scyther_wings": "a second pair behind its own"
+}
+},
+"diglett": {
+"is": "A head in the ground: a nose, eyes, nothing else; everything sits on top or leans on it.",
+"grip": "none",
+"head": "merged"
+},
+"dugtrio": {
+"is": "Three heads in the ground; the middle one wears the hat.",
+"grip": "none",
+"head": "merged"
+},
+"meowth": {
+"is": "A cat on two legs with paws that can clutch a coin; it has a gold charm on its brow.",
+"grip": "paw"
+},
+"persian": {
+"is": "A sleek cat on four legs with a gem on its brow; a tool in the mouth.",
+"grip": "mouth"
+},
+"psyduck": {
+"is": "A duck on two legs with hands it holds its head with.",
+"grip": "hand"
+},
+"golduck": {
+"is": "A lean duck-kappa with webbed hands that grip and a gem on its brow.",
+"grip": "hand"
+},
+"mankey": {
+"is": "A pig-monkey with hands that grip.",
+"grip": "hand"
+},
+"primeape": {
+"is": "A furious ape with hands that grip, cuffs on its wrists.",
+"grip": "hand",
+"says": {
+"boxing_gloves": "gloves over its own cuffed fists"
+}
+},
+"growlithe": {
+"is": "A puppy on four legs with a mane; a tool in the mouth.",
+"grip": "mouth"
+},
+"arcanine": {
+"is": "A big dog on four legs with a long mane; a tool in the mouth.",
+"grip": "mouth"
+},
+"poliwag": {
+"is": "A tadpole with legs and a spiral belly, no arms; its head is its body; a tool in its mouth.",
+"grip": "mouth",
+"head": "merged"
+},
+"poliwhirl": {
+"is": "A round tadpole with white gloved hands; its head is its body, so a helmet is a hat (the owner's own fit).",
+"grip": "hand",
+"head": "merged",
+"says": {
+"boxing_gloves": "gloves over its own white gloves"
+}
+},
+"poliwrath": {
+"is": "A brawny tadpole with gloved fists; its head is its body.",
+"grip": "hand",
+"head": "merged",
+"says": {
+"boxing_gloves": "gloves over its own fighting fists"
+}
+},
+"abra": {
+"is": "A sleeping fox-sphinx that moves things with its mind; a tool floats beside it.",
+"grip": "hand",
+"tool": "psychic"
+},
+"kadabra": {
+"is": "A psychic with a spoon in one hand and a star on its brow; tools float beside it, the spoon stays.",
+"grip": "hand",
+"tool": "psychic",
+"says": {
+"boxing_gloves": "a glove on the spoon hand too"
+}
+},
+"alakazam": {
+"is": "A psychic with a spoon in each hand; tools float beside it.",
+"grip": "hand",
+"tool": "psychic"
+},
+"machop": {
+"is": "A small fighter with hands that grip.",
+"grip": "hand"
+},
+"machoke": {
+"is": "A fighter with a belt at its waist and hands that grip.",
+"grip": "hand",
+"says": {
+"hariyama_pants": "a wrap over the belt it already wears"
+}
+},
+"machamp": {
+"is": "A four-armed fighter; gloves go on the upper pair of hands.",
+"grip": "hand"
+},
+"bellsprout": {
+"is": "A plant with a bell head on a stalk and two leaf hands that curl round things.",
+"grip": "vine"
+},
+"weepinbell": {
+"is": "A hanging bell with leaf hands that curl round things.",
+"grip": "vine"
+},
+"victreebel": {
+"is": "A pitcher plant: the body is the mouth, a leaf lid on top, a vine that carries things; head parts sit on the lid.",
+"grip": "vine",
+"head": "merged"
+},
+"tentacool": {
+"is": "A jellyfish with two tentacles that carry things and a gem on its head.",
+"grip": "tentacle"
+},
+"tentacruel": {
+"is": "A big jellyfish with many tentacles.",
+"grip": "tentacle"
+},
+"geodude": {
+"is": "A rock with two arms and a face; its head is its body.",
+"grip": "hand",
+"head": "merged"
+},
+"graveler": {
+"is": "A boulder with four arms and a face; its head is its body.",
+"grip": "hand",
+"head": "merged"
+},
+"golem": {
+"is": "A boulder with a shell, a head poking out, arms that grip.",
+"grip": "hand",
+"says": {
+"lapras_shell": "a shell on a boulder already in one"
+}
+},
+"ponyta": {
+"is": "A foal on four legs with a mane and tail of fire; the mane is not the head, so helmets sit on the brow in front of it; a tool in the mouth.",
+"grip": "mouth"
+},
+"rapidash": {
+"is": "A horse on four legs with a horn and a mane of fire; a tool in the mouth.",
+"grip": "mouth",
+"says": {
+"drill_horn": "a drill beside its own horn"
+}
+},
+"slowpoke": {
+"is": "A dopey salamander on four short legs; it does everything with its mouth, slowly.",
+"grip": "mouth"
+},
+"slowbro": {
+"is": "Slowpoke upright with a Shellder clamped on its tail; its hands can clutch.",
+"grip": "paw",
+"says": {
+"shuckle_shell": "a shell to go with the Shellder on its tail"
+}
+},
+"magnemite": {
+"is": "A floating steel eye with two magnets and no hands; a tool floats beside it on its own field.",
+"grip": "none",
+"head": "merged",
+"tool": "psychic"
+},
+"magneton": {
+"is": "Three Magnemite fused, floating; a tool floats beside them.",
+"grip": "none",
+"head": "merged",
+"tool": "psychic"
+},
+"farfetchd": {
+"is": "A duck that carries a leek in one wing; a tool goes in the other wing, gloves on both.",
+"grip": "paw",
+"says": {
+"tinkaton_hammer": "the leek stays; the hammer takes the free wing",
+"hypno_pendulum": "in the wing without the leek"
+}
+},
+"doduo": {
+"is": "A two-headed bird on long legs, no wings to speak of; a tool in a beak; the near head wears the hat.",
+"grip": "mouth"
+},
+"dodrio": {
+"is": "A three-headed bird; a tool in a beak; the hat on the near head.",
+"grip": "mouth"
+},
+"seel": {
+"is": "A seal with flippers and a horn on its head; a tool in the mouth.",
+"grip": "mouth",
+"says": {
+"drill_horn": "beside the horn it has"
+}
+},
+"dewgong": {
+"is": "A sea lion with flippers and a horn; a tool in the mouth.",
+"grip": "mouth",
+"says": {
+"drill_horn": "beside its own horn"
+}
+},
+"grimer": {
+"is": "A heap of sludge with two arms that grip; its head is its body.",
+"grip": "hand",
+"head": "merged"
+},
+"muk": {
+"is": "A bigger heap of sludge with arms that grip; its head is its body.",
+"grip": "hand",
+"head": "merged"
+},
+"shellder": {
+"is": "A bivalve: a shell with a face and a tongue, no limbs; it clamps a tool in its shell.",
+"grip": "mouth",
+"head": "merged",
+"says": {
+"shuckle_shell": "a shell for a shell",
+"lapras_shell": "a shell on a shell"
+}
+},
+"cloyster": {
+"is": "A spiked shell with a face inside; it clamps a tool in the shell.",
+"grip": "mouth",
+"head": "merged"
+},
+"gastly": {
+"is": "A ball of gas with a face, no limbs; a tool floats in its gas.",
+"grip": "none",
+"head": "merged",
+"tool": "psychic"
+},
+"haunter": {
+"is": "A floating head with floating clawed hands that grip.",
+"grip": "hand",
+"head": "merged"
+},
+"gengar": {
+"is": "A grinning shadow whose head is its body (the owner's word), with arms that grip; helmets sit on top as hats.",
+"grip": "hand",
+"head": "merged"
+},
+"onix": {
+"is": "A rock snake: a horned head on a chain of boulders, no limbs; a tool in the mouth.",
+"grip": "mouth",
+"says": {
+"head_shell": "its own rock crown, worn over the one it has",
+"drill_horn": "beside the horn on its head"
+}
+},
+"drowzee": {
+"is": "A tapir on two legs with hands that grip and a trunk.",
+"grip": "hand"
+},
+"hypno": {
+"is": "A tapir on two legs holding its pendulum in one hand; tools go in the other.",
+"grip": "hand",
+"says": {
+"hypno_pendulum": "its own pendulum, in the hand that already swings one"
+}
+},
+"krabby": {
+"is": "A crab with two pincers; it grips a tool in one.",
+"grip": "pincer"
+},
+"kingler": {
+"is": "A crab with one huge pincer and one small; the small one holds the tool, the big one is a weapon already.",
+"grip": "pincer"
+},
+"voltorb": {
+"is": "A ball with eyes and nothing else; hats sit on top, a tool leans on it.",
+"grip": "none",
+"head": "merged"
+},
+"electrode": {
+"is": "A bigger ball with a grin; hats on top, a tool leans on it.",
+"grip": "none",
+"head": "merged"
+},
+"exeggcute": {
+"is": "Six eggs with faces, no limbs; a tool floats beside them on their psychic power; the front egg wears the hat.",
+"grip": "none",
+"head": "merged",
+"tool": "psychic",
+"says": {
+"togepi_shell": "an eggshell cap for an egg"
+}
+},
+"exeggutor": {
+"is": "A walking palm with three heads under its leaves and no arms; a tool in a mouth; the hat on the near head.",
+"grip": "mouth",
+"says": {
+"lotad_lily": "a lily pad among its own leaves"
+}
+},
+"cubone": {
+"is": "A lonely lizard in its mother's skull, a bone in one hand; the skull part sits over its own, a tool goes in the free hand.",
+"grip": "hand",
+"says": {
+"cubone_skull": "its own skull, over the one it never takes off",
+"charizard_skull": "an orange skull over its own white one",
+"duskull_mask": "a mask over a skull"
+}
+},
+"marowak": {
+"is": "Cubone grown, the skull now its face, a bone in one hand; a tool in the free hand.",
+"grip": "hand",
+"says": {
+"cubone_skull": "a Cubone's skull over the one it grew into",
+"tinkaton_hammer": "it swaps the bone for a bigger club"
+}
+},
+"hitmonlee": {
+"is": "A kicker with springing legs and hands that grip.",
+"grip": "hand"
+},
+"hitmonchan": {
+"is": "A boxer already wearing gloves; the glove part goes over its own; a tool in a gloved hand.",
+"grip": "hand",
+"says": {
+"boxing_gloves": "its own gloves, worn over its own"
+}
+},
+"lickitung": {
+"is": "A round lizard with a long tongue and stubby arms that clutch.",
+"grip": "paw"
+},
+"koffing": {
+"is": "A floating ball of gas with a face and no limbs; a tool floats beside it.",
+"grip": "none",
+"head": "merged",
+"tool": "psychic"
+},
+"weezing": {
+"is": "Two gas balls joined, floating; the big one wears the hat; a tool floats beside.",
+"grip": "none",
+"head": "merged",
+"tool": "psychic"
+},
+"rhyhorn": {
+"is": "A rhino tank on four legs with a horn; a tool in the mouth.",
+"grip": "mouth",
+"says": {
+"drill_horn": "a second drill beside its own horn"
+}
+},
+"rhydon": {
+"is": "A rhino on two legs with a drill horn and hands that grip.",
+"grip": "hand",
+"says": {
+"drill_horn": "its own drill horn, over the one it has"
+}
+},
+"chansey": {
+"is": "A round nurse with an egg in its pouch and stubby arms that clutch.",
+"grip": "paw",
+"says": {
+"togepi_shell": "an eggshell cap for the egg-carrier"
+}
+},
+"tangela": {
+"is": "A ball of vines with eyes and feet; vines carry a tool; its head is its body.",
+"grip": "vine",
+"head": "merged"
+},
+"kangaskhan": {
+"is": "A kangaroo with a baby in its pouch and hands that grip.",
+"grip": "hand"
+},
+"horsea": {
+"is": "A seahorse with a snout and a curled tail, no limbs; a tool in its snout.",
+"grip": "mouth"
+},
+"seadra": {
+"is": "A spined seahorse; a tool in its snout.",
+"grip": "mouth"
+},
+"goldeen": {
+"is": "A goldfish with a horn on its brow and no limbs; a tool in its mouth.",
+"grip": "mouth",
+"says": {
+"drill_horn": "a drill beside its own horn"
+}
+},
+"seaking": {
+"is": "A big goldfish with a horn; a tool in its mouth.",
+"grip": "mouth",
+"says": {
+"drill_horn": "beside its own horn"
+}
+},
+"staryu": {
+"is": "A star with a gem core, no head and no hands; the top arm wears the hat; a tool floats beside it.",
+"grip": "none",
+"head": "merged",
+"tool": "psychic"
+},
+"starmie": {
+"is": "A two-layered star with a gem core; the hat on the top arm; a tool floats beside it.",
+"grip": "none",
+"head": "merged",
+"tool": "psychic"
+},
+"mr_mime": {
+"is": "A mime with gloved hands that grip.",
+"grip": "hand"
+},
+"scyther": {
+"is": "A mantis with scythe forearms and wings; the scythes carry a tool but cannot grip it.",
+"grip": "claw",
+"says": {
+"scyther_wings": "its own wings, worn over its own",
+"kabutops_cleavers": "blades on arms that are blades already"
+}
+},
+"jynx": {
+"is": "A singer with long blond hair and hands that grip; the hair is not the head, so a helmet sits on the brow.",
+"grip": "hand"
+},
+"electabuzz": {
+"is": "A striped bruiser with hands that grip and two horn-tufts on its head.",
+"grip": "hand"
+},
+"magmar": {
+"is": "A fire duck with clawed hands that grip and flames on its head.",
+"grip": "claw"
+},
+"pinsir": {
+"is": "A stag beetle with pincer horns on its head and small clawed arms.",
+"grip": "claw",
+"says": {
+"pinsir_horns": "its own horns, over the ones it has"
+}
+},
+"tauros": {
+"is": "A bull on four legs with three tails and horns; a tool in the mouth.",
+"grip": "mouth",
+"says": {
+"pinsir_horns": "a second pair of horns above its own"
+}
+},
+"magikarp": {
+"is": "A fish: a big head, fins, no limbs; a tool in its gaping mouth.",
+"grip": "mouth",
+"says": {
+"sharpedo_skin": "a shark's fin for a fish that only splashes"
+}
+},
+"gyarados": {
+"is": "A sea serpent with a huge mouth, no limbs; a tool in its mouth.",
+"grip": "mouth"
+},
+"lapras": {
+"is": "A plesiosaur with flippers and a shell on its back; a tool in its mouth.",
+"grip": "mouth",
+"says": {
+"lapras_shell": "its own shell, over the one it carries"
+}
+},
+"ditto": {
+"is": "A blob with a face, no limbs; hats sit on top, a tool leans on it.",
+"grip": "none",
+"head": "merged"
+},
+"eevee": {
+"is": "A fox-cat on four legs with a fluffy collar; a tool in the mouth.",
+"grip": "mouth"
+},
+"vaporeon": {
+"is": "A fin-eared water fox on four legs; a tool in the mouth.",
+"grip": "mouth"
+},
+"jolteon": {
+"is": "A spiky electric fox on four legs; a tool in the mouth.",
+"grip": "mouth"
+},
+"flareon": {
+"is": "A fluffy fire fox on four legs; a tool in the mouth.",
+"grip": "mouth"
+},
+"porygon": {
+"is": "A polygon duck that hovers, no limbs; a tool floats beside it.",
+"grip": "none",
+"tool": "psychic"
+},
+"omanyte": {
+"is": "An ammonite: a spiral shell with tentacles under it; a tentacle carries the tool; the shell is its head.",
+"grip": "tentacle",
+"head": "merged"
+},
+"omastar": {
+"is": "A bigger ammonite with fanged tentacles; a tentacle carries the tool.",
+"grip": "tentacle",
+"head": "merged"
+},
+"kabuto": {
+"is": "A horseshoe crab, a shell with eyes and legs under it; nothing holds a tool, it leans.",
+"grip": "none",
+"head": "merged"
+},
+"kabutops": {
+"is": "A scythed crab on two legs; the scythes carry a tool but cannot grip.",
+"grip": "claw",
+"says": {
+"kabutops_cleavers": "its own cleavers, worn over its own arms"
+}
+},
+"aerodactyl": {
+"is": "A pterosaur with clawed wing-hands that can hold a tool.",
+"grip": "claw",
+"says": {
+"scyther_wings": "a second pair of wings under its own"
+}
+},
+"snorlax": {
+"is": "A sleeping giant with thick paws that clutch.",
+"grip": "paw"
+},
+"articuno": {
+"is": "An ice bird with a long tail of ribbon feathers; a tool in the beak.",
+"grip": "mouth"
+},
+"zapdos": {
+"is": "A spiky thunderbird; a tool in the beak.",
+"grip": "mouth"
+},
+"moltres": {
+"is": "A firebird whose crest and wings are flames; a tool in the beak.",
+"grip": "mouth"
+},
+"dratini": {
+"is": "A dragon serpent with a round head, no limbs; a tool in its mouth.",
+"grip": "mouth"
+},
+"dragonair": {
+"is": "A long dragon serpent with a horn and wing-ears; a tool in its mouth.",
+"grip": "mouth",
+"says": {
+"drill_horn": "beside its own horn"
+}
+},
+"dragonite": {
+"is": "A stout winged dragon with hands that grip.",
+"grip": "hand"
+},
+"mewtwo": {
+"is": "A psychic clone with hands that grip; it floats a tool beside itself all the same.",
+"grip": "hand",
+"tool": "psychic"
+},
+"mew": {
+"is": "A small floating psychic cat with tiny paws; a tool floats beside it.",
+"grip": "paw",
+"tool": "psychic"
+}
+}

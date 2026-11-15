@@ -1,0 +1,12218 @@
+{
+"abra": {
+"b": {
+"back": [
+27,
+30
+],
+"chest": [
+27,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears"
+],
+"grip": "hand",
+"hands": [],
+"head": [
+10,
+17,
+43,
+24
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view cut off at the bottom; brown shoulder pads; hands hidden.",
+"tail": [
+38,
+48
+],
+"tilt": 0,
+"waist": [
+27,
+45
+]
+},
+"f": {
+"back": [
+29,
+26
+],
+"chest": [
+29,
+30
+],
+"eyes": [
+29,
+21
+],
+"face": "front",
+"features": [
+"ears"
+],
+"grip": "hand",
+"hands": [
+[
+26,
+28
+],
+[
+32,
+28
+]
+],
+"head": [
+22,
+16,
+37,
+21
+],
+"headIsBody": false,
+"mouth": [
+29,
+24
+],
+"notes": "Sitting cross-legged, eyes closed, arms folded in front; tail curls right.",
+"tail": [
+37,
+39
+],
+"tilt": 0,
+"waist": [
+29,
+36
+]
+}
+},
+"aerodactyl": {
+"b": {
+"back": [
+26,
+46
+],
+"chest": [
+30,
+44
+],
+"eyes": [
+44,
+24
+],
+"face": "right",
+"features": [
+"ears"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+36,
+16,
+50,
+24
+],
+"headIsBody": false,
+"mouth": [
+54,
+38
+],
+"notes": "Back view, head turned right in profile.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+34
+],
+"chest": [
+30,
+40
+],
+"eyes": [
+41,
+30
+],
+"face": "right",
+"features": [
+"wings",
+"ears"
+],
+"grip": "claw",
+"hands": [
+[
+27,
+5
+],
+[
+47,
+5
+]
+],
+"head": [
+34,
+24,
+46,
+30
+],
+"headIsBody": false,
+"mouth": [
+45,
+38
+],
+"notes": "Wings spread; claws at the wing tops; open red mouth.",
+"tail": [
+16,
+46
+],
+"tilt": 0,
+"waist": [
+24,
+44
+]
+}
+},
+"alakazam": {
+"b": {
+"back": [
+22,
+38
+],
+"chest": [
+25,
+40
+],
+"eyes": null,
+"face": "right",
+"features": [
+"held"
+],
+"grip": "hand",
+"hands": [
+[
+45,
+14
+]
+],
+"head": [
+22,
+10,
+48,
+18
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind looking right; spoon raised at top right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+22,
+50
+]
+},
+"f": {
+"back": [
+31,
+20
+],
+"chest": [
+31,
+24
+],
+"eyes": [
+30,
+16
+],
+"face": "front",
+"features": [
+"held",
+"mane"
+],
+"grip": "hand",
+"hands": [
+[
+9,
+29
+],
+[
+29,
+40
+]
+],
+"head": [
+22,
+9,
+37,
+16
+],
+"headIsBody": false,
+"mouth": [
+30,
+20
+],
+"notes": "Spoon in each hand: one arm out left, the other low in front.",
+"tail": null,
+"tilt": 0,
+"waist": [
+31,
+36
+]
+}
+},
+"arbok": {
+"b": {
+"back": [
+32,
+30
+],
+"chest": [
+32,
+30
+],
+"eyes": [
+53,
+11
+],
+"face": "right",
+"features": [
+"hood"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+51,
+8,
+56,
+12
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Huge hood from behind; small head at top right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+44,
+20
+],
+"chest": [
+40,
+30
+],
+"eyes": [
+46,
+10
+],
+"face": "front",
+"features": [
+"hood"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+40,
+6,
+51,
+11
+],
+"headIsBody": false,
+"mouth": [
+45,
+15
+],
+"notes": "Hood face pattern below the real head; tail curls up at left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"arcanine": {
+"b": {
+"back": [
+38,
+35
+],
+"chest": [
+38,
+38
+],
+"eyes": null,
+"face": "away",
+"features": [
+"mane",
+"ears"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+30,
+10,
+52,
+18
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Mane fills the view; striped body runs off at the bottom left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+28,
+25
+],
+"chest": [
+20,
+38
+],
+"eyes": [
+13,
+14
+],
+"face": "left",
+"features": [
+"mane"
+],
+"grip": "mouth",
+"hands": [
+[
+8,
+58
+],
+[
+28,
+56
+]
+],
+"head": [
+6,
+10,
+22,
+15
+],
+"headIsBody": false,
+"mouth": [
+9,
+23
+],
+"notes": "Roaring, mouth open to the left; fluffy tail upper right.",
+"tail": [
+41,
+25
+],
+"tilt": 0,
+"waist": [
+35,
+33
+]
+}
+},
+"articuno": {
+"b": {
+"back": [
+34,
+36
+],
+"chest": [
+40,
+34
+],
+"eyes": [
+49,
+17
+],
+"face": "right",
+"features": [
+"crest",
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+40,
+12,
+50,
+17
+],
+"headIsBody": false,
+"mouth": [
+51,
+18
+],
+"notes": "Back view, head turned right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+40,
+18
+],
+"chest": [
+40,
+24
+],
+"eyes": [
+41,
+11
+],
+"face": "front",
+"features": [
+"crest",
+"wings",
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+37,
+6,
+46,
+11
+],
+"headIsBody": false,
+"mouth": [
+42,
+14
+],
+"notes": "Bird with spread wings and long looping tail; talons below the body.",
+"tail": [
+34,
+38
+],
+"tilt": 0,
+"waist": null
+}
+},
+"beedrill": {
+"b": {
+"back": [
+32,
+48
+],
+"chest": [
+32,
+48
+],
+"eyes": [
+42,
+27
+],
+"face": "away",
+"features": [
+"wings",
+"antennae"
+],
+"grip": "claw",
+"hands": [
+[
+7,
+46
+],
+[
+52,
+44
+]
+],
+"head": [
+22,
+20,
+43,
+27
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Stinger forearms at both sides; one red eye shows at right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+32,
+54
+]
+},
+"f": {
+"back": [
+32,
+31
+],
+"chest": [
+32,
+34
+],
+"eyes": [
+31,
+25
+],
+"face": "front",
+"features": [
+"wings",
+"antennae"
+],
+"grip": "claw",
+"hands": [
+[
+12,
+40
+],
+[
+55,
+34
+]
+],
+"head": [
+24,
+15,
+40,
+25
+],
+"headIsBody": false,
+"mouth": [
+32,
+29
+],
+"notes": "Forelimbs are stingers, not hands. Tail point is the abdomen stinger.",
+"tail": [
+32,
+48
+],
+"tilt": 0,
+"waist": [
+32,
+38
+]
+}
+},
+"bellsprout": {
+"b": {
+"back": [
+30,
+30
+],
+"chest": [
+30,
+38
+],
+"eyes": null,
+"face": "away",
+"features": [
+"leaves"
+],
+"grip": "vine",
+"hands": [
+[
+22,
+50
+],
+[
+40,
+50
+]
+],
+"head": [
+24,
+14,
+38,
+22
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back of the bell head; leaves at the bottom.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+37,
+32
+],
+"chest": [
+37,
+34
+],
+"eyes": [
+26,
+21
+],
+"face": "left",
+"features": [
+"leaves"
+],
+"grip": "vine",
+"hands": [
+[
+47,
+38
+]
+],
+"head": [
+17,
+15,
+34,
+21
+],
+"headIsBody": false,
+"mouth": [
+12,
+28
+],
+"notes": "Bell head on a thin stem facing left; leaf arm on the right; root feet.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"blastoise": {
+"b": {
+"back": [
+24,
+44
+],
+"chest": [
+50,
+40
+],
+"eyes": null,
+"face": "right",
+"features": [
+"shell"
+],
+"grip": "paw",
+"hands": [
+[
+56,
+44
+]
+],
+"head": [
+29,
+9,
+54,
+25
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Shell fills lower left; cannon at right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+36,
+26
+],
+"chest": [
+30,
+40
+],
+"eyes": [
+22,
+19
+],
+"face": "left",
+"features": [
+"shell"
+],
+"grip": "paw",
+"hands": [
+[
+2,
+36
+],
+[
+34,
+40
+]
+],
+"head": [
+11,
+9,
+36,
+19
+],
+"headIsBody": false,
+"mouth": [
+17,
+24
+],
+"notes": "Shell cannons over the shoulders; near arm reaches out left.",
+"tail": [
+52,
+45
+],
+"tilt": 0,
+"waist": [
+32,
+50
+]
+}
+},
+"bulbasaur": {
+"b": {
+"back": [
+30,
+30
+],
+"chest": [
+46,
+40
+],
+"eyes": [
+51,
+25
+],
+"face": "away",
+"features": [
+"leaves"
+],
+"grip": "vine",
+"hands": [],
+"head": [
+36,
+16,
+56,
+25
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Big bulb fills left half; head at right, one eye visible on right edge.",
+"tail": null,
+"tilt": 0,
+"waist": [
+44,
+46
+]
+},
+"f": {
+"back": [
+40,
+32
+],
+"chest": [
+29,
+44
+],
+"eyes": [
+24,
+35
+],
+"face": "left",
+"features": [
+"leaves",
+"ears"
+],
+"grip": "vine",
+"hands": [
+[
+22,
+46
+],
+[
+37,
+43
+]
+],
+"head": [
+14,
+24,
+38,
+35
+],
+"headIsBody": false,
+"mouth": [
+22,
+42
+],
+"notes": "Quadruped with bulb on back; front feet at bottom; head faces viewer's left.",
+"tail": null,
+"tilt": 0,
+"waist": [
+42,
+40
+]
+}
+},
+"butterfree": {
+"b": {
+"back": [
+40,
+36
+],
+"chest": [
+48,
+40
+],
+"eyes": [
+46,
+29
+],
+"face": "right",
+"features": [
+"wings",
+"antennae"
+],
+"grip": "paw",
+"hands": [
+[
+53,
+46
+]
+],
+"head": [
+38,
+20,
+54,
+29
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Wings fill left side; head at right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+48,
+44
+]
+},
+"f": {
+"back": [
+30,
+36
+],
+"chest": [
+27,
+39
+],
+"eyes": [
+26,
+31
+],
+"face": "front",
+"features": [
+"wings",
+"antennae"
+],
+"grip": "paw",
+"hands": [
+[
+25,
+47
+],
+[
+34,
+47
+]
+],
+"head": [
+11,
+23,
+32,
+31
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Flying; big wings at right; small hands under the body.",
+"tail": null,
+"tilt": 0,
+"waist": [
+27,
+43
+]
+}
+},
+"caterpie": {
+"b": {
+"back": [
+36,
+32
+],
+"chest": [
+40,
+36
+],
+"eyes": [
+45,
+24
+],
+"face": "right",
+"features": [
+"antennae"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+27,
+16,
+49,
+24
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Antenna on top of head.",
+"tail": [
+20,
+40
+],
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+34,
+28
+],
+"chest": [
+32,
+36
+],
+"eyes": [
+41,
+26
+],
+"face": "right",
+"features": [
+"antennae"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+33,
+19,
+44,
+26
+],
+"headIsBody": false,
+"mouth": [
+42,
+31
+],
+"notes": "Upright caterpillar; red antenna on top of head.",
+"tail": [
+20,
+38
+],
+"tilt": 0,
+"waist": null
+}
+},
+"chansey": {
+"b": {
+"back": [
+30,
+25
+],
+"chest": [
+32,
+32
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+10,
+11,
+55,
+20
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back view; tail at lower left.",
+"tail": [
+15,
+45
+],
+"tilt": 0,
+"waist": [
+32,
+42
+]
+},
+"f": {
+"back": [
+28,
+22
+],
+"chest": [
+28,
+36
+],
+"eyes": [
+25,
+15
+],
+"face": "front",
+"features": [
+"held",
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+20,
+31
+],
+[
+33,
+32
+]
+],
+"head": [
+12,
+11,
+44,
+15
+],
+"headIsBody": true,
+"mouth": [
+25,
+18
+],
+"notes": "Holds an egg in its pouch with both hands; side tufts are not arms.",
+"tail": null,
+"tilt": 0,
+"waist": [
+28,
+42
+]
+}
+},
+"charizard": {
+"b": {
+"back": [
+30,
+46
+],
+"chest": [
+44,
+46
+],
+"eyes": [
+51,
+12
+],
+"face": "right",
+"features": [
+"wings",
+"horns"
+],
+"grip": "claw",
+"hands": [],
+"head": [
+39,
+6,
+58,
+12
+],
+"headIsBody": false,
+"mouth": [
+55,
+22
+],
+"notes": "Back view, head turned right roaring; wing at left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+40,
+30
+],
+"chest": [
+36,
+44
+],
+"eyes": [
+29,
+20
+],
+"face": "left",
+"features": [
+"wings",
+"horns",
+"flame"
+],
+"grip": "claw",
+"hands": [
+[
+29,
+36
+],
+[
+43,
+34
+]
+],
+"head": [
+17,
+14,
+38,
+20
+],
+"headIsBody": false,
+"mouth": [
+22,
+26
+],
+"notes": "Wings spread behind; tail flame at right.",
+"tail": [
+45,
+56
+],
+"tilt": 0,
+"waist": [
+40,
+52
+]
+}
+},
+"charmander": {
+"b": {
+"back": [
+40,
+32
+],
+"chest": [
+46,
+38
+],
+"eyes": [
+50,
+21
+],
+"face": "right",
+"features": [
+"flame"
+],
+"grip": "paw",
+"hands": [
+[
+50,
+42
+]
+],
+"head": [
+36,
+11,
+52,
+21
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind-left; tail flame at left.",
+"tail": [
+29,
+45
+],
+"tilt": 0,
+"waist": [
+44,
+44
+]
+},
+"f": {
+"back": [
+32,
+26
+],
+"chest": [
+38,
+34
+],
+"eyes": [
+37,
+19
+],
+"face": "right",
+"features": [
+"flame"
+],
+"grip": "paw",
+"hands": [
+[
+40,
+31
+],
+[
+33,
+32
+]
+],
+"head": [
+28,
+6,
+42,
+19
+],
+"headIsBody": false,
+"mouth": [
+41,
+24
+],
+"notes": "Tail flame at upper left.",
+"tail": [
+28,
+43
+],
+"tilt": 0,
+"waist": [
+36,
+40
+]
+}
+},
+"charmeleon": {
+"b": {
+"back": [
+26,
+34
+],
+"chest": [
+33,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [
+"horn",
+"flame"
+],
+"grip": "claw",
+"hands": [
+[
+34,
+39
+]
+],
+"head": [
+22,
+12,
+40,
+22
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Tail flame at right.",
+"tail": [
+38,
+46
+],
+"tilt": 0,
+"waist": [
+34,
+44
+]
+},
+"f": {
+"back": [
+34,
+26
+],
+"chest": [
+30,
+34
+],
+"eyes": [
+20,
+17
+],
+"face": "left",
+"features": [
+"horn",
+"flame"
+],
+"grip": "claw",
+"hands": [
+[
+30,
+22
+],
+[
+16,
+30
+]
+],
+"head": [
+10,
+12,
+26,
+18
+],
+"headIsBody": false,
+"mouth": [
+14,
+27
+],
+"notes": "One claw raised by the head; flame at the tail tip upper right.",
+"tail": [
+44,
+34
+],
+"tilt": 0,
+"waist": [
+32,
+40
+]
+}
+},
+"clefable": {
+"b": {
+"back": [
+32,
+32
+],
+"chest": [
+32,
+38
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears",
+"wings"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+16,
+11,
+46,
+27
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view; wings at mid back, curly tail low.",
+"tail": [
+26,
+44
+],
+"tilt": 0,
+"waist": [
+32,
+44
+]
+},
+"f": {
+"back": [
+26,
+30
+],
+"chest": [
+26,
+36
+],
+"eyes": [
+24,
+24
+],
+"face": "front",
+"features": [
+"ears",
+"wings"
+],
+"grip": "paw",
+"hands": [
+[
+15,
+30
+],
+[
+41,
+32
+]
+],
+"head": [
+20,
+10,
+37,
+24
+],
+"headIsBody": false,
+"mouth": [
+25,
+28
+],
+"notes": "Arms out; curly tail at lower right.",
+"tail": [
+42,
+40
+],
+"tilt": 0,
+"waist": [
+26,
+42
+]
+}
+},
+"clefairy": {
+"b": {
+"back": [
+32,
+30
+],
+"chest": [
+32,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears",
+"wings"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+14,
+12,
+46,
+26
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view, small wings and curly tail on the back.",
+"tail": [
+26,
+36
+],
+"tilt": 0,
+"waist": [
+32,
+40
+]
+},
+"f": {
+"back": [
+28,
+30
+],
+"chest": [
+28,
+36
+],
+"eyes": [
+25,
+25
+],
+"face": "front",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+18,
+31
+],
+[
+36,
+32
+]
+],
+"head": [
+16,
+14,
+37,
+25
+],
+"headIsBody": false,
+"mouth": [
+27,
+29
+],
+"notes": "Round body, stubby arms; curl on the forehead; curly tail at right.",
+"tail": [
+42,
+32
+],
+"tilt": 0,
+"waist": [
+28,
+40
+]
+}
+},
+"cloyster": {
+"b": {
+"back": [
+30,
+32
+],
+"chest": [
+30,
+34
+],
+"eyes": null,
+"face": "away",
+"features": [
+"shell",
+"spikes"
+],
+"grip": "none",
+"hands": [],
+"head": [
+6,
+14,
+58,
+24
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Spiked shell from behind.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+34,
+20
+],
+"chest": [
+33,
+40
+],
+"eyes": [
+28,
+36
+],
+"face": "front",
+"features": [
+"shell",
+"spikes",
+"horn"
+],
+"grip": "none",
+"hands": [],
+"head": [
+18,
+27,
+37,
+35
+],
+"headIsBody": false,
+"mouth": [
+28,
+45
+],
+"notes": "Dark pearl head inside the open shell at left; horn on top.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"cubone": {
+"b": {
+"back": [
+26,
+38
+],
+"chest": [
+26,
+42
+],
+"eyes": null,
+"face": "away",
+"features": [
+"skull",
+"held"
+],
+"grip": "hand",
+"hands": [
+[
+42,
+38
+]
+],
+"head": [
+12,
+11,
+46,
+25
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Skull helmet; bone held out to the right.",
+"tail": [
+33,
+48
+],
+"tilt": 0,
+"waist": [
+27,
+50
+]
+},
+"f": {
+"back": [
+33,
+30
+],
+"chest": [
+35,
+35
+],
+"eyes": [
+32,
+24
+],
+"face": "left",
+"features": [
+"skull",
+"held"
+],
+"grip": "hand",
+"hands": [
+[
+23,
+32
+]
+],
+"head": [
+21,
+13,
+37,
+24
+],
+"headIsBody": false,
+"mouth": [
+24,
+29
+],
+"notes": "Wears a skull helmet; holds a bone up in the near left hand.",
+"tail": [
+43,
+35
+],
+"tilt": 0,
+"waist": [
+36,
+39
+]
+}
+},
+"dewgong": {
+"b": {
+"back": [
+30,
+34
+],
+"chest": [
+30,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [
+"horn",
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+30,
+6,
+51,
+20
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind, head turned to the right in profile.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+24,
+22
+],
+"chest": [
+18,
+28
+],
+"eyes": [
+13,
+19
+],
+"face": "left",
+"features": [
+"horn",
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+5,
+10,
+26,
+19
+],
+"headIsBody": false,
+"mouth": [
+9,
+21
+],
+"notes": "Sea lion; flippers only. Tail fin curls up at right.",
+"tail": [
+46,
+40
+],
+"tilt": 0,
+"waist": null
+}
+},
+"diglett": {
+"b": {
+"back": [
+31,
+25
+],
+"chest": [
+31,
+30
+],
+"eyes": null,
+"face": "away",
+"features": [
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+17,
+17,
+42,
+24
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back of a brown mound in a dirt ring.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+31,
+27
+],
+"chest": [
+31,
+31
+],
+"eyes": [
+29,
+25
+],
+"face": "front",
+"features": [
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+24,
+18,
+41,
+25
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Head pokes out of a dirt mound; red nose below the eyes, no mouth.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"ditto": {
+"b": {
+"back": [
+32,
+24
+],
+"chest": [
+32,
+28
+],
+"eyes": null,
+"face": "away",
+"features": [
+"no-eyes",
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+16,
+16,
+48,
+25
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Blob from behind.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+29,
+20
+],
+"chest": [
+29,
+29
+],
+"eyes": [
+27,
+24
+],
+"face": "front",
+"features": [],
+"grip": "none",
+"hands": [],
+"head": [
+19,
+16,
+42,
+24
+],
+"headIsBody": true,
+"mouth": [
+29,
+27
+],
+"notes": "Blob.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"dodrio": {
+"b": {
+"back": [
+18,
+56
+],
+"chest": [
+18,
+57
+],
+"eyes": null,
+"face": "away",
+"features": [
+"beak",
+"crest"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+19,
+14,
+34,
+21
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Three heads from behind; middle head marked. Body is the round mound at bottom left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+35,
+20
+],
+"chest": [
+37,
+28
+],
+"eyes": [
+25,
+17
+],
+"face": "left",
+"features": [
+"beak",
+"crest"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+17,
+12,
+28,
+17
+],
+"headIsBody": false,
+"mouth": [
+23,
+28
+],
+"notes": "Three heads; middle head marked. Left head near (6,24), right head near (42,8). Pink tail feathers at right.",
+"tail": [
+50,
+24
+],
+"tilt": 0,
+"waist": [
+36,
+38
+]
+}
+},
+"doduo": {
+"b": {
+"back": [
+32,
+46
+],
+"chest": [
+32,
+48
+],
+"eyes": null,
+"face": "away",
+"features": [
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+10,
+10,
+25,
+17
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Two heads from behind; left one marked, other at x 35-51.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+31,
+29
+],
+"chest": [
+30,
+32
+],
+"eyes": [
+17,
+25
+],
+"face": "left",
+"features": [
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+13,
+18,
+27,
+25
+],
+"headIsBody": false,
+"mouth": [
+15,
+37
+],
+"notes": "Two heads: lower-left marked; other head higher at about (34,13), beak up-left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"dragonair": {
+"b": {
+"back": [
+30,
+40
+],
+"chest": [
+34,
+44
+],
+"eyes": [
+49,
+27
+],
+"face": "right",
+"features": [
+"horn",
+"wings"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+40,
+22,
+52,
+27
+],
+"headIsBody": false,
+"mouth": [
+56,
+30
+],
+"notes": "Seen from behind, head turned right; orb on neck below head.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+22
+],
+"chest": [
+32,
+28
+],
+"eyes": [
+37,
+17
+],
+"face": "right",
+"features": [
+"horn",
+"wings"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+31,
+11,
+40,
+17
+],
+"headIsBody": false,
+"mouth": [
+39,
+19
+],
+"notes": "Serpent; small horn atop head, wing-like ears on its sides, orbs on neck and tail.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"dragonite": {
+"b": {
+"back": [
+34,
+30
+],
+"chest": [
+34,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [
+"antennae",
+"horns",
+"wings"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+31,
+8,
+47,
+16
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view; small wings near bottom, antennae spread at the top.",
+"tail": null,
+"tilt": 0,
+"waist": [
+34,
+48
+]
+},
+"f": {
+"back": [
+28,
+20
+],
+"chest": [
+22,
+34
+],
+"eyes": [
+28,
+11
+],
+"face": "left",
+"features": [
+"antennae",
+"horns",
+"wings"
+],
+"grip": "paw",
+"hands": [
+[
+5,
+32
+],
+[
+34,
+26
+]
+],
+"head": [
+21,
+4,
+33,
+11
+],
+"headIsBody": false,
+"mouth": [
+20,
+14
+],
+"notes": "Sitting; left arm reaches out at left edge, right arm near wing; tail curls under at bottom right.",
+"tail": [
+40,
+52
+],
+"tilt": 0,
+"waist": [
+20,
+44
+]
+}
+},
+"dratini": {
+"b": {
+"back": [
+34,
+30
+],
+"chest": [
+35,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+28,
+15,
+38,
+22
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Serpent seen from behind, neck rising from coiled body at bottom.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+21,
+24
+],
+"chest": [
+18,
+31
+],
+"eyes": [
+18,
+26
+],
+"face": "left",
+"features": [
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+6,
+21,
+20,
+26
+],
+"headIsBody": false,
+"mouth": [
+7,
+28
+],
+"notes": "Serpent; head at left, body curls to the right ending in a raised tail.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"drowzee": {
+"b": {
+"back": [
+30,
+40
+],
+"chest": [
+30,
+42
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "hand",
+"hands": [],
+"head": [
+12,
+14,
+50,
+26
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "From behind; snout shows at right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+25,
+26
+],
+"chest": [
+25,
+34
+],
+"eyes": [
+25,
+18
+],
+"face": "front",
+"features": [],
+"grip": "hand",
+"hands": [
+[
+7,
+11
+],
+[
+32,
+41
+]
+],
+"head": [
+14,
+8,
+37,
+18
+],
+"headIsBody": false,
+"mouth": [
+23,
+29
+],
+"notes": "Left arm raised high; long snout.",
+"tail": null,
+"tilt": 0,
+"waist": [
+33,
+35
+]
+}
+},
+"dugtrio": {
+"b": {
+"back": [
+28,
+26
+],
+"chest": [
+28,
+30
+],
+"eyes": null,
+"face": "away",
+"features": [
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+18,
+12,
+38,
+20
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Three mounds from behind; marks use the tallest back one.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+28,
+25
+],
+"chest": [
+28,
+30
+],
+"eyes": [
+27,
+19
+],
+"face": "front",
+"features": [
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+22,
+13,
+39,
+19
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Three heads; marks use the top middle head. Others sit lower left and lower right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"eevee": {
+"b": {
+"back": [
+38,
+32
+],
+"chest": [
+38,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears",
+"mane"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+26,
+16,
+46,
+25
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind; big fluffy tail curls up on the left over the body.",
+"tail": [
+26,
+40
+],
+"tilt": 0,
+"waist": [
+38,
+44
+]
+},
+"f": {
+"back": [
+30,
+38
+],
+"chest": [
+30,
+42
+],
+"eyes": [
+29,
+34
+],
+"face": "front",
+"features": [
+"ears",
+"mane"
+],
+"grip": "mouth",
+"hands": [
+[
+28,
+48
+],
+[
+34,
+47
+]
+],
+"head": [
+23,
+26,
+36,
+34
+],
+"headIsBody": false,
+"mouth": [
+30,
+37
+],
+"notes": "Quadruped sitting; big ears up-left and up-right; cream neck fluff; tail behind on the right.",
+"tail": [
+37,
+44
+],
+"tilt": 0,
+"waist": [
+31,
+46
+]
+}
+},
+"ekans": {
+"b": {
+"back": [
+30,
+26
+],
+"chest": [
+30,
+30
+],
+"eyes": [
+43,
+13
+],
+"face": "right",
+"features": [],
+"grip": "mouth",
+"hands": [],
+"head": [
+36,
+8,
+50,
+13
+],
+"headIsBody": false,
+"mouth": [
+45,
+19
+],
+"notes": "Rattle tail stands apart at lower left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+27,
+32
+],
+"chest": [
+25,
+36
+],
+"eyes": [
+20,
+16
+],
+"face": "left",
+"features": [],
+"grip": "mouth",
+"hands": [],
+"head": [
+12,
+13,
+28,
+18
+],
+"headIsBody": false,
+"mouth": [
+17,
+24
+],
+"notes": "Mouth open; rattle tail rises at right.",
+"tail": [
+40,
+24
+],
+"tilt": 0,
+"waist": null
+}
+},
+"electabuzz": {
+"b": {
+"back": [
+28,
+39
+],
+"chest": [
+28,
+39
+],
+"eyes": null,
+"face": "away",
+"features": [
+"antennae"
+],
+"grip": "hand",
+"hands": [],
+"head": [
+9,
+20,
+39,
+30
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Arms hidden; antennae on head.",
+"tail": [
+46,
+44
+],
+"tilt": 0,
+"waist": [
+32,
+50
+]
+},
+"f": {
+"back": [
+27,
+26
+],
+"chest": [
+29,
+31
+],
+"eyes": [
+17,
+18
+],
+"face": "left",
+"features": [
+"antennae"
+],
+"grip": "hand",
+"hands": [
+[
+12,
+34
+],
+[
+44,
+26
+]
+],
+"head": [
+11,
+13,
+28,
+18
+],
+"headIsBody": false,
+"mouth": [
+17,
+22
+],
+"notes": "Left fist forward low; antennae on top of head.",
+"tail": [
+42,
+44
+],
+"tilt": 0,
+"waist": [
+29,
+41
+]
+}
+},
+"electrode": {
+"b": {
+"back": [
+34,
+28
+],
+"chest": [
+34,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "none",
+"hands": [],
+"head": [
+13,
+10,
+55,
+30
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "A ball seen from behind.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+34,
+16
+],
+"chest": [
+34,
+34
+],
+"eyes": [
+34,
+28
+],
+"face": "front",
+"features": [],
+"grip": "none",
+"hands": [],
+"head": [
+16,
+11,
+49,
+28
+],
+"headIsBody": true,
+"mouth": [
+35,
+43
+],
+"notes": "A ball; white top, red bottom with a wide grin.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"exeggcute": {
+"b": {
+"back": [
+26,
+36
+],
+"chest": [
+26,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "none",
+"hands": [],
+"head": [
+11,
+17,
+30,
+26
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Cluster of eggs; marks on the left egg; the right egg shows a face.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+18
+],
+"chest": [
+30,
+30
+],
+"eyes": [
+31,
+24
+],
+"face": "front",
+"features": [],
+"grip": "none",
+"hands": [],
+"head": [
+23,
+16,
+39,
+24
+],
+"headIsBody": true,
+"mouth": [
+30,
+29
+],
+"notes": "Cluster of six eggs; marks are on the central egg.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"exeggutor": {
+"b": {
+"back": [
+40,
+50
+],
+"chest": [
+40,
+54
+],
+"eyes": [
+27,
+49
+],
+"face": "front",
+"features": [
+"leaves"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+18,
+44,
+36,
+49
+],
+"headIsBody": false,
+"mouth": [
+27,
+53
+],
+"notes": "Leaves fill the view; one small head shows low left, facing the viewer.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+38,
+40
+],
+"chest": [
+40,
+46
+],
+"eyes": [
+32,
+30
+],
+"face": "front",
+"features": [
+"leaves"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+22,
+22,
+41,
+30
+],
+"headIsBody": false,
+"mouth": [
+33,
+36
+],
+"notes": "Three heads under palm leaves; marks are on the central face. No arms.",
+"tail": null,
+"tilt": 0,
+"waist": [
+42,
+52
+]
+}
+},
+"farfetchd": {
+"b": {
+"back": [
+25,
+40
+],
+"chest": [
+35,
+42
+],
+"eyes": [
+49,
+34
+],
+"face": "right",
+"features": [
+"beak",
+"wings",
+"held"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+38,
+20,
+53,
+34
+],
+"headIsBody": false,
+"mouth": [
+51,
+44
+],
+"notes": "Leek held diagonally over the back.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+24,
+24
+],
+"chest": [
+24,
+32
+],
+"eyes": [
+17,
+17
+],
+"face": "left",
+"features": [
+"beak",
+"wings",
+"held"
+],
+"grip": "paw",
+"hands": [
+[
+35,
+29
+]
+],
+"head": [
+9,
+12,
+23,
+18
+],
+"headIsBody": false,
+"mouth": [
+10,
+21
+],
+"notes": "Holds a leek across its body in the right wing.",
+"tail": null,
+"tilt": 0,
+"waist": [
+26,
+37
+]
+}
+},
+"fearow": {
+"b": {
+"back": [
+20,
+50
+],
+"chest": [
+20,
+50
+],
+"eyes": null,
+"face": "right",
+"features": [
+"crest",
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+36,
+24,
+50,
+30
+],
+"headIsBody": false,
+"mouth": [
+56,
+27
+],
+"notes": "Long neck rises from bottom left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+34,
+32
+],
+"chest": [
+36,
+40
+],
+"eyes": [
+49,
+26
+],
+"face": "right",
+"features": [
+"crest",
+"wings",
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+43,
+21,
+54,
+26
+],
+"headIsBody": false,
+"mouth": [
+53,
+47
+],
+"notes": "Long beak points down-right.",
+"tail": [
+16,
+51
+],
+"tilt": 30,
+"waist": [
+30,
+44
+]
+}
+},
+"flareon": {
+"b": {
+"back": [
+38,
+36
+],
+"chest": [
+36,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears",
+"mane"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+34,
+22,
+48,
+30
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind; huge fluffy tail fills the left side.",
+"tail": [
+30,
+44
+],
+"tilt": 0,
+"waist": [
+38,
+46
+]
+},
+"f": {
+"back": [
+30,
+32
+],
+"chest": [
+22,
+38
+],
+"eyes": [
+24,
+27
+],
+"face": "front",
+"features": [
+"ears",
+"mane"
+],
+"grip": "mouth",
+"hands": [
+[
+22,
+48
+],
+[
+30,
+48
+]
+],
+"head": [
+18,
+20,
+32,
+27
+],
+"headIsBody": false,
+"mouth": [
+24,
+31
+],
+"notes": "Sitting quadruped; yellow fluffy head crest and neck mane; big tail on the right.",
+"tail": [
+42,
+38
+],
+"tilt": 0,
+"waist": [
+34,
+40
+]
+}
+},
+"gastly": {
+"b": {
+"back": [
+22,
+36
+],
+"chest": [
+22,
+38
+],
+"eyes": [
+47,
+39
+],
+"face": "away",
+"features": [],
+"grip": "none",
+"hands": [],
+"head": [
+8,
+19,
+56,
+39
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Ball from behind, one eye at right edge; gas cloud around.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+26
+],
+"chest": [
+30,
+37
+],
+"eyes": [
+28,
+38
+],
+"face": "front",
+"features": [],
+"grip": "none",
+"hands": [],
+"head": [
+15,
+24,
+45,
+38
+],
+"headIsBody": true,
+"mouth": [
+27,
+44
+],
+"notes": "Floating ball inside a gas cloud.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"gengar": {
+"b": {
+"back": [
+24,
+32
+],
+"chest": [
+24,
+34
+],
+"eyes": [
+52,
+33
+],
+"face": "away",
+"features": [
+"spikes",
+"ears"
+],
+"grip": "hand",
+"hands": [],
+"head": [
+10,
+11,
+55,
+33
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "From behind, one eye and grin show at right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+28,
+22
+],
+"chest": [
+28,
+38
+],
+"eyes": [
+28,
+27
+],
+"face": "front",
+"features": [
+"spikes",
+"ears"
+],
+"grip": "hand",
+"hands": [
+[
+9,
+23
+],
+[
+54,
+30
+]
+],
+"head": [
+11,
+11,
+49,
+27
+],
+"headIsBody": true,
+"mouth": [
+27,
+34
+],
+"notes": "Left arm raised, right arm out.",
+"tail": null,
+"tilt": 0,
+"waist": [
+29,
+44
+]
+}
+},
+"geodude": {
+"b": {
+"back": [
+21,
+32
+],
+"chest": [
+20,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "hand",
+"hands": [
+[
+41,
+13
+]
+],
+"head": [
+12,
+24,
+36,
+32
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back of rock body; one arm raised on the right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+31,
+29
+],
+"chest": [
+29,
+34
+],
+"eyes": [
+29,
+31
+],
+"face": "front",
+"features": [],
+"grip": "hand",
+"hands": [
+[
+12,
+35
+],
+[
+45,
+22
+]
+],
+"head": [
+21,
+26,
+37,
+31
+],
+"headIsBody": true,
+"mouth": [
+29,
+35
+],
+"notes": "Rock body with two arms; left fist low, right fist raised.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"gloom": {
+"b": {
+"back": [
+32,
+45
+],
+"chest": [
+32,
+48
+],
+"eyes": null,
+"face": "away",
+"features": [
+"leaves"
+],
+"grip": "paw",
+"hands": [
+[
+49,
+42
+],
+[
+16,
+45
+]
+],
+"head": [
+16,
+38,
+50,
+44
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Seen from behind; flower bud covers the top; arms stick out both sides.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+31,
+36
+],
+"chest": [
+31,
+42
+],
+"eyes": [
+30,
+34
+],
+"face": "front",
+"features": [
+"leaves"
+],
+"grip": "paw",
+"hands": [
+[
+19,
+37
+],
+[
+44,
+38
+]
+],
+"head": [
+19,
+28,
+46,
+34
+],
+"headIsBody": true,
+"mouth": [
+30,
+39
+],
+"notes": "Big brown flower bud on the head with orange petals drooping both sides; drooling mouth.",
+"tail": null,
+"tilt": 0,
+"waist": [
+31,
+46
+]
+}
+},
+"golbat": {
+"b": {
+"back": [
+20,
+30
+],
+"chest": [
+20,
+30
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears",
+"wings"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+6,
+10,
+30,
+22
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Seen from behind; body at left, a wing sweeps across the bottom right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+34
+],
+"chest": [
+30,
+42
+],
+"eyes": [
+29,
+32
+],
+"face": "front",
+"features": [
+"ears",
+"wings"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+21,
+30,
+41,
+33
+],
+"headIsBody": true,
+"mouth": [
+36,
+43
+],
+"notes": "Huge open mouth fills the body; wings spread to both sides; small legs below.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"goldeen": {
+"b": {
+"back": [
+30,
+30
+],
+"chest": [
+35,
+35
+],
+"eyes": [
+51,
+28
+],
+"face": "right",
+"features": [
+"horn",
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+36,
+20,
+53,
+28
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back view, head at right with horn on top.",
+"tail": [
+20,
+45
+],
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+32,
+30
+],
+"chest": [
+33,
+37
+],
+"eyes": [
+28,
+40
+],
+"face": "left",
+"features": [
+"horn",
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+16,
+30,
+36,
+40
+],
+"headIsBody": true,
+"mouth": [
+15,
+39
+],
+"notes": "Fish swimming left; flowing white fins and tail.",
+"tail": [
+45,
+30
+],
+"tilt": 0,
+"waist": null
+}
+},
+"golduck": {
+"b": {
+"back": [
+40,
+38
+],
+"chest": [
+40,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"crest"
+],
+"grip": "hand",
+"hands": [
+[
+50,
+37
+]
+],
+"head": [
+24,
+15,
+44,
+22
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind; tail sweeps out to the lower left.",
+"tail": [
+27,
+42
+],
+"tilt": 0,
+"waist": [
+40,
+48
+]
+},
+"f": {
+"back": [
+31,
+28
+],
+"chest": [
+32,
+33
+],
+"eyes": [
+29,
+18
+],
+"face": "left",
+"features": [
+"beak",
+"crest"
+],
+"grip": "hand",
+"hands": [
+[
+10,
+15
+],
+[
+28,
+45
+]
+],
+"head": [
+20,
+12,
+33,
+18
+],
+"headIsBody": false,
+"mouth": [
+22,
+27
+],
+"notes": "Right arm raised at upper left; red gem on forehead; tail at right.",
+"tail": [
+43,
+35
+],
+"tilt": 0,
+"waist": [
+33,
+40
+]
+}
+},
+"golem": {
+"b": {
+"back": [
+28,
+35
+],
+"chest": [
+28,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"shell"
+],
+"grip": "claw",
+"hands": [],
+"head": [
+37,
+25,
+45,
+30
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Only the shell shows; head peeks top right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+10
+],
+"chest": [
+30,
+37
+],
+"eyes": [
+26,
+30
+],
+"face": "front",
+"features": [
+"shell"
+],
+"grip": "claw",
+"hands": [
+[
+8,
+32
+],
+[
+45,
+25
+]
+],
+"head": [
+17,
+24,
+32,
+30
+],
+"headIsBody": false,
+"mouth": [
+25,
+35
+],
+"notes": "Small head under boulder shell; right arm curled; already has a shell.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+40
+]
+}
+},
+"graveler": {
+"b": {
+"back": [
+29,
+38
+],
+"chest": [
+29,
+42
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "hand",
+"hands": [
+[
+38,
+14
+]
+],
+"head": [
+6,
+31,
+52,
+40
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back of rock body, one arm raised.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+31,
+20
+],
+"chest": [
+31,
+34
+],
+"eyes": [
+31,
+26
+],
+"face": "front",
+"features": [],
+"grip": "hand",
+"hands": [
+[
+2,
+11
+],
+[
+52,
+11
+],
+[
+18,
+37
+],
+[
+44,
+37
+]
+],
+"head": [
+19,
+13,
+46,
+26
+],
+"headIsBody": true,
+"mouth": [
+31,
+31
+],
+"notes": "Four arms: two raised upper fists, two lower hands by the body.",
+"tail": null,
+"tilt": 0,
+"waist": [
+31,
+42
+]
+}
+},
+"grimer": {
+"b": {
+"back": [
+30,
+32
+],
+"chest": [
+28,
+30
+],
+"eyes": [
+46,
+27
+],
+"face": "away",
+"features": [],
+"grip": "paw",
+"hands": [],
+"head": [
+12,
+13,
+56,
+27
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Sludge mound from behind; one eye visible at right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+24
+],
+"chest": [
+30,
+40
+],
+"eyes": [
+35,
+22
+],
+"face": "front",
+"features": [],
+"grip": "paw",
+"hands": [
+[
+16,
+41
+],
+[
+47,
+41
+]
+],
+"head": [
+15,
+12,
+47,
+22
+],
+"headIsBody": true,
+"mouth": [
+33,
+36
+],
+"notes": "Sludge blob; eyes at upper right, wide open mouth.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"growlithe": {
+"b": {
+"back": [
+40,
+32
+],
+"chest": [
+40,
+35
+],
+"eyes": null,
+"face": "away",
+"features": [
+"crest",
+"mane"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+30,
+17,
+52,
+23
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "From behind; bushy tail at lower left.",
+"tail": [
+30,
+44
+],
+"tilt": 0,
+"waist": [
+38,
+40
+]
+},
+"f": {
+"back": [
+28,
+27
+],
+"chest": [
+25,
+33
+],
+"eyes": [
+19,
+25
+],
+"face": "left",
+"features": [
+"crest",
+"mane"
+],
+"grip": "mouth",
+"hands": [
+[
+21,
+47
+],
+[
+33,
+47
+]
+],
+"head": [
+14,
+18,
+30,
+25
+],
+"headIsBody": false,
+"mouth": [
+17,
+28
+],
+"notes": "Quadruped facing left; cream tuft on head; bushy tail upper right.",
+"tail": [
+42,
+23
+],
+"tilt": 0,
+"waist": [
+36,
+32
+]
+}
+},
+"gyarados": {
+"b": {
+"back": [
+26,
+34
+],
+"chest": [
+26,
+34
+],
+"eyes": null,
+"face": "away",
+"features": [
+"crest",
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+15,
+8,
+36,
+20
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Serpent from behind.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+40,
+8
+],
+"chest": [
+24,
+41
+],
+"eyes": [
+11,
+22
+],
+"face": "left",
+"features": [
+"crest",
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+9,
+14,
+28,
+22
+],
+"headIsBody": false,
+"mouth": [
+12,
+41
+],
+"notes": "Serpent; jaws wide open, body coils at right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"haunter": {
+"b": {
+"back": [
+30,
+30
+],
+"chest": [
+30,
+32
+],
+"eyes": [
+50,
+31
+],
+"face": "right",
+"features": [
+"spikes"
+],
+"grip": "hand",
+"hands": [
+[
+39,
+48
+]
+],
+"head": [
+16,
+12,
+57,
+31
+],
+"headIsBody": true,
+"mouth": [
+44,
+36
+],
+"notes": "Seen from behind, turned right; one eye and mouth show.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+38,
+18
+],
+"chest": [
+38,
+30
+],
+"eyes": [
+43,
+22
+],
+"face": "front",
+"features": [
+"spikes"
+],
+"grip": "hand",
+"hands": [
+[
+20,
+28
+],
+[
+48,
+46
+]
+],
+"head": [
+16,
+10,
+54,
+22
+],
+"headIsBody": true,
+"mouth": [
+39,
+36
+],
+"notes": "Floating head with detached hands: left hand raised near face, right hand low.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"hitmonchan": {
+"b": {
+"back": [
+24,
+32
+],
+"chest": [
+24,
+38
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "hand",
+"hands": [
+[
+46,
+32
+],
+[
+13,
+36
+]
+],
+"head": [
+13,
+10,
+30,
+24
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Glove raised on the right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+24,
+44
+]
+},
+"f": {
+"back": [
+32,
+24
+],
+"chest": [
+32,
+32
+],
+"eyes": [
+32,
+18
+],
+"face": "front",
+"features": [],
+"grip": "hand",
+"hands": [
+[
+43,
+25
+],
+[
+16,
+27
+]
+],
+"head": [
+27,
+3,
+40,
+18
+],
+"headIsBody": false,
+"mouth": [
+32,
+21
+],
+"notes": "Already wears boxing gloves on both hands; purple tunic.",
+"tail": null,
+"tilt": 0,
+"waist": [
+32,
+38
+]
+}
+},
+"hitmonlee": {
+"b": {
+"back": [
+26,
+28
+],
+"chest": [
+26,
+34
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "hand",
+"hands": [],
+"head": [
+13,
+14,
+39,
+26
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Hunched from behind; arms hidden, legs below.",
+"tail": null,
+"tilt": 0,
+"waist": [
+26,
+40
+]
+},
+"f": {
+"back": [
+44,
+24
+],
+"chest": [
+44,
+36
+],
+"eyes": [
+45,
+21
+],
+"face": "front",
+"features": [
+"no-mouth"
+],
+"grip": "hand",
+"hands": [
+[
+30,
+8
+],
+[
+50,
+44
+]
+],
+"head": [
+36,
+11,
+58,
+21
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Mid-kick: leg stretched up-left. No neck; head is the torso.",
+"tail": null,
+"tilt": 0,
+"waist": [
+45,
+40
+]
+}
+},
+"horsea": {
+"b": {
+"back": [
+30,
+30
+],
+"chest": [
+30,
+40
+],
+"eyes": [
+48,
+24
+],
+"face": "right",
+"features": [
+"fins",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+30,
+12,
+50,
+24
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view, head turned right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+32,
+34
+],
+"chest": [
+30,
+40
+],
+"eyes": [
+25,
+26
+],
+"face": "front",
+"features": [
+"fins",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+17,
+19,
+39,
+26
+],
+"headIsBody": false,
+"mouth": [
+19,
+36
+],
+"notes": "Seahorse; snout points down-left, tail curls at the bottom.",
+"tail": [
+35,
+45
+],
+"tilt": 0,
+"waist": null
+}
+},
+"hypno": {
+"b": {
+"back": [
+24,
+30
+],
+"chest": [
+24,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears",
+"mane",
+"held"
+],
+"grip": "hand",
+"hands": [
+[
+43,
+40
+]
+],
+"head": [
+15,
+13,
+38,
+24
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Pendulum hangs from the right hand. White ruff across the shoulders.",
+"tail": null,
+"tilt": 0,
+"waist": [
+24,
+52
+]
+},
+"f": {
+"back": [
+26,
+30
+],
+"chest": [
+30,
+40
+],
+"eyes": [
+13,
+23
+],
+"face": "left",
+"features": [
+"ears",
+"mane",
+"held"
+],
+"grip": "hand",
+"hands": [
+[
+36,
+27
+],
+[
+44,
+12
+]
+],
+"head": [
+8,
+9,
+27,
+23
+],
+"headIsBody": false,
+"mouth": [
+10,
+30
+],
+"notes": "Swings a pendulum from the near (right) hand; other fist raised top right. White ruff round the neck.",
+"tail": null,
+"tilt": -15,
+"waist": [
+27,
+44
+]
+}
+},
+"ivysaur": {
+"b": {
+"back": [
+32,
+44
+],
+"chest": [
+36,
+52
+],
+"eyes": null,
+"face": "away",
+"features": [
+"leaves"
+],
+"grip": "vine",
+"hands": [],
+"head": [
+42,
+40,
+55,
+50
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Mostly bud and leaves; head barely visible, hidden under leaves at right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+24
+],
+"chest": [
+30,
+42
+],
+"eyes": [
+30,
+33
+],
+"face": "front",
+"features": [
+"leaves",
+"ears"
+],
+"grip": "vine",
+"hands": [
+[
+20,
+45
+],
+[
+40,
+45
+]
+],
+"head": [
+17,
+24,
+43,
+33
+],
+"headIsBody": false,
+"mouth": [
+30,
+40
+],
+"notes": "Bud and leaves sit on top of the back behind the head.",
+"tail": null,
+"tilt": 0,
+"waist": [
+34,
+44
+]
+}
+},
+"jigglypuff": {
+"b": {
+"back": [
+32,
+28
+],
+"chest": [
+32,
+34
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+48,
+38
+]
+],
+"head": [
+14,
+16,
+50,
+30
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Ball seen from behind; ears at both top corners; one arm stub on the right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+31,
+20
+],
+"chest": [
+31,
+36
+],
+"eyes": [
+31,
+28
+],
+"face": "front",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+20,
+37
+],
+[
+37,
+41
+]
+],
+"head": [
+18,
+16,
+43,
+28
+],
+"headIsBody": true,
+"mouth": [
+30,
+32
+],
+"notes": "Round ball body; hair curl on the brow; tiny arms low on both sides.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"jolteon": {
+"b": {
+"back": [
+36,
+34
+],
+"chest": [
+32,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears",
+"spikes",
+"mane"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+34,
+16,
+52,
+26
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind; head upper right, spiky collar middle, spiky rump lower left.",
+"tail": [
+18,
+48
+],
+"tilt": 0,
+"waist": [
+26,
+44
+]
+},
+"f": {
+"back": [
+26,
+24
+],
+"chest": [
+14,
+36
+],
+"eyes": [
+17,
+25
+],
+"face": "left",
+"features": [
+"ears",
+"spikes",
+"mane"
+],
+"grip": "mouth",
+"hands": [
+[
+11,
+40
+],
+[
+20,
+42
+]
+],
+"head": [
+9,
+18,
+22,
+25
+],
+"headIsBody": false,
+"mouth": [
+15,
+32
+],
+"notes": "Mid-leap to the left; spiky fur on back and rump; white spiky collar.",
+"tail": [
+48,
+26
+],
+"tilt": 0,
+"waist": [
+36,
+34
+]
+}
+},
+"jynx": {
+"b": {
+"back": [
+24,
+40
+],
+"chest": [
+24,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"mane"
+],
+"grip": "hand",
+"hands": [
+[
+51,
+34
+]
+],
+"head": [
+12,
+6,
+42,
+20
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Hair covers whole back; only the right hand shows.",
+"tail": null,
+"tilt": 0,
+"waist": [
+24,
+50
+]
+},
+"f": {
+"back": [
+26,
+29
+],
+"chest": [
+26,
+33
+],
+"eyes": [
+26,
+21
+],
+"face": "front",
+"features": [
+"mane"
+],
+"grip": "hand",
+"hands": [
+[
+7,
+12
+],
+[
+52,
+13
+]
+],
+"head": [
+21,
+12,
+33,
+21
+],
+"headIsBody": false,
+"mouth": [
+26,
+26
+],
+"notes": "Long blonde hair over the cranium; both purple hands raised high.",
+"tail": null,
+"tilt": 0,
+"waist": [
+26,
+38
+]
+}
+},
+"kabuto": {
+"b": {
+"back": [
+24,
+26
+],
+"chest": [
+26,
+32
+],
+"eyes": null,
+"face": "away",
+"features": [
+"shell"
+],
+"grip": "claw",
+"hands": [],
+"head": [
+6,
+16,
+44,
+28
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back is all shell; one leg shows at bottom right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+28,
+22
+],
+"chest": [
+28,
+35
+],
+"eyes": [
+27,
+32
+],
+"face": "front",
+"features": [
+"shell",
+"no-mouth"
+],
+"grip": "claw",
+"hands": [
+[
+20,
+40
+],
+[
+36,
+40
+]
+],
+"head": [
+14,
+19,
+42,
+32
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Dome shell; two red eyes in the dark underside; small legs below.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"kabutops": {
+"b": {
+"back": [
+24,
+34
+],
+"chest": [
+24,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"crest",
+"spikes"
+],
+"grip": "claw",
+"hands": [
+[
+49,
+40
+]
+],
+"head": [
+8,
+10,
+40,
+26
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind; scythe arm at right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+24,
+46
+]
+},
+"f": {
+"back": [
+33,
+28
+],
+"chest": [
+33,
+32
+],
+"eyes": [
+26,
+21
+],
+"face": "left",
+"features": [
+"crest",
+"no-mouth"
+],
+"grip": "claw",
+"hands": [
+[
+13,
+32
+],
+[
+30,
+34
+]
+],
+"head": [
+17,
+10,
+33,
+21
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Scythe arms: near scythe left, far one white in front of the body.",
+"tail": null,
+"tilt": 0,
+"waist": [
+36,
+38
+]
+}
+},
+"kadabra": {
+"b": {
+"back": [
+31,
+31
+],
+"chest": [
+31,
+38
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears",
+"held"
+],
+"grip": "hand",
+"hands": [],
+"head": [
+20,
+12,
+43,
+22
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Spoon raised behind the right shoulder, its hand hidden; body cut off at the bottom.",
+"tail": null,
+"tilt": 0,
+"waist": [
+31,
+50
+]
+},
+"f": {
+"back": [
+30,
+26
+],
+"chest": [
+30,
+34
+],
+"eyes": [
+27,
+21
+],
+"face": "front",
+"features": [
+"ears",
+"held"
+],
+"grip": "hand",
+"hands": [
+[
+16,
+38
+],
+[
+42,
+27
+]
+],
+"head": [
+20,
+13,
+36,
+21
+],
+"headIsBody": false,
+"mouth": [
+27,
+25
+],
+"notes": "Holds a spoon in the hand at viewer's left; star on forehead; tail at right.",
+"tail": [
+43,
+39
+],
+"tilt": 0,
+"waist": [
+30,
+40
+]
+}
+},
+"kakuna": {
+"b": {
+"back": [
+32,
+26
+],
+"chest": [
+32,
+35
+],
+"eyes": [
+44,
+21
+],
+"face": "right",
+"features": [
+"shell",
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+19,
+11,
+46,
+21
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Cocoon from behind; eye just visible at the right edge.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+35,
+20
+],
+"chest": [
+32,
+34
+],
+"eyes": [
+30,
+26
+],
+"face": "left",
+"features": [
+"shell",
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+20,
+14,
+44,
+26
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Cocoon, tilted; one eye on the left side.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"kangaskhan": {
+"b": {
+"back": [
+30,
+30
+],
+"chest": [
+40,
+42
+],
+"eyes": [
+49,
+21
+],
+"face": "right",
+"features": [
+"ears",
+"held"
+],
+"grip": "claw",
+"hands": [],
+"head": [
+24,
+5,
+50,
+21
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view turned right; baby peeks from the pouch at right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+35,
+50
+]
+},
+"f": {
+"back": [
+30,
+26
+],
+"chest": [
+35,
+46
+],
+"eyes": [
+34,
+19
+],
+"face": "right",
+"features": [
+"ears",
+"held"
+],
+"grip": "claw",
+"hands": [
+[
+57,
+29
+],
+[
+10,
+35
+]
+],
+"head": [
+20,
+5,
+42,
+19
+],
+"headIsBody": false,
+"mouth": [
+37,
+23
+],
+"notes": "Baby rides in the belly pouch; both arms spread; head turned slightly right.",
+"tail": [
+12,
+52
+],
+"tilt": 0,
+"waist": [
+37,
+52
+]
+}
+},
+"kingler": {
+"b": {
+"back": [
+22,
+24
+],
+"chest": [
+22,
+30
+],
+"eyes": null,
+"face": "away",
+"features": [
+"spikes"
+],
+"grip": "pincer",
+"hands": [
+[
+26,
+24
+]
+],
+"head": [
+12,
+12,
+40,
+24
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "The huge pincer fills the view and hides the body; spikes along the bottom.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+34,
+14
+],
+"chest": [
+34,
+33
+],
+"eyes": [
+34,
+20
+],
+"face": "front",
+"features": [
+"crest",
+"spikes"
+],
+"grip": "pincer",
+"hands": [
+[
+30,
+48
+],
+[
+12,
+36
+]
+],
+"head": [
+20,
+13,
+50,
+20
+],
+"headIsBody": true,
+"mouth": [
+36,
+31
+],
+"notes": "Huge pincer held low in front; small pincer on the left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"koffing": {
+"b": {
+"back": [
+25,
+26
+],
+"chest": [
+30,
+34
+],
+"eyes": [
+47,
+26
+],
+"face": "right",
+"features": [],
+"grip": "none",
+"hands": [],
+"head": [
+12,
+12,
+50,
+26
+],
+"headIsBody": true,
+"mouth": [
+48,
+30
+],
+"notes": "Seen from behind, turned so one eye and the mouth show at the right edge.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+33,
+19
+],
+"chest": [
+34,
+36
+],
+"eyes": [
+33,
+25
+],
+"face": "front",
+"features": [],
+"grip": "none",
+"hands": [],
+"head": [
+19,
+15,
+50,
+25
+],
+"headIsBody": true,
+"mouth": [
+39,
+32
+],
+"notes": "Floating gas ball; gas puffs around it are not body.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"krabby": {
+"b": {
+"back": [
+25,
+40
+],
+"chest": [
+25,
+44
+],
+"eyes": null,
+"face": "away",
+"features": [
+"crest"
+],
+"grip": "pincer",
+"hands": [
+[
+44,
+28
+],
+[
+18,
+22
+]
+],
+"head": [
+12,
+36,
+46,
+44
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Both pincers raised above the shell.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+31,
+26
+],
+"chest": [
+36,
+36
+],
+"eyes": [
+34,
+28
+],
+"face": "right",
+"features": [
+"crest"
+],
+"grip": "pincer",
+"hands": [
+[
+48,
+18
+],
+[
+24,
+44
+]
+],
+"head": [
+28,
+22,
+44,
+28
+],
+"headIsBody": true,
+"mouth": [
+36,
+33
+],
+"notes": "Big pincer raised on the right, small pincer low left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"lapras": {
+"b": {
+"back": [
+16,
+48
+],
+"chest": [
+31,
+34
+],
+"eyes": [
+49,
+20
+],
+"face": "right",
+"features": [
+"shell",
+"horn"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+28,
+5,
+52,
+20
+],
+"headIsBody": false,
+"mouth": [
+54,
+24
+],
+"notes": "Long neck rising; head turned right shows eye; shell bottom left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+22,
+20
+],
+"chest": [
+39,
+29
+],
+"eyes": [
+49,
+22
+],
+"face": "right",
+"features": [
+"shell",
+"horn",
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+42,
+16,
+57,
+22
+],
+"headIsBody": false,
+"mouth": [
+50,
+26
+],
+"notes": "Has a shell already; flippers, no hands.",
+"tail": [
+11,
+33
+],
+"tilt": 0,
+"waist": null
+}
+},
+"lickitung": {
+"b": {
+"back": [
+26,
+32
+],
+"chest": [
+30,
+38
+],
+"eyes": null,
+"face": "right",
+"features": [],
+"grip": "paw",
+"hands": [],
+"head": [
+33,
+12,
+48,
+20
+],
+"headIsBody": false,
+"mouth": [
+48,
+22
+],
+"notes": "Seen from behind; snout pokes out right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+34,
+22
+],
+"chest": [
+30,
+36
+],
+"eyes": [
+50,
+18
+],
+"face": "right",
+"features": [],
+"grip": "paw",
+"hands": [
+[
+42,
+40
+],
+[
+28,
+38
+]
+],
+"head": [
+38,
+13,
+56,
+18
+],
+"headIsBody": false,
+"mouth": [
+44,
+27
+],
+"notes": "Long tongue wraps around the body; faces right.",
+"tail": [
+14,
+32
+],
+"tilt": 0,
+"waist": [
+32,
+44
+]
+}
+},
+"machamp": {
+"b": {
+"back": [
+22,
+30
+],
+"chest": [
+26,
+34
+],
+"eyes": [
+46,
+26
+],
+"face": "right",
+"features": [
+"crest"
+],
+"grip": "hand",
+"hands": [
+[
+20,
+12
+],
+[
+33,
+46
+]
+],
+"head": [
+36,
+20,
+50,
+26
+],
+"headIsBody": false,
+"mouth": [
+51,
+34
+],
+"notes": "Back view, face in profile right; one upper fist raised at left, one lower fist across.",
+"tail": null,
+"tilt": 0,
+"waist": [
+26,
+46
+]
+},
+"f": {
+"back": [
+30,
+20
+],
+"chest": [
+30,
+26
+],
+"eyes": [
+30,
+16
+],
+"face": "front",
+"features": [
+"crest"
+],
+"grip": "hand",
+"hands": [
+[
+6,
+6
+],
+[
+53,
+6
+],
+[
+10,
+38
+],
+[
+51,
+34
+]
+],
+"head": [
+24,
+11,
+37,
+16
+],
+"headIsBody": false,
+"mouth": [
+30,
+21
+],
+"notes": "Four arms: upper fists raised high, lower hands at the sides; wears briefs.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+41
+]
+}
+},
+"machoke": {
+"b": {
+"back": [
+30,
+36
+],
+"chest": [
+34,
+38
+],
+"eyes": [
+46,
+19
+],
+"face": "right",
+"features": [
+"crest"
+],
+"grip": "hand",
+"hands": [],
+"head": [
+24,
+13,
+46,
+20
+],
+"headIsBody": false,
+"mouth": [
+50,
+26
+],
+"notes": "Back view, face in profile to the right; hands out of frame.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+52
+]
+},
+"f": {
+"back": [
+30,
+22
+],
+"chest": [
+31,
+28
+],
+"eyes": [
+28,
+19
+],
+"face": "front",
+"features": [
+"crest"
+],
+"grip": "hand",
+"hands": [
+[
+19,
+46
+],
+[
+50,
+50
+]
+],
+"head": [
+23,
+14,
+35,
+19
+],
+"headIsBody": false,
+"mouth": [
+28,
+24
+],
+"notes": "Hunched, arms hanging; belt already worn at waist.",
+"tail": null,
+"tilt": 0,
+"waist": [
+33,
+36
+]
+}
+},
+"machop": {
+"b": {
+"back": [
+25,
+33
+],
+"chest": [
+30,
+36
+],
+"eyes": [
+39,
+25
+],
+"face": "right",
+"features": [
+"crest"
+],
+"grip": "hand",
+"hands": [
+[
+53,
+36
+]
+],
+"head": [
+21,
+19,
+42,
+25
+],
+"headIsBody": false,
+"mouth": [
+41,
+29
+],
+"notes": "Back view flexing right arm, fist raised at right; face in profile to the right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+25,
+44
+]
+},
+"f": {
+"back": [
+30,
+29
+],
+"chest": [
+30,
+34
+],
+"eyes": [
+30,
+21
+],
+"face": "front",
+"features": [
+"crest"
+],
+"grip": "hand",
+"hands": [
+[
+17,
+42
+],
+[
+45,
+36
+]
+],
+"head": [
+22,
+16,
+37,
+21
+],
+"headIsBody": false,
+"mouth": [
+30,
+28
+],
+"notes": "Fists at both sides; bony crest on head.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+43
+]
+}
+},
+"magikarp": {
+"b": {
+"back": [
+33,
+40
+],
+"chest": [
+33,
+44
+],
+"eyes": null,
+"face": "away",
+"features": [
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+16,
+30,
+48,
+38
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Fish from behind; crown fin on top.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+32,
+23
+],
+"chest": [
+32,
+38
+],
+"eyes": [
+24,
+33
+],
+"face": "left",
+"features": [
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+14,
+25,
+32,
+33
+],
+"headIsBody": true,
+"mouth": [
+16,
+41
+],
+"notes": "Fish; tail fin up behind at top right.",
+"tail": [
+37,
+23
+],
+"tilt": 0,
+"waist": null
+}
+},
+"magmar": {
+"b": {
+"back": [
+26,
+36
+],
+"chest": [
+26,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [
+"flame"
+],
+"grip": "hand",
+"hands": [
+[
+18,
+32
+]
+],
+"head": [
+33,
+14,
+52,
+24
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Head to the right with flames on top.",
+"tail": [
+41,
+41
+],
+"tilt": 0,
+"waist": [
+30,
+44
+]
+},
+"f": {
+"back": [
+28,
+22
+],
+"chest": [
+27,
+28
+],
+"eyes": [
+22,
+18
+],
+"face": "left",
+"features": [
+"flame",
+"beak"
+],
+"grip": "hand",
+"hands": [
+[
+39,
+18
+],
+[
+20,
+36
+]
+],
+"head": [
+18,
+13,
+32,
+18
+],
+"headIsBody": false,
+"mouth": [
+20,
+24
+],
+"notes": "Flames on head, shoulders and tail tip at left.",
+"tail": [
+14,
+38
+],
+"tilt": 0,
+"waist": [
+27,
+38
+]
+}
+},
+"magnemite": {
+"b": {
+"back": [
+31,
+29
+],
+"chest": [
+31,
+34
+],
+"eyes": null,
+"face": "away",
+"features": [
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+22,
+24,
+41,
+32
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back of the ball, magnets either side.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+33,
+28
+],
+"chest": [
+33,
+33
+],
+"eyes": [
+33,
+32
+],
+"face": "front",
+"features": [
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+28,
+26,
+39,
+32
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Steel ball, one eye, magnets left and right, screws on top.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"magneton": {
+"b": {
+"back": [
+26,
+24
+],
+"chest": [
+28,
+34
+],
+"eyes": null,
+"face": "away",
+"features": [
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+18,
+14,
+40,
+22
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Three balls from behind; head box on the top one.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+28,
+20
+],
+"chest": [
+28,
+30
+],
+"eyes": [
+19,
+22
+],
+"face": "front",
+"features": [
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+13,
+15,
+27,
+22
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Three Magnemites; head box on the top-left one.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"mankey": {
+"b": {
+"back": [
+30,
+27
+],
+"chest": [
+30,
+30
+],
+"eyes": null,
+"face": "away",
+"features": [
+"mane"
+],
+"grip": "hand",
+"hands": [
+[
+48,
+12
+]
+],
+"head": [
+12,
+13,
+47,
+24
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back of the furry ball; tail curls up at left.",
+"tail": [
+14,
+20
+],
+"tilt": 0,
+"waist": [
+30,
+38
+]
+},
+"f": {
+"back": [
+28,
+27
+],
+"chest": [
+28,
+31
+],
+"eyes": [
+28,
+25
+],
+"face": "front",
+"features": [
+"mane"
+],
+"grip": "hand",
+"hands": [
+[
+14,
+29
+],
+[
+47,
+17
+]
+],
+"head": [
+18,
+14,
+38,
+25
+],
+"headIsBody": true,
+"mouth": [
+28,
+29
+],
+"notes": "Furry ball body; fists left and raised at upper right; tail curls right.",
+"tail": [
+42,
+34
+],
+"tilt": 0,
+"waist": [
+28,
+36
+]
+}
+},
+"marowak": {
+"b": {
+"back": [
+24,
+40
+],
+"chest": [
+24,
+46
+],
+"eyes": null,
+"face": "away",
+"features": [
+"skull",
+"held"
+],
+"grip": "hand",
+"hands": [
+[
+17,
+42
+]
+],
+"head": [
+16,
+9,
+48,
+25
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Skull helmet; bone held low in front.",
+"tail": [
+41,
+51
+],
+"tilt": 0,
+"waist": [
+24,
+52
+]
+},
+"f": {
+"back": [
+36,
+33
+],
+"chest": [
+36,
+40
+],
+"eyes": [
+26,
+22
+],
+"face": "left",
+"features": [
+"skull",
+"held"
+],
+"grip": "hand",
+"hands": [
+[
+17,
+47
+]
+],
+"head": [
+18,
+12,
+36,
+22
+],
+"headIsBody": false,
+"mouth": [
+19,
+30
+],
+"notes": "Skull helmet; lunges left with a bone in the outstretched near hand. Tail curls up behind.",
+"tail": [
+46,
+42
+],
+"tilt": 0,
+"waist": [
+39,
+47
+]
+}
+},
+"meowth": {
+"b": {
+"back": [
+28,
+33
+],
+"chest": [
+28,
+35
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+13,
+37
+]
+],
+"head": [
+16,
+17,
+44,
+25
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Coin's back on the head top; arm reaches out left; tail curls at right.",
+"tail": [
+39,
+38
+],
+"tilt": 0,
+"waist": [
+28,
+40
+]
+},
+"f": {
+"back": [
+26,
+30
+],
+"chest": [
+26,
+33
+],
+"eyes": [
+25,
+23
+],
+"face": "front",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+18,
+31
+],
+[
+30,
+32
+]
+],
+"head": [
+17,
+18,
+36,
+23
+],
+"headIsBody": false,
+"mouth": [
+24,
+27
+],
+"notes": "Gold coin on forehead; left paw raised; tail curls up at the right.",
+"tail": [
+34,
+36
+],
+"tilt": 0,
+"waist": [
+26,
+37
+]
+}
+},
+"metapod": {
+"b": {
+"back": [
+26,
+30
+],
+"chest": [
+32,
+36
+],
+"eyes": [
+35,
+25
+],
+"face": "right",
+"features": [
+"shell",
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+24,
+12,
+40,
+25
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Upright cocoon seen from side-back.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+34,
+30
+],
+"chest": [
+28,
+38
+],
+"eyes": [
+27,
+35
+],
+"face": "left",
+"features": [
+"shell",
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+13,
+22,
+51,
+35
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Lying cocoon, one eye at lower left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"mew": {
+"b": {
+"back": [
+30,
+28
+],
+"chest": [
+32,
+34
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+26,
+32
+]
+],
+"head": [
+27,
+12,
+44,
+22
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view; tail curls around the right side.",
+"tail": [
+34,
+40
+],
+"tilt": 0,
+"waist": [
+32,
+40
+]
+},
+"f": {
+"back": [
+28,
+30
+],
+"chest": [
+26,
+34
+],
+"eyes": [
+23,
+26
+],
+"face": "left",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+24,
+36
+],
+[
+27,
+35
+]
+],
+"head": [
+17,
+18,
+30,
+26
+],
+"headIsBody": false,
+"mouth": [
+22,
+29
+],
+"notes": "Floating, body curled; long tail loops up behind to the right.",
+"tail": [
+34,
+42
+],
+"tilt": 0,
+"waist": [
+30,
+40
+]
+}
+},
+"mewtwo": {
+"b": {
+"back": [
+34,
+26
+],
+"chest": [
+34,
+32
+],
+"eyes": null,
+"face": "away",
+"features": [
+"horns"
+],
+"grip": "hand",
+"hands": [
+[
+51,
+42
+],
+[
+16,
+40
+]
+],
+"head": [
+22,
+5,
+44,
+16
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view; arms out to both sides, tail base at bottom.",
+"tail": [
+30,
+58
+],
+"tilt": 0,
+"waist": [
+34,
+46
+]
+},
+"f": {
+"back": [
+34,
+22
+],
+"chest": [
+34,
+28
+],
+"eyes": [
+34,
+14
+],
+"face": "front",
+"features": [
+"horns"
+],
+"grip": "hand",
+"hands": [
+[
+30,
+26
+],
+[
+25,
+27
+]
+],
+"head": [
+27,
+7,
+40,
+14
+],
+"headIsBody": false,
+"mouth": [
+34,
+18
+],
+"notes": "Hands raised near chest; purple tail curls up at left; purple belly.",
+"tail": [
+20,
+40
+],
+"tilt": 0,
+"waist": [
+33,
+40
+]
+}
+},
+"moltres": {
+"b": {
+"back": [
+22,
+52
+],
+"chest": [
+26,
+50
+],
+"eyes": [
+51,
+34
+],
+"face": "right",
+"features": [
+"beak",
+"flame",
+"crest"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+48,
+30,
+57,
+34
+],
+"headIsBody": false,
+"mouth": [
+59,
+52
+],
+"notes": "Long neck curving up to the head at right; flame crest streams left from head.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+24,
+40
+],
+"chest": [
+18,
+46
+],
+"eyes": [
+9,
+43
+],
+"face": "left",
+"features": [
+"beak",
+"wings",
+"flame",
+"crest"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+5,
+38,
+13,
+43
+],
+"headIsBody": false,
+"mouth": [
+5,
+54
+],
+"notes": "Flaming wings raised; head low on the left, beak pointing down; talons hang below.",
+"tail": [
+44,
+40
+],
+"tilt": 0,
+"waist": [
+30,
+46
+]
+}
+},
+"mr_mime": {
+"b": {
+"back": [
+29,
+33
+],
+"chest": [
+29,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"horns"
+],
+"grip": "hand",
+"hands": [
+[
+53,
+37
+],
+[
+3,
+40
+]
+],
+"head": [
+17,
+16,
+42,
+26
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Both hands out to the sides; sprite cut off at bottom.",
+"tail": null,
+"tilt": 0,
+"waist": [
+29,
+47
+]
+},
+"f": {
+"back": [
+25,
+31
+],
+"chest": [
+26,
+38
+],
+"eyes": [
+24,
+22
+],
+"face": "front",
+"features": [
+"horns"
+],
+"grip": "hand",
+"hands": [
+[
+11,
+24
+],
+[
+48,
+28
+]
+],
+"head": [
+18,
+14,
+32,
+22
+],
+"headIsBody": false,
+"mouth": [
+24,
+27
+],
+"notes": "Both open white-gloved hands raised; black hair horns on both sides of head.",
+"tail": null,
+"tilt": 0,
+"waist": [
+26,
+42
+]
+}
+},
+"muk": {
+"b": {
+"back": [
+36,
+40
+],
+"chest": [
+36,
+42
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "paw",
+"hands": [
+[
+40,
+12
+]
+],
+"head": [
+16,
+24,
+50,
+32
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Sludge from behind; one arm raised up.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+26
+],
+"chest": [
+30,
+46
+],
+"eyes": [
+20,
+33
+],
+"face": "front",
+"features": [],
+"grip": "paw",
+"hands": [
+[
+46,
+11
+]
+],
+"head": [
+9,
+17,
+40,
+33
+],
+"headIsBody": true,
+"mouth": [
+19,
+43
+],
+"notes": "Sludge; arm arches over the top to the right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"nidoking": {
+"b": {
+"back": [
+30,
+34
+],
+"chest": [
+36,
+44
+],
+"eyes": null,
+"face": "right",
+"features": [
+"ears",
+"horn",
+"spikes"
+],
+"grip": "hand",
+"hands": [],
+"head": [
+42,
+26,
+58,
+38
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view, head at right, arm crossing in front.",
+"tail": null,
+"tilt": 0,
+"waist": [
+34,
+48
+]
+},
+"f": {
+"back": [
+28,
+27
+],
+"chest": [
+21,
+36
+],
+"eyes": [
+21,
+19
+],
+"face": "left",
+"features": [
+"ears",
+"horn",
+"spikes"
+],
+"grip": "hand",
+"hands": [
+[
+7,
+35
+],
+[
+39,
+33
+]
+],
+"head": [
+22,
+6,
+37,
+18
+],
+"headIsBody": false,
+"mouth": [
+16,
+24
+],
+"notes": "Upright, head turned left; thick tail curls on the right.",
+"tail": [
+45,
+35
+],
+"tilt": 0,
+"waist": [
+22,
+43
+]
+}
+},
+"nidoqueen": {
+"b": {
+"back": [
+36,
+36
+],
+"chest": [
+40,
+40
+],
+"eyes": null,
+"face": "right",
+"features": [
+"ears",
+"spikes"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+40,
+20,
+56,
+34
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view, head at right in profile; spiked tail out to the left.",
+"tail": [
+30,
+48
+],
+"tilt": 0,
+"waist": [
+40,
+50
+]
+},
+"f": {
+"back": [
+25,
+28
+],
+"chest": [
+25,
+33
+],
+"eyes": [
+23,
+18
+],
+"face": "front",
+"features": [
+"ears",
+"spikes"
+],
+"grip": "paw",
+"hands": [
+[
+7,
+29
+],
+[
+37,
+32
+]
+],
+"head": [
+14,
+5,
+28,
+18
+],
+"headIsBody": false,
+"mouth": [
+24,
+24
+],
+"notes": "Upright, mouth open; left fist raised; spiked tail at lower right.",
+"tail": [
+45,
+47
+],
+"tilt": 0,
+"waist": [
+25,
+43
+]
+}
+},
+"nidoran_f": {
+"b": {
+"back": [
+30,
+34
+],
+"chest": [
+34,
+38
+],
+"eyes": [
+47,
+30
+],
+"face": "right",
+"features": [
+"ears",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+32,
+22,
+48,
+30
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view, head upper right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+28,
+42
+]
+},
+"f": {
+"back": [
+28,
+32
+],
+"chest": [
+36,
+38
+],
+"eyes": [
+40,
+30
+],
+"face": "right",
+"features": [
+"ears",
+"spikes"
+],
+"grip": "mouth",
+"hands": [
+[
+37,
+42
+]
+],
+"head": [
+27,
+20,
+44,
+30
+],
+"headIsBody": false,
+"mouth": [
+40,
+32
+],
+"notes": "Small quadruped facing right; big ear on the left of the head.",
+"tail": null,
+"tilt": 0,
+"waist": [
+28,
+40
+]
+}
+},
+"nidoran_m": {
+"b": {
+"back": [
+30,
+34
+],
+"chest": [
+36,
+40
+],
+"eyes": [
+46,
+32
+],
+"face": "right",
+"features": [
+"ears",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+38,
+22,
+52,
+32
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view, head upper right, one eye at its edge.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+44
+]
+},
+"f": {
+"back": [
+30,
+30
+],
+"chest": [
+28,
+36
+],
+"eyes": [
+27,
+27
+],
+"face": "left",
+"features": [
+"ears",
+"horn",
+"spikes"
+],
+"grip": "mouth",
+"hands": [
+[
+24,
+44
+]
+],
+"head": [
+20,
+18,
+36,
+27
+],
+"headIsBody": false,
+"mouth": [
+22,
+31
+],
+"notes": "Small quadruped facing left.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+40
+]
+}
+},
+"nidorina": {
+"b": {
+"back": [
+30,
+36
+],
+"chest": [
+30,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+36,
+24,
+58,
+34
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view, head upper right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+26,
+44
+]
+},
+"f": {
+"back": [
+30,
+34
+],
+"chest": [
+28,
+40
+],
+"eyes": [
+27,
+30
+],
+"face": "front",
+"features": [
+"ears",
+"spikes"
+],
+"grip": "mouth",
+"hands": [
+[
+25,
+43
+]
+],
+"head": [
+20,
+24,
+36,
+30
+],
+"headIsBody": false,
+"mouth": [
+25,
+37
+],
+"notes": "Quadruped, head on the left turned toward viewer.",
+"tail": [
+48,
+38
+],
+"tilt": 0,
+"waist": [
+32,
+44
+]
+}
+},
+"nidorino": {
+"b": {
+"back": [
+30,
+36
+],
+"chest": [
+36,
+42
+],
+"eyes": null,
+"face": "right",
+"features": [
+"ears",
+"horn",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+40,
+26,
+58,
+38
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view, spiny back; head at right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+46
+]
+},
+"f": {
+"back": [
+36,
+30
+],
+"chest": [
+32,
+40
+],
+"eyes": [
+28,
+31
+],
+"face": "left",
+"features": [
+"ears",
+"horn",
+"spikes"
+],
+"grip": "mouth",
+"hands": [
+[
+23,
+44
+]
+],
+"head": [
+20,
+22,
+38,
+31
+],
+"headIsBody": false,
+"mouth": [
+27,
+41
+],
+"notes": "Quadruped lunging left, mouth open.",
+"tail": null,
+"tilt": 0,
+"waist": [
+40,
+44
+]
+}
+},
+"ninetales": {
+"b": {
+"back": [
+34,
+37
+],
+"chest": [
+36,
+38
+],
+"eyes": null,
+"face": "right",
+"features": [
+"ears",
+"mane"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+34,
+6,
+48,
+20
+],
+"headIsBody": false,
+"mouth": [
+52,
+29
+],
+"notes": "Back view with head turned right; mane streams left; tails fan along the bottom.",
+"tail": [
+25,
+43
+],
+"tilt": 0,
+"waist": [
+33,
+40
+]
+},
+"f": {
+"back": [
+48,
+27
+],
+"chest": [
+41,
+32
+],
+"eyes": [
+42,
+20
+],
+"face": "left",
+"features": [
+"ears",
+"mane"
+],
+"grip": "mouth",
+"hands": [
+[
+39,
+48
+],
+[
+48,
+47
+]
+],
+"head": [
+37,
+13,
+49,
+20
+],
+"headIsBody": false,
+"mouth": [
+36,
+23
+],
+"notes": "Sitting fox facing left; long head mane sweeps right; nine tails fan out to the left.",
+"tail": [
+27,
+37
+],
+"tilt": 0,
+"waist": [
+36,
+38
+]
+}
+},
+"oddish": {
+"b": {
+"back": [
+33,
+36
+],
+"chest": [
+33,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"leaves"
+],
+"grip": "none",
+"hands": [],
+"head": [
+24,
+31,
+43,
+37
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Seen from behind; leaf crown on top.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+32
+],
+"chest": [
+30,
+39
+],
+"eyes": [
+28,
+36
+],
+"face": "front",
+"features": [
+"leaves",
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+23,
+31,
+38,
+36
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Round body with a leaf crown on top; two little feet.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"omanyte": {
+"b": {
+"back": [
+30,
+30
+],
+"chest": [
+30,
+34
+],
+"eyes": null,
+"face": "away",
+"features": [
+"shell"
+],
+"grip": "tentacle",
+"hands": [],
+"head": [
+14,
+14,
+48,
+30
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back is all spiral shell; tentacles peek out bottom right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+32,
+30
+],
+"chest": [
+32,
+40
+],
+"eyes": [
+28,
+37
+],
+"face": "front",
+"features": [
+"shell"
+],
+"grip": "tentacle",
+"hands": [
+[
+24,
+46
+],
+[
+40,
+46
+]
+],
+"head": [
+18,
+33,
+42,
+37
+],
+"headIsBody": true,
+"mouth": [
+28,
+41
+],
+"notes": "Spiral shell covers the top; small face and tentacles under it.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"omastar": {
+"b": {
+"back": [
+30,
+30
+],
+"chest": [
+30,
+34
+],
+"eyes": null,
+"face": "away",
+"features": [
+"shell",
+"spikes"
+],
+"grip": "tentacle",
+"hands": [],
+"head": [
+12,
+10,
+48,
+30
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back is all spiked spiral shell.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+26,
+18
+],
+"chest": [
+24,
+34
+],
+"eyes": [
+22,
+31
+],
+"face": "front",
+"features": [
+"shell",
+"spikes"
+],
+"grip": "tentacle",
+"hands": [
+[
+46,
+33
+],
+[
+14,
+44
+],
+[
+22,
+50
+],
+[
+10,
+31
+]
+],
+"head": [
+14,
+26,
+32,
+31
+],
+"headIsBody": true,
+"mouth": [
+24,
+35
+],
+"notes": "Spiked spiral shell leans down-left over the face; beak at centre among tentacles.",
+"tail": null,
+"tilt": -15,
+"waist": null
+}
+},
+"onix": {
+"b": {
+"back": [
+22,
+40
+],
+"chest": [
+22,
+42
+],
+"eyes": null,
+"face": "away",
+"features": [
+"horn"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+36,
+13,
+57,
+22
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "From behind; head at upper right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+10
+],
+"chest": [
+41,
+10
+],
+"eyes": [
+41,
+39
+],
+"face": "front",
+"features": [
+"horn"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+35,
+32,
+53,
+39
+],
+"headIsBody": false,
+"mouth": [
+43,
+50
+],
+"notes": "Rock serpent; body arcs over the top, tail hangs at left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"paras": {
+"b": {
+"back": [
+32,
+30
+],
+"chest": [
+32,
+32
+],
+"eyes": null,
+"face": "away",
+"features": [
+"shell"
+],
+"grip": "claw",
+"hands": [
+[
+13,
+37
+],
+[
+52,
+37
+]
+],
+"head": [
+20,
+25,
+44,
+32
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Seen from behind; mushrooms at both top corners; claws low at sides.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+26
+],
+"chest": [
+30,
+36
+],
+"eyes": [
+30,
+30
+],
+"face": "front",
+"features": [
+"shell"
+],
+"grip": "claw",
+"hands": [
+[
+16,
+32
+],
+[
+41,
+40
+]
+],
+"head": [
+24,
+24,
+40,
+30
+],
+"headIsBody": true,
+"mouth": [
+30,
+34
+],
+"notes": "Bug with two red mushrooms on its back/top; claws at both sides.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"parasect": {
+"b": {
+"back": [
+33,
+40
+],
+"chest": [
+33,
+44
+],
+"eyes": null,
+"face": "away",
+"features": [
+"hood"
+],
+"grip": "claw",
+"hands": [
+[
+45,
+15
+]
+],
+"head": [
+22,
+32,
+44,
+46
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Mushroom cap fills the frame; one claw raised over the top; head box is a guess under the cap.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+32,
+30
+],
+"chest": [
+30,
+40
+],
+"eyes": [
+28,
+35
+],
+"face": "front",
+"features": [
+"hood"
+],
+"grip": "claw",
+"hands": [
+[
+36,
+46
+],
+[
+2,
+16
+]
+],
+"head": [
+22,
+32,
+36,
+35
+],
+"headIsBody": false,
+"mouth": [
+29,
+39
+],
+"notes": "Big mushroom cap covers the bug like a hood; white eyes peek under it; left claw raised high.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"persian": {
+"b": {
+"back": [
+36,
+30
+],
+"chest": [
+36,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+27,
+12,
+46,
+20
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Sitting, seen from behind; long tail rises along the left side.",
+"tail": [
+20,
+55
+],
+"tilt": 0,
+"waist": [
+36,
+42
+]
+},
+"f": {
+"back": [
+28,
+27
+],
+"chest": [
+24,
+30
+],
+"eyes": [
+18,
+18
+],
+"face": "left",
+"features": [
+"ears"
+],
+"grip": "mouth",
+"hands": [
+[
+21,
+54
+],
+[
+29,
+52
+]
+],
+"head": [
+12,
+15,
+31,
+18
+],
+"headIsBody": false,
+"mouth": [
+21,
+23
+],
+"notes": "Crouching quadruped; red gem on forehead; tail curls up at right.",
+"tail": [
+41,
+28
+],
+"tilt": 0,
+"waist": [
+35,
+30
+]
+}
+},
+"pidgeot": {
+"b": {
+"back": [
+34,
+40
+],
+"chest": [
+34,
+44
+],
+"eyes": null,
+"face": "right",
+"features": [
+"crest",
+"wings",
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+32,
+15,
+52,
+24
+],
+"headIsBody": false,
+"mouth": [
+46,
+25
+],
+"notes": "Long plume trails left over the head.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+26,
+30
+],
+"chest": [
+25,
+40
+],
+"eyes": [
+13,
+16
+],
+"face": "left",
+"features": [
+"crest",
+"wings",
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+10,
+10,
+24,
+16
+],
+"headIsBody": false,
+"mouth": [
+7,
+20
+],
+"notes": "Long plume trails right from the head; talons below.",
+"tail": [
+36,
+50
+],
+"tilt": 0,
+"waist": [
+28,
+46
+]
+}
+},
+"pidgeotto": {
+"b": {
+"back": [
+40,
+36
+],
+"chest": [
+40,
+40
+],
+"eyes": null,
+"face": "right",
+"features": [
+"crest",
+"wings",
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+27,
+13,
+48,
+24
+],
+"headIsBody": false,
+"mouth": [
+56,
+24
+],
+"notes": "Crest over the head; tail feathers at left.",
+"tail": [
+28,
+46
+],
+"tilt": 0,
+"waist": [
+40,
+46
+]
+},
+"f": {
+"back": [
+30,
+24
+],
+"chest": [
+34,
+30
+],
+"eyes": [
+33,
+18
+],
+"face": "right",
+"features": [
+"crest",
+"wings",
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+25,
+12,
+38,
+18
+],
+"headIsBody": false,
+"mouth": [
+37,
+19
+],
+"notes": "Red crest flows back from the head.",
+"tail": [
+24,
+30
+],
+"tilt": 0,
+"waist": [
+32,
+38
+]
+}
+},
+"pidgey": {
+"b": {
+"back": [
+32,
+34
+],
+"chest": [
+30,
+36
+],
+"eyes": null,
+"face": "left",
+"features": [
+"wings",
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+30,
+14,
+42,
+22
+],
+"headIsBody": false,
+"mouth": [
+35,
+20
+],
+"notes": "Flying, seen from behind and below.",
+"tail": [
+34,
+50
+],
+"tilt": 0,
+"waist": [
+32,
+44
+]
+},
+"f": {
+"back": [
+29,
+28
+],
+"chest": [
+30,
+34
+],
+"eyes": [
+28,
+21
+],
+"face": "front",
+"features": [
+"wings",
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+21,
+15,
+34,
+21
+],
+"headIsBody": false,
+"mouth": [
+25,
+25
+],
+"notes": "Flying with wings spread.",
+"tail": [
+30,
+46
+],
+"tilt": 0,
+"waist": [
+30,
+38
+]
+}
+},
+"pikachu": {
+"b": {
+"back": [
+32,
+36
+],
+"chest": [
+30,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+24,
+18,
+46,
+30
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind, head turned right; tail sweeps out left.",
+"tail": [
+24,
+42
+],
+"tilt": 0,
+"waist": [
+30,
+46
+]
+},
+"f": {
+"back": [
+25,
+32
+],
+"chest": [
+25,
+37
+],
+"eyes": [
+25,
+21
+],
+"face": "front",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+15,
+31
+],
+[
+34,
+32
+]
+],
+"head": [
+16,
+13,
+35,
+21
+],
+"headIsBody": false,
+"mouth": [
+25,
+27
+],
+"notes": "Mid-hop, body leans right; zigzag tail on the right side.",
+"tail": [
+37,
+42
+],
+"tilt": 0,
+"waist": [
+25,
+42
+]
+}
+},
+"pinsir": {
+"b": {
+"back": [
+27,
+42
+],
+"chest": [
+27,
+45
+],
+"eyes": null,
+"face": "away",
+"features": [
+"horns",
+"spikes"
+],
+"grip": "claw",
+"hands": [],
+"head": [
+10,
+33,
+46,
+40
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Only the top of the body and horns show.",
+"tail": null,
+"tilt": 0,
+"waist": [
+27,
+50
+]
+},
+"f": {
+"back": [
+26,
+30
+],
+"chest": [
+24,
+39
+],
+"eyes": [
+29,
+29
+],
+"face": "front",
+"features": [
+"horns",
+"spikes"
+],
+"grip": "claw",
+"hands": [
+[
+10,
+40
+],
+[
+53,
+44
+]
+],
+"head": [
+18,
+14,
+38,
+28
+],
+"headIsBody": true,
+"mouth": [
+32,
+34
+],
+"notes": "Two spiked pincer horns on top; claws out to both sides.",
+"tail": null,
+"tilt": 0,
+"waist": [
+24,
+44
+]
+}
+},
+"poliwag": {
+"b": {
+"back": [
+36,
+30
+],
+"chest": [
+36,
+32
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "mouth",
+"hands": [],
+"head": [
+20,
+14,
+51,
+24
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Round body; tail rises up and left.",
+"tail": [
+25,
+33
+],
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+24,
+30
+],
+"chest": [
+26,
+37
+],
+"eyes": [
+20,
+26
+],
+"face": "front",
+"features": [],
+"grip": "mouth",
+"hands": [],
+"head": [
+11,
+19,
+36,
+26
+],
+"headIsBody": true,
+"mouth": [
+20,
+29
+],
+"notes": "Round tadpole; swirl belly; tail fin to the right.",
+"tail": [
+36,
+38
+],
+"tilt": 0,
+"waist": null
+}
+},
+"poliwhirl": {
+"b": {
+"back": [
+24,
+30
+],
+"chest": [
+28,
+34
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "hand",
+"hands": [
+[
+45,
+44
+]
+],
+"head": [
+11,
+14,
+42,
+22
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Seen from behind-left; only the right glove shows, lower right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+25,
+47
+]
+},
+"f": {
+"back": [
+31,
+22
+],
+"chest": [
+31,
+32
+],
+"eyes": [
+33,
+15
+],
+"face": "front",
+"features": [
+"no-mouth"
+],
+"grip": "hand",
+"hands": [
+[
+11,
+32
+],
+[
+53,
+32
+]
+],
+"head": [
+14,
+11,
+50,
+15
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Eyes sit on top of the round body; white gloved hands at both sides; spiral belly.",
+"tail": null,
+"tilt": 0,
+"waist": [
+31,
+43
+]
+}
+},
+"poliwrath": {
+"b": {
+"back": [
+24,
+28
+],
+"chest": [
+26,
+32
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "hand",
+"hands": [
+[
+49,
+30
+]
+],
+"head": [
+6,
+12,
+40,
+20
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Seen from behind; one big white fist at right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+24,
+46
+]
+},
+"f": {
+"back": [
+31,
+20
+],
+"chest": [
+30,
+32
+],
+"eyes": [
+31,
+16
+],
+"face": "front",
+"features": [
+"no-mouth"
+],
+"grip": "hand",
+"hands": [
+[
+45,
+27
+],
+[
+12,
+28
+]
+],
+"head": [
+14,
+10,
+53,
+16
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Right fist punches across the spiral belly; left glove raised at side.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+42
+]
+}
+},
+"ponyta": {
+"b": {
+"back": [
+25,
+40
+],
+"chest": [
+44,
+42
+],
+"eyes": [
+51,
+29
+],
+"face": "right",
+"features": [
+"flame",
+"mane"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+43,
+22,
+55,
+29
+],
+"headIsBody": false,
+"mouth": [
+50,
+38
+],
+"notes": "Seen from behind, head turned right; flaming mane along neck.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+26,
+28
+],
+"chest": [
+17,
+38
+],
+"eyes": [
+12,
+28
+],
+"face": "left",
+"features": [
+"flame",
+"mane"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+6,
+22,
+19,
+28
+],
+"headIsBody": false,
+"mouth": [
+10,
+36
+],
+"notes": "Fire mane on head and neck, flame tail top right; quadruped.",
+"tail": [
+42,
+25
+],
+"tilt": 0,
+"waist": [
+34,
+33
+]
+}
+},
+"porygon": {
+"b": {
+"back": [
+30,
+30
+],
+"chest": [
+34,
+34
+],
+"eyes": [
+46,
+22
+],
+"face": "right",
+"features": [
+"beak"
+],
+"grip": "none",
+"hands": [],
+"head": [
+24,
+14,
+44,
+22
+],
+"headIsBody": false,
+"mouth": [
+53,
+24
+],
+"notes": "Back view faces right; blue beak at right; blue tail at left.",
+"tail": [
+16,
+36
+],
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+28,
+28
+],
+"chest": [
+32,
+32
+],
+"eyes": [
+42,
+22
+],
+"face": "right",
+"features": [
+"beak"
+],
+"grip": "none",
+"hands": [],
+"head": [
+22,
+16,
+46,
+22
+],
+"headIsBody": false,
+"mouth": [
+46,
+24
+],
+"notes": "Polygonal; faces right; blue tail spike up at left; blue legs below.",
+"tail": [
+18,
+32
+],
+"tilt": 0,
+"waist": null
+}
+},
+"primeape": {
+"b": {
+"back": [
+27,
+32
+],
+"chest": [
+27,
+38
+],
+"eyes": null,
+"face": "away",
+"features": [
+"mane"
+],
+"grip": "hand",
+"hands": [
+[
+49,
+41
+]
+],
+"head": [
+6,
+14,
+48,
+30
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back of the furry ball; one fist at the right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+27,
+50
+]
+},
+"f": {
+"back": [
+28,
+34
+],
+"chest": [
+28,
+40
+],
+"eyes": [
+28,
+31
+],
+"face": "front",
+"features": [
+"mane"
+],
+"grip": "hand",
+"hands": [
+[
+12,
+12
+],
+[
+46,
+16
+]
+],
+"head": [
+12,
+16,
+44,
+31
+],
+"headIsBody": true,
+"mouth": [
+28,
+40
+],
+"notes": "Both fists raised high, left and right; pig nose; furry ball body.",
+"tail": null,
+"tilt": 0,
+"waist": [
+28,
+45
+]
+}
+},
+"psyduck": {
+"b": {
+"back": [
+29,
+33
+],
+"chest": [
+29,
+35
+],
+"eyes": null,
+"face": "away",
+"features": [
+"crest"
+],
+"grip": "paw",
+"hands": [
+[
+15,
+26
+],
+[
+42,
+25
+]
+],
+"head": [
+9,
+15,
+44,
+21
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Hair tufts on top; hands at the sides of the head.",
+"tail": [
+29,
+52
+],
+"tilt": 0,
+"waist": [
+29,
+45
+]
+},
+"f": {
+"back": [
+27,
+33
+],
+"chest": [
+27,
+37
+],
+"eyes": [
+30,
+21
+],
+"face": "front",
+"features": [
+"beak",
+"crest"
+],
+"grip": "paw",
+"hands": [
+[
+21,
+26
+],
+[
+33,
+27
+]
+],
+"head": [
+13,
+16,
+42,
+21
+],
+"headIsBody": false,
+"mouth": [
+16,
+30
+],
+"notes": "Holds its head with both hands; bill points left; three hair tufts on top.",
+"tail": null,
+"tilt": 0,
+"waist": [
+28,
+42
+]
+}
+},
+"raichu": {
+"b": {
+"back": [
+28,
+42
+],
+"chest": [
+30,
+44
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+32,
+28,
+58,
+40
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view, head to the right; big ears sweep up-left.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+50
+]
+},
+"f": {
+"back": [
+33,
+34
+],
+"chest": [
+34,
+40
+],
+"eyes": [
+31,
+24
+],
+"face": "left",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+25,
+35
+],
+[
+41,
+32
+]
+],
+"head": [
+24,
+17,
+40,
+24
+],
+"headIsBody": false,
+"mouth": [
+26,
+30
+],
+"notes": "Bolt-tipped tail cord curls up the left side.",
+"tail": [
+23,
+49
+],
+"tilt": 0,
+"waist": [
+35,
+47
+]
+}
+},
+"rapidash": {
+"b": {
+"back": [
+25,
+48
+],
+"chest": [
+42,
+45
+],
+"eyes": [
+50,
+30
+],
+"face": "right",
+"features": [
+"horn",
+"flame",
+"mane"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+44,
+24,
+55,
+30
+],
+"headIsBody": false,
+"mouth": [
+60,
+40
+],
+"notes": "Back view, head turned right with horn; big flame mane.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+36,
+26
+],
+"chest": [
+44,
+30
+],
+"eyes": [
+50,
+20
+],
+"face": "right",
+"features": [
+"horn",
+"flame",
+"mane"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+45,
+15,
+54,
+20
+],
+"headIsBody": false,
+"mouth": [
+55,
+26
+],
+"notes": "Horn on forehead, flaming mane, flame tail at left; galloping.",
+"tail": [
+20,
+31
+],
+"tilt": 0,
+"waist": [
+28,
+33
+]
+}
+},
+"raticate": {
+"b": {
+"back": [
+38,
+34
+],
+"chest": [
+32,
+38
+],
+"eyes": null,
+"face": "right",
+"features": [
+"tusks"
+],
+"grip": "paw",
+"hands": [
+[
+54,
+42
+]
+],
+"head": [
+24,
+14,
+51,
+22
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Tail curls up at left.",
+"tail": [
+17,
+44
+],
+"tilt": 0,
+"waist": [
+30,
+44
+]
+},
+"f": {
+"back": [
+26,
+30
+],
+"chest": [
+36,
+40
+],
+"eyes": [
+42,
+23
+],
+"face": "right",
+"features": [
+"tusks"
+],
+"grip": "paw",
+"hands": [
+[
+47,
+44
+],
+[
+18,
+44
+]
+],
+"head": [
+16,
+17,
+46,
+24
+],
+"headIsBody": false,
+"mouth": [
+44,
+29
+],
+"notes": "Big incisors at right; whiskers spread.",
+"tail": null,
+"tilt": 0,
+"waist": [
+34,
+44
+]
+}
+},
+"rattata": {
+"b": {
+"back": [
+32,
+36
+],
+"chest": [
+32,
+38
+],
+"eyes": null,
+"face": "right",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+24,
+16,
+44,
+26
+],
+"headIsBody": false,
+"mouth": [
+49,
+30
+],
+"notes": "Tail curls high at left.",
+"tail": [
+17,
+42
+],
+"tilt": 0,
+"waist": [
+30,
+44
+]
+},
+"f": {
+"back": [
+32,
+30
+],
+"chest": [
+37,
+35
+],
+"eyes": [
+32,
+26
+],
+"face": "front",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+30,
+36
+],
+[
+40,
+36
+]
+],
+"head": [
+24,
+19,
+40,
+26
+],
+"headIsBody": false,
+"mouth": [
+34,
+30
+],
+"notes": "Small; tail curls up on the left.",
+"tail": [
+32,
+44
+],
+"tilt": 0,
+"waist": [
+35,
+42
+]
+}
+},
+"rhydon": {
+"b": {
+"back": [
+28,
+30
+],
+"chest": [
+30,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"horn",
+"spikes",
+"ears"
+],
+"grip": "claw",
+"hands": [
+[
+58,
+44
+]
+],
+"head": [
+24,
+5,
+49,
+20
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view, horn at right of head, arm reaching right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+50
+]
+},
+"f": {
+"back": [
+34,
+26
+],
+"chest": [
+26,
+43
+],
+"eyes": [
+23,
+19
+],
+"face": "left",
+"features": [
+"horn",
+"spikes",
+"ears"
+],
+"grip": "claw",
+"hands": [
+[
+27,
+38
+],
+[
+8,
+41
+]
+],
+"head": [
+14,
+7,
+36,
+19
+],
+"headIsBody": false,
+"mouth": [
+24,
+28
+],
+"notes": "Drill horn points left; near arm at belly, far arm reaches left.",
+"tail": [
+48,
+40
+],
+"tilt": 0,
+"waist": [
+34,
+50
+]
+}
+},
+"rhyhorn": {
+"b": {
+"back": [
+30,
+30
+],
+"chest": [
+35,
+42
+],
+"eyes": [
+57,
+31
+],
+"face": "right",
+"features": [
+"horn",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+44,
+20,
+60,
+31
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view cropped at the bottom; head at the right edge.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+38,
+20
+],
+"chest": [
+34,
+40
+],
+"eyes": [
+19,
+37
+],
+"face": "left",
+"features": [
+"horn",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+5,
+18,
+32,
+37
+],
+"headIsBody": false,
+"mouth": [
+23,
+46
+],
+"notes": "Quadruped, head low at left, jaws open; armour plates on the head.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"sableye": {
+"b": {
+"back": [
+32,
+40
+],
+"chest": [
+32,
+44
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears",
+"spikes"
+],
+"grip": "hand",
+"hands": [
+[
+46,
+46
+],
+[
+14,
+44
+]
+],
+"head": [
+21,
+20,
+43,
+32
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "seen from behind; red and blue gems on the back",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+49
+]
+},
+"f": {
+"back": [
+36,
+31
+],
+"chest": [
+36,
+38
+],
+"eyes": [
+35,
+26
+],
+"face": "front",
+"features": [
+"ears",
+"spikes"
+],
+"grip": "hand",
+"hands": [
+[
+10,
+33
+],
+[
+46,
+39
+]
+],
+"head": [
+22,
+18,
+48,
+27
+],
+"headIsBody": false,
+"mouth": [
+34,
+33
+],
+"notes": "faces you; gem eyes; left arm stretched out to the left",
+"tail": null,
+"tilt": 0,
+"waist": [
+40,
+42
+]
+}
+},
+"sandshrew": {
+"b": {
+"back": [
+30,
+34
+],
+"chest": [
+34,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"shell"
+],
+"grip": "claw",
+"hands": [],
+"head": [
+38,
+22,
+54,
+32
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Mostly the banded back; head at upper right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+44
+]
+},
+"f": {
+"back": [
+28,
+33
+],
+"chest": [
+28,
+40
+],
+"eyes": [
+27,
+27
+],
+"face": "left",
+"features": [
+"spikes"
+],
+"grip": "claw",
+"hands": [
+[
+16,
+32
+],
+[
+34,
+38
+]
+],
+"head": [
+18,
+18,
+34,
+27
+],
+"headIsBody": false,
+"mouth": [
+22,
+31
+],
+"notes": "Sits upright; banded back shell; tail out to the right.",
+"tail": [
+40,
+40
+],
+"tilt": 0,
+"waist": [
+28,
+44
+]
+}
+},
+"sandslash": {
+"b": {
+"back": [
+26,
+34
+],
+"chest": [
+36,
+42
+],
+"eyes": null,
+"face": "away",
+"features": [
+"spikes"
+],
+"grip": "claw",
+"hands": [
+[
+36,
+40
+]
+],
+"head": [
+44,
+26,
+56,
+36
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back covered in spikes; head at right edge.",
+"tail": null,
+"tilt": 0,
+"waist": [
+34,
+48
+]
+},
+"f": {
+"back": [
+30,
+34
+],
+"chest": [
+36,
+40
+],
+"eyes": [
+44,
+33
+],
+"face": "right",
+"features": [
+"spikes"
+],
+"grip": "claw",
+"hands": [
+[
+30,
+40
+],
+[
+40,
+44
+]
+],
+"head": [
+38,
+26,
+50,
+33
+],
+"headIsBody": false,
+"mouth": [
+46,
+36
+],
+"notes": "Crouched, spiny back fills the left; claws at the front.",
+"tail": [
+14,
+44
+],
+"tilt": 0,
+"waist": [
+34,
+46
+]
+}
+},
+"scyther": {
+"b": {
+"back": [
+28,
+30
+],
+"chest": [
+28,
+32
+],
+"eyes": null,
+"face": "away",
+"features": [
+"crest",
+"wings"
+],
+"grip": "claw",
+"hands": [
+[
+49,
+40
+]
+],
+"head": [
+18,
+9,
+36,
+20
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Head turned to the left; right scythe hangs at right, left arm hidden.",
+"tail": null,
+"tilt": 0,
+"waist": [
+28,
+42
+]
+},
+"f": {
+"back": [
+27,
+24
+],
+"chest": [
+29,
+30
+],
+"eyes": [
+27,
+18
+],
+"face": "right",
+"features": [
+"crest",
+"wings"
+],
+"grip": "claw",
+"hands": [
+[
+22,
+29
+],
+[
+47,
+27
+]
+],
+"head": [
+21,
+10,
+34,
+18
+],
+"headIsBody": false,
+"mouth": [
+29,
+21
+],
+"notes": "Scythes for hands; left scythe swept out to the left, wings upper right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+29,
+40
+]
+}
+},
+"seadra": {
+"b": {
+"back": [
+28,
+36
+],
+"chest": [
+30,
+40
+],
+"eyes": null,
+"face": "right",
+"features": [
+"fins",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+34,
+16,
+50,
+26
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Back view; snout points right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+40,
+30
+],
+"chest": [
+34,
+36
+],
+"eyes": [
+30,
+21
+],
+"face": "left",
+"features": [
+"fins",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+22,
+12,
+40,
+21
+],
+"headIsBody": false,
+"mouth": [
+9,
+12
+],
+"notes": "Long snout to the upper left; spiky fins; tail curls below.",
+"tail": [
+35,
+45
+],
+"tilt": 0,
+"waist": null
+}
+},
+"seaking": {
+"b": {
+"back": [
+30,
+30
+],
+"chest": [
+35,
+35
+],
+"eyes": [
+52,
+27
+],
+"face": "right",
+"features": [
+"horn",
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+35,
+18,
+55,
+27
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back view, head at right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+38,
+16
+],
+"chest": [
+25,
+28
+],
+"eyes": [
+28,
+19
+],
+"face": "left",
+"features": [
+"horn",
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+12,
+9,
+38,
+19
+],
+"headIsBody": true,
+"mouth": [
+13,
+19
+],
+"notes": "Fish swimming left; horn on the forehead; spotted white fins.",
+"tail": [
+45,
+35
+],
+"tilt": 0,
+"waist": null
+}
+},
+"seel": {
+"b": {
+"back": [
+27,
+34
+],
+"chest": [
+27,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+18,
+8,
+42,
+17
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seal from behind; flippers spread wide.",
+"tail": [
+49,
+49
+],
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+44,
+30
+],
+"chest": [
+32,
+39
+],
+"eyes": [
+37,
+20
+],
+"face": "left",
+"features": [
+"horn",
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+27,
+5,
+55,
+19
+],
+"headIsBody": false,
+"mouth": [
+34,
+26
+],
+"notes": "Seal; flippers only, no hands.",
+"tail": [
+50,
+33
+],
+"tilt": 0,
+"waist": null
+}
+},
+"shellder": {
+"b": {
+"back": [
+28,
+30
+],
+"chest": [
+28,
+32
+],
+"eyes": null,
+"face": "away",
+"features": [
+"shell",
+"spikes"
+],
+"grip": "none",
+"hands": [],
+"head": [
+14,
+20,
+48,
+30
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Closed shell from behind.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+32,
+22
+],
+"chest": [
+38,
+38
+],
+"eyes": [
+35,
+34
+],
+"face": "front",
+"features": [
+"shell",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+30,
+30,
+45,
+34
+],
+"headIsBody": true,
+"mouth": [
+42,
+37
+],
+"notes": "Bivalve; dark face peeks out at right with tongue out.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"slowbro": {
+"b": {
+"back": [
+36,
+34
+],
+"chest": [
+40,
+36
+],
+"eyes": null,
+"face": "right",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+27,
+10,
+52,
+20
+],
+"headIsBody": false,
+"mouth": [
+58,
+30
+],
+"notes": "Shellder on tail at lower left.",
+"tail": [
+24,
+46
+],
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+18,
+27
+],
+"chest": [
+15,
+34
+],
+"eyes": [
+20,
+16
+],
+"face": "front",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+40,
+24
+],
+[
+6,
+42
+]
+],
+"head": [
+7,
+9,
+27,
+16
+],
+"headIsBody": false,
+"mouth": [
+19,
+24
+],
+"notes": "Shellder bites its tail at right; right arm raised toward it.",
+"tail": [
+37,
+35
+],
+"tilt": 0,
+"waist": [
+16,
+40
+]
+}
+},
+"slowpoke": {
+"b": {
+"back": [
+30,
+34
+],
+"chest": [
+40,
+36
+],
+"eyes": null,
+"face": "right",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+26,
+14,
+55,
+24
+],
+"headIsBody": false,
+"mouth": [
+53,
+27
+],
+"notes": "From behind, snout tip shows at right; tail at lower left.",
+"tail": [
+11,
+44
+],
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+22,
+32
+],
+"chest": [
+30,
+42
+],
+"eyes": [
+44,
+40
+],
+"face": "front",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+25,
+48
+],
+[
+52,
+46
+]
+],
+"head": [
+32,
+32,
+52,
+40
+],
+"headIsBody": false,
+"mouth": [
+39,
+48
+],
+"notes": "Lying on belly, head lower right, tail curls up at left.",
+"tail": [
+17,
+31
+],
+"tilt": 0,
+"waist": null
+}
+},
+"snorlax": {
+"b": {
+"back": [
+34,
+34
+],
+"chest": [
+34,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+22,
+14,
+48,
+26
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind; huge round back.",
+"tail": null,
+"tilt": 0,
+"waist": [
+34,
+46
+]
+},
+"f": {
+"back": [
+40,
+20
+],
+"chest": [
+30,
+28
+],
+"eyes": [
+50,
+16
+],
+"face": "right",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+20,
+12
+]
+],
+"head": [
+44,
+10,
+58,
+16
+],
+"headIsBody": false,
+"mouth": [
+52,
+20
+],
+"notes": "Lying on its back, feet toward the viewer; one paw raised top-left; head at top right.",
+"tail": null,
+"tilt": 45,
+"waist": [
+34,
+36
+]
+}
+},
+"spearow": {
+"b": {
+"back": [
+34,
+30
+],
+"chest": [
+34,
+34
+],
+"eyes": null,
+"face": "away",
+"features": [
+"crest",
+"wings",
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+28,
+14,
+44,
+22
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+28,
+26
+],
+"chest": [
+30,
+34
+],
+"eyes": [
+22,
+19
+],
+"face": "left",
+"features": [
+"crest",
+"wings",
+"beak"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+19,
+15,
+28,
+19
+],
+"headIsBody": false,
+"mouth": [
+19,
+24
+],
+"notes": "Red wing raised at right.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+38
+]
+}
+},
+"squirtle": {
+"b": {
+"back": [
+30,
+36
+],
+"chest": [
+42,
+32
+],
+"eyes": null,
+"face": "away",
+"features": [
+"shell"
+],
+"grip": "paw",
+"hands": [
+[
+50,
+27
+]
+],
+"head": [
+29,
+10,
+46,
+22
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Shell faces viewer; paw raised at right.",
+"tail": [
+17,
+46
+],
+"tilt": 0,
+"waist": [
+40,
+42
+]
+},
+"f": {
+"back": [
+32,
+28
+],
+"chest": [
+36,
+36
+],
+"eyes": [
+37,
+20
+],
+"face": "right",
+"features": [
+"shell"
+],
+"grip": "paw",
+"hands": [
+[
+50,
+26
+],
+[
+26,
+37
+]
+],
+"head": [
+27,
+11,
+45,
+20
+],
+"headIsBody": false,
+"mouth": [
+36,
+25
+],
+"notes": "Right paw raised in a wave; curly tail at left.",
+"tail": [
+20,
+32
+],
+"tilt": 0,
+"waist": [
+36,
+42
+]
+}
+},
+"starmie": {
+"b": {
+"back": [
+32,
+36
+],
+"chest": [
+32,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"spikes",
+"no-eyes",
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+8,
+24,
+56,
+34
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Seen from behind, low; points up to a tall spike on the left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+18
+],
+"chest": [
+30,
+26
+],
+"eyes": null,
+"face": "front",
+"features": [
+"spikes",
+"no-eyes",
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+17,
+14,
+44,
+28
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Star body; red gem core at centre; no eyes or mouth.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"staryu": {
+"b": {
+"back": [
+29,
+28
+],
+"chest": [
+30,
+35
+],
+"eyes": null,
+"face": "away",
+"features": [
+"no-eyes",
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+24,
+20,
+36,
+30
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back of the star.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+27,
+22
+],
+"chest": [
+27,
+35
+],
+"eyes": null,
+"face": "front",
+"features": [
+"no-eyes",
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+20,
+16,
+36,
+30
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Star with a red gem core; no face.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"tangela": {
+"b": {
+"back": [
+32,
+26
+],
+"chest": [
+32,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"no-mouth"
+],
+"grip": "vine",
+"hands": [],
+"head": [
+4,
+14,
+60,
+28
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back view of the vine ball, cropped at the bottom.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+29,
+18
+],
+"chest": [
+29,
+40
+],
+"eyes": [
+29,
+33
+],
+"face": "front",
+"features": [
+"no-mouth"
+],
+"grip": "vine",
+"hands": [],
+"head": [
+6,
+8,
+53,
+33
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Vine ball with red feet; eyes peek out left of centre.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"tauros": {
+"b": {
+"back": [
+26,
+20
+],
+"chest": [
+26,
+20
+],
+"eyes": null,
+"face": "away",
+"features": [
+"horns",
+"mane"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+44,
+14,
+54,
+26
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Big rump at left; head and horn at the right edge.",
+"tail": null,
+"tilt": 0,
+"waist": [
+26,
+32
+]
+},
+"f": {
+"back": [
+28,
+22
+],
+"chest": [
+24,
+40
+],
+"eyes": [
+21,
+30
+],
+"face": "front",
+"features": [
+"horns",
+"mane"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+14,
+18,
+29,
+30
+],
+"headIsBody": false,
+"mouth": [
+21,
+37
+],
+"notes": "Quadruped; three tails rise from the hindquarters at top right.",
+"tail": [
+44,
+12
+],
+"tilt": 0,
+"waist": [
+39,
+35
+]
+}
+},
+"tentacool": {
+"b": {
+"back": [
+31,
+24
+],
+"chest": [
+31,
+30
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "tentacle",
+"hands": [
+[
+21,
+48
+],
+[
+40,
+48
+]
+],
+"head": [
+18,
+12,
+46,
+22
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back of the dome; tentacles at the bottom.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+31,
+16
+],
+"chest": [
+31,
+25
+],
+"eyes": [
+31,
+22
+],
+"face": "front",
+"features": [
+"no-mouth"
+],
+"grip": "tentacle",
+"hands": [
+[
+24,
+48
+],
+[
+34,
+49
+]
+],
+"head": [
+24,
+10,
+40,
+18
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Jellyfish: red crystals on the dome; two tentacles hang below.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"tentacruel": {
+"b": {
+"back": [
+28,
+24
+],
+"chest": [
+28,
+32
+],
+"eyes": null,
+"face": "away",
+"features": [
+"no-mouth"
+],
+"grip": "tentacle",
+"hands": [
+[
+20,
+48
+],
+[
+44,
+48
+]
+],
+"head": [
+4,
+11,
+58,
+28
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Dome seen from behind; short tentacles below.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+27,
+22
+],
+"chest": [
+27,
+36
+],
+"eyes": [
+27,
+31
+],
+"face": "front",
+"features": [
+"no-mouth"
+],
+"grip": "tentacle",
+"hands": [
+[
+1,
+48
+],
+[
+58,
+30
+]
+],
+"head": [
+3,
+8,
+54,
+30
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Jellyfish dome; red orbs and gem are not eyes. Tentacles spread far left and right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"vaporeon": {
+"b": {
+"back": [
+36,
+36
+],
+"chest": [
+36,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"fins"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+28,
+18,
+42,
+28
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind; dorsal fin ridge down the back; tail runs down-left.",
+"tail": [
+30,
+44
+],
+"tilt": 0,
+"waist": [
+36,
+46
+]
+},
+"f": {
+"back": [
+32,
+30
+],
+"chest": [
+24,
+40
+],
+"eyes": [
+22,
+30
+],
+"face": "left",
+"features": [
+"fins",
+"mane"
+],
+"grip": "mouth",
+"hands": [
+[
+24,
+49
+],
+[
+30,
+47
+]
+],
+"head": [
+17,
+26,
+30,
+31
+],
+"headIsBody": false,
+"mouth": [
+19,
+34
+],
+"notes": "Quadruped walking left; head fins and white frill; fish tail rises over the back.",
+"tail": [
+40,
+28
+],
+"tilt": 0,
+"waist": [
+40,
+40
+]
+}
+},
+"venomoth": {
+"b": {
+"back": [
+52,
+45
+],
+"chest": [
+54,
+45
+],
+"eyes": [
+56,
+39
+],
+"face": "right",
+"features": [
+"wings",
+"antennae"
+],
+"grip": "mouth",
+"hands": [
+[
+57,
+52
+]
+],
+"head": [
+52,
+34,
+58,
+40
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Wing covers most of the body; head peeks out at the right edge.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+28,
+35
+],
+"chest": [
+28,
+38
+],
+"eyes": [
+23,
+32
+],
+"face": "left",
+"features": [
+"wings",
+"antennae"
+],
+"grip": "mouth",
+"hands": [
+[
+22,
+38
+]
+],
+"head": [
+19,
+25,
+29,
+31
+],
+"headIsBody": false,
+"mouth": [
+21,
+34
+],
+"notes": "Moth seen from front-left; big wings fill the frame; abdomen hangs below; tiny legs under the head.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"venonat": {
+"b": {
+"back": [
+32,
+32
+],
+"chest": [
+32,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"antennae"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+11,
+17,
+50,
+32
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Fuzzy ball from behind; antennae on top; one eye edge visible at right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+32,
+22
+],
+"chest": [
+32,
+40
+],
+"eyes": [
+31,
+30
+],
+"face": "front",
+"features": [
+"antennae"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+18,
+16,
+49,
+30
+],
+"headIsBody": true,
+"mouth": [
+32,
+37
+],
+"notes": "Fuzzy ball with big compound eyes, antennae on top, small feet.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"venusaur": {
+"b": {
+"back": [
+32,
+28
+],
+"chest": [
+32,
+54
+],
+"eyes": null,
+"face": "away",
+"features": [
+"leaves"
+],
+"grip": "vine",
+"hands": [],
+"head": [
+24,
+44,
+40,
+52
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Flower and leaves hide the head almost entirely.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+32,
+32
+],
+"chest": [
+30,
+56
+],
+"eyes": [
+32,
+44
+],
+"face": "front",
+"features": [
+"leaves"
+],
+"grip": "vine",
+"hands": [
+[
+10,
+54
+],
+[
+47,
+54
+]
+],
+"head": [
+17,
+36,
+46,
+44
+],
+"headIsBody": false,
+"mouth": [
+32,
+52
+],
+"notes": "Huge flower on back covers top half; front feet at bottom corners.",
+"tail": null,
+"tilt": 0,
+"waist": [
+44,
+52
+]
+}
+},
+"victreebel": {
+"b": {
+"back": [
+32,
+32
+],
+"chest": [
+32,
+38
+],
+"eyes": null,
+"face": "away",
+"features": [
+"leaves"
+],
+"grip": "vine",
+"hands": [
+[
+50,
+50
+]
+],
+"head": [
+10,
+12,
+52,
+24
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back view; lid leaf on top.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+32,
+30
+],
+"chest": [
+32,
+38
+],
+"eyes": [
+28,
+20
+],
+"face": "front",
+"features": [
+"leaves"
+],
+"grip": "vine",
+"hands": [
+[
+10,
+24
+],
+[
+52,
+30
+]
+],
+"head": [
+18,
+10,
+48,
+22
+],
+"headIsBody": true,
+"mouth": [
+28,
+25
+],
+"notes": "Pitcher plant with wide open mouth; two big leaves as arms; vine on top.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"vileplume": {
+"b": {
+"back": [
+50,
+50
+],
+"chest": [
+50,
+52
+],
+"eyes": null,
+"face": "away",
+"features": [
+"leaves"
+],
+"grip": "paw",
+"hands": [],
+"head": [
+46,
+46,
+58,
+52
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Flower hides nearly all the body; only a sliver of body shows under it at right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+30,
+38
+],
+"chest": [
+30,
+44
+],
+"eyes": [
+30,
+38
+],
+"face": "front",
+"features": [
+"leaves"
+],
+"grip": "paw",
+"hands": [
+[
+49,
+40
+]
+],
+"head": [
+22,
+35,
+40,
+38
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Huge flower sits on the head and hides the top; body below with one arm out right and stubby feet.",
+"tail": null,
+"tilt": 0,
+"waist": [
+30,
+48
+]
+}
+},
+"voltorb": {
+"b": {
+"back": [
+28,
+30
+],
+"chest": [
+29,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+12,
+16,
+46,
+29
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "A ball; one eye peeks at the right edge.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+33,
+22
+],
+"chest": [
+33,
+34
+],
+"eyes": [
+33,
+32
+],
+"face": "front",
+"features": [
+"no-mouth"
+],
+"grip": "none",
+"hands": [],
+"head": [
+21,
+20,
+45,
+32
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "A ball; red top, white bottom.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"vulpix": {
+"b": {
+"back": [
+37,
+36
+],
+"chest": [
+38,
+39
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+24,
+15,
+40,
+26
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Seen from behind; head top right with curled tuft; tails spread along the bottom left.",
+"tail": [
+30,
+48
+],
+"tilt": 0,
+"waist": [
+39,
+42
+]
+},
+"f": {
+"back": [
+27,
+31
+],
+"chest": [
+21,
+35
+],
+"eyes": [
+20,
+25
+],
+"face": "left",
+"features": [
+"ears"
+],
+"grip": "mouth",
+"hands": [
+[
+18,
+48
+],
+[
+26,
+48
+]
+],
+"head": [
+11,
+16,
+25,
+25
+],
+"headIsBody": false,
+"mouth": [
+12,
+29
+],
+"notes": "Sitting quadruped facing left; six curled tails fill the right half; head tuft curls over the brow.",
+"tail": [
+31,
+33
+],
+"tilt": 0,
+"waist": [
+30,
+37
+]
+}
+},
+"wartortle": {
+"b": {
+"back": [
+29,
+43
+],
+"chest": [
+44,
+40
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears",
+"shell"
+],
+"grip": "paw",
+"hands": [
+[
+54,
+46
+]
+],
+"head": [
+22,
+18,
+46,
+30
+],
+"headIsBody": false,
+"mouth": null,
+"notes": "Fluffy tail at lower left.",
+"tail": [
+12,
+43
+],
+"tilt": 0,
+"waist": [
+40,
+50
+]
+},
+"f": {
+"back": [
+30,
+28
+],
+"chest": [
+26,
+40
+],
+"eyes": [
+18,
+24
+],
+"face": "left",
+"features": [
+"ears",
+"shell"
+],
+"grip": "paw",
+"hands": [
+[
+19,
+37
+],
+[
+37,
+35
+]
+],
+"head": [
+11,
+17,
+27,
+24
+],
+"headIsBody": false,
+"mouth": [
+17,
+28
+],
+"notes": "Fluffy tail curls at upper right.",
+"tail": [
+42,
+30
+],
+"tilt": 0,
+"waist": [
+30,
+46
+]
+}
+},
+"weedle": {
+"b": {
+"back": [
+38,
+40
+],
+"chest": [
+38,
+44
+],
+"eyes": null,
+"face": "right",
+"features": [
+"horn",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+21,
+14,
+44,
+28
+],
+"headIsBody": false,
+"mouth": [
+47,
+29
+],
+"notes": "Big round head fills the top; tail stinger sits apart at bottom left.",
+"tail": [
+17,
+52
+],
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+27,
+30
+],
+"chest": [
+24,
+36
+],
+"eyes": [
+22,
+32
+],
+"face": "left",
+"features": [
+"horn",
+"spikes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+15,
+27,
+29,
+32
+],
+"headIsBody": false,
+"mouth": [
+18,
+37
+],
+"notes": "Caterpillar lying flat; stinger tail curls up at right.",
+"tail": [
+42,
+34
+],
+"tilt": 0,
+"waist": null
+}
+},
+"weepinbell": {
+"b": {
+"back": [
+28,
+28
+],
+"chest": [
+30,
+34
+],
+"eyes": null,
+"face": "away",
+"features": [
+"leaves"
+],
+"grip": "vine",
+"hands": [
+[
+42,
+32
+]
+],
+"head": [
+16,
+18,
+42,
+26
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back view; one leaf arm at right.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+32,
+22
+],
+"chest": [
+32,
+30
+],
+"eyes": [
+26,
+36
+],
+"face": "left",
+"features": [
+"leaves"
+],
+"grip": "vine",
+"hands": [
+[
+12,
+20
+],
+[
+50,
+30
+]
+],
+"head": [
+20,
+15,
+42,
+35
+],
+"headIsBody": true,
+"mouth": [
+22,
+46
+],
+"notes": "Bell-shaped body with a stem on top; two leaf arms.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"weezing": {
+"b": {
+"back": [
+24,
+26
+],
+"chest": [
+30,
+42
+],
+"eyes": null,
+"face": "away",
+"features": [],
+"grip": "none",
+"hands": [],
+"head": [
+9,
+18,
+38,
+28
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Back view: smaller head on top, larger head below, cropped at the bottom edge.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+20,
+12
+],
+"chest": [
+30,
+32
+],
+"eyes": [
+20,
+23
+],
+"face": "front",
+"features": [],
+"grip": "none",
+"hands": [],
+"head": [
+7,
+4,
+34,
+23
+],
+"headIsBody": true,
+"mouth": [
+20,
+28
+],
+"notes": "Two heads: big upper-left head marked; smaller head lower right has eyes ~[43,37], mouth ~[44,42].",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+},
+"wigglytuff": {
+"b": {
+"back": [
+33,
+34
+],
+"chest": [
+33,
+36
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+50,
+45
+],
+[
+14,
+45
+]
+],
+"head": [
+20,
+16,
+48,
+30
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Seen from behind; ears raised at both sides; tuft at top centre.",
+"tail": null,
+"tilt": 0,
+"waist": [
+33,
+46
+]
+},
+"f": {
+"back": [
+28,
+32
+],
+"chest": [
+28,
+40
+],
+"eyes": [
+27,
+26
+],
+"face": "front",
+"features": [
+"ears"
+],
+"grip": "paw",
+"hands": [
+[
+14,
+37
+],
+[
+43,
+37
+]
+],
+"head": [
+17,
+14,
+40,
+26
+],
+"headIsBody": true,
+"mouth": [
+28,
+33
+],
+"notes": "Pear-shaped blob; big ears at both sides; fur tuft on top; white belly.",
+"tail": null,
+"tilt": 0,
+"waist": [
+28,
+46
+]
+}
+},
+"zapdos": {
+"b": {
+"back": [
+26,
+38
+],
+"chest": [
+28,
+40
+],
+"eyes": [
+30,
+25
+],
+"face": "right",
+"features": [
+"beak",
+"wings",
+"spikes",
+"crest"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+24,
+19,
+34,
+25
+],
+"headIsBody": false,
+"mouth": [
+45,
+22
+],
+"notes": "Seen from behind and left, head turned right showing beak; body cut off at bottom.",
+"tail": [
+40,
+45
+],
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+22,
+35
+],
+"chest": [
+20,
+42
+],
+"eyes": [
+14,
+33
+],
+"face": "left",
+"features": [
+"beak",
+"wings",
+"spikes",
+"crest"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+10,
+28,
+20,
+33
+],
+"headIsBody": false,
+"mouth": [
+11,
+37
+],
+"notes": "Wings spread wide; spiky crest above head; legs hang below body.",
+"tail": [
+36,
+44
+],
+"tilt": 0,
+"waist": [
+24,
+47
+]
+}
+},
+"zubat": {
+"b": {
+"back": [
+30,
+30
+],
+"chest": [
+30,
+32
+],
+"eyes": null,
+"face": "away",
+"features": [
+"ears",
+"wings",
+"no-eyes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+22,
+17,
+38,
+24
+],
+"headIsBody": true,
+"mouth": null,
+"notes": "Seen from behind; wings spread low on both sides.",
+"tail": null,
+"tilt": 0,
+"waist": null
+},
+"f": {
+"back": [
+32,
+34
+],
+"chest": [
+30,
+40
+],
+"eyes": null,
+"face": "left",
+"features": [
+"ears",
+"wings",
+"no-eyes"
+],
+"grip": "mouth",
+"hands": [],
+"head": [
+18,
+31,
+36,
+38
+],
+"headIsBody": true,
+"mouth": [
+19,
+45
+],
+"notes": "Flying bat, no eyes, open mouth lower left; wings spread up and left.",
+"tail": null,
+"tilt": 0,
+"waist": null
+}
+}
+}

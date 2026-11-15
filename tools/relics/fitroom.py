@@ -38,10 +38,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import cut  # noqa: E402
+import fit2  # noqa: E402
+import wear  # noqa: E402
 from PIL import Image  # noqa: E402
 
 OUT = os.path.join(ROOT, "build/fitroom")
 ANATOMY = os.path.join(HERE, "anatomy.json")
+GEOMETRY = os.path.join(HERE, "geometry.json")  # the careful marks (Gen 1 so far), tools/relics/fit2.py
+PROFILES = os.path.join(HERE, "profiles.json")  # what each Pokémon is and how it holds things
 
 # How each part is worn, read off what it is (its 3D shape and use) and the owner's fits on Sableye and Poliwhirl
 # (2026-11-10). at: the body points to try in turn (head, crown, eyes, mouth, hand, back, waist, tail, and the
@@ -207,11 +211,21 @@ def build(shapes_csv):
             mons.append({"k": folder, "n": title(name), "d": n, "s": shape.get(n, 0), "f": png(fr, p), "b": png(br, p),
                          "a": {"f": fpts, "b": bpts}, "x": {"f": fbox, "b": bbox}})
     anat = json.load(open(ANATOMY)) if os.path.exists(ANATOMY) else {}
+    geometry = json.load(open(GEOMETRY)) if os.path.exists(GEOMETRY) else {}
+    profiles = json.load(open(PROFILES)) if os.path.exists(PROFILES) else {}
     for m in mons:
         a = anat.get(m["k"], {})
         rows = {v: anatomy_row(a.get(v)) for v in ("f", "b")}
         if rows["f"] and rows["b"]:
             m["an"] = rows
+        g = geometry.get(m["k"])
+        if g and g.get("f") and g.get("b"):  # Claude's fit v2: measured geometry, the page's claudeFit2 reads it
+            front, back, _ = cut.donor_files(m["k"])
+            meas = {"f": fit2.measures(cut.frame(front), g["f"]), "b": fit2.measures(cut.frame(back), g["b"])}
+            if meas["f"] and meas["b"]:
+                m["g"] = meas
+        if m["k"] in profiles:
+            m["pf"] = profiles[m["k"]]
     base = {m["k"]: m for m in mons}
     for m in mons:  # a regional form (rattata/alola) takes its species' Pokédex number and body shape
         b = base.get(m["k"].split("/")[0]) if "/" in m["k"] else None
@@ -226,6 +240,7 @@ def build(shapes_csv):
                       "f": png(sheet[:cut.CELL], pal), "b": png(sheet[cut.CELL:], pal), "i": png(icon, pal),
                       "bm": spec["back"] == cut.MIRROR, "pal": [list(c) for c in pal[:16]], "dk": spec["donor"],
                       "w": {k: (list(v) if isinstance(v, tuple) else v) for k, v in WEAR.get(key, {}).items()},
+                      "w2": wear.WEAR.get(key),
                       "px": {v: "".join("%x" % i for r in rows for i in r)
                              for v, rows in (("f", sheet[:cut.CELL]), ("b", sheet[cut.CELL:]))}})
     return {"mons": mons, "parts": parts}
@@ -247,7 +262,7 @@ def main():
     with open(out, "w") as f:
         f.write(page)
     d = json.loads(data)
-    print(f"{out}: {len(d['mons'])} Pokémon, {len(d['parts'])} parts, {len(page) / 1e6:.2f} MB")
+    print(f"{out}: {len(d['mons'])} Pokémon ({sum(1 for m in d['mons'] if m.get('g'))} with measured geometry), {len(d['parts'])} parts, {len(page) / 1e6:.2f} MB")
 
 
 if __name__ == "__main__":
