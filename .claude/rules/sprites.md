@@ -40,5 +40,7 @@ enemy shadows and female forms.
 
 ## Art
 
-No AI-generated art. New art gets a `docs/pokerom/PROVENANCE.md` row (source, author, terms) and
-its bytes in the commit message (CLAUDE.md §4).
+AI-made art may fill gaps (the owner, 2026-11-10; confirmed 2026-12-04): it should look like the
+original sprites, by the skill `gba-sprite-style`'s measures. New art gets a `docs/pokerom/PROVENANCE.md`
+row (source, author, terms; an AI-made piece says so), a line in the README's AI disclosure if it is
+AI-made, and its bytes in the commit message (CLAUDE.md §4).

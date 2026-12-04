@@ -87,7 +87,10 @@ the relearner shipped switched off) → `hnsplus/master` (`git log hnsplus/maste
 
 ## 5. Content and commits
 
-- No AI-generated art, music or story text in the game. Code may be AI-assisted; the README discloses it.
+- AI-made art may fill gaps in the art (the owner, 2026-11-10; confirmed 2026-12-04). Each piece gets a
+  `docs/pokerom/PROVENANCE.md` row saying it is AI-made and a line in the README's AI disclosure. No
+  AI-generated music or story text in the game: the owner has said nothing on those. Code may be
+  AI-assisted; the README discloses it.
 - Every asset not made here gets a line in `docs/pokerom/PROVENANCE.md` (source, author, terms).
   Never use leaked Game Freak material.
 - Commits: English, say what was broken or added, why, and how it was verified. Commit with
