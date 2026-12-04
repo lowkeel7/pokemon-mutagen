@@ -25,13 +25,7 @@ ow-shiny-same SPECIES_MINIOR_GREEN Meteor Minior looks the same when shiny in th
 ow-shiny-same SPECIES_MINIOR_BLUE Meteor Minior looks the same when shiny in the official games
 ow-shiny-same SPECIES_MINIOR_INDIGO Meteor Minior looks the same when shiny in the official games
 ow-shiny-same SPECIES_MINIOR_VIOLET Meteor Minior looks the same when shiny in the official games
-ow-shiny-same SPECIES_XERNEAS art needed: upstream has no shiny follower palette either (no AI art)
-ow-shiny-same SPECIES_XERNEAS_ACTIVE art needed: upstream has no shiny follower palette either (no AI art)
-ow-shiny-same SPECIES_MEOWTH_GALAR art needed: upstream has no shiny follower palette either (no AI art)
-ow-shiny-same SPECIES_OGERPON art needed: upstream has no shiny follower palette either (no AI art)
-ow-shiny-same SPECIES_OGERPON_WELLSPRING art needed: upstream has no shiny follower palette either (no AI art)
-ow-shiny-same SPECIES_OGERPON_HEARTHFLAME art needed: upstream has no shiny follower palette either (no AI art)
-ow-shiny-same SPECIES_OGERPON_CORNERSTONE art needed: upstream has no shiny follower palette either (no AI art)
+ow-shiny-same SPECIES_OGERPON_HEARTHFLAME its battle shiny changes only a small orange curl and a few yellow pixels by the face, which the follower doesn't draw (its yellows are the mask's)
 
 ow-missing SPECIES_DARMANITAN_ZEN battle-only form: back to its usual form before it can follow
 ow-missing SPECIES_DARMANITAN_GALAR_ZEN battle-only form: back to its usual form before it can follow
