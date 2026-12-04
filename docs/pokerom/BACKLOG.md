@@ -126,7 +126,7 @@ P4 deep redesigns + content. Nothing deep lands before P2 (it multiplies merge c
 | DP-14 | Story: main lines across 3 time periods, Bill's lab time travel | C | maps reused with era palettes | design |
 | DP-15 | Side quests per town, rewards | C | HnS+ quest book; HnS quest flags | design |
 | DP-16 | Multiple routes to places / key items (no bottlenecks) | C | map + script design | design |
-| DP-17 | Puzzles | C | scripts | design |
+| DP-17 | Puzzles. A first idea: a magic-square tablet in a ruin, Dürer's square from his 1514 engraving *Melencolia I* (every row, column and diagonal makes 34; the year sits in its bottom row) with a few cells left blank. Picking the right numbers gives a reward, never a gate (pillar 2). Optional and small | C | scripts: probably map scripts alone, a choice menu per blank (not tried); the engraving is public domain (The Met, 43.106.1) | design |
 | DP-18 | Key areas: radio stations, power grid, Rocket black market | C | maps + scripts | design |
 | DP-19 | Sell Pokémon (black market), market pricing | M | shop changes | design |
 | DP-20 | Hoenn + Johto + Kanto + islands in one ROM | C | Emerald maps in-repo; needs space plan | design ❓ space |
