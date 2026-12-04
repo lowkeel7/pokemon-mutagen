@@ -21243,8 +21243,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_XerneasActive[] = INCBIN_COMP("graphics/pokemon/xerneas/active/overworld.4bpp");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-    //const u16 gOverworldPalette_XerneasActive[] = INCBIN_U16("graphics/pokemon/xerneas/active/overworld_normal.gbapal");
-    //const u16 gShinyOverworldPalette_XerneasActive[] = INCBIN_U16("graphics/pokemon/xerneas/active/overworld_shiny.gbapal");
+    // Pokerom: Active Mode has its own follower palettes again, so its shiny keeps the rainbow antlers
+    // while Neutral Mode's go deep blue (the two normal palettes match on every colour the art uses).
+    const u16 gOverworldPalette_XerneasActive[] = INCBIN_U16("graphics/pokemon/xerneas/active/overworld_normal.gbapal");
+    const u16 gShinyOverworldPalette_XerneasActive[] = INCBIN_U16("graphics/pokemon/xerneas/active/overworld_shiny.gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_XERNEAS
