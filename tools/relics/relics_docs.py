@@ -64,6 +64,8 @@ def write(parts, build, cut):
         donor = spec["donor"].replace("_", " ").title()
         source = spec.get("recolour", (None,))[0]
         taken = f"cut from {donor}'s own sprites" if not source else f"the Cubone skull in {source.title()}'s colours"
+        if cut.drawn_views(part):
+            taken = f"redrawn after {donor}'s own sprite, in its colours (AI-made)"
         worn = spec.get("effect") or spec["ability"]
         if spec.get("poached"):
             worn += " (poached: no wild drop; the black market's, later)"
@@ -81,7 +83,8 @@ def write(parts, build, cut):
         f.write(f"""# Relics: the species parts
 
 > **Work in progress.** The parts' sprites are a first pass, cut from the donors' own art by a script,
-> and they will be redone. What each part does in battle is built and tested.
+> and they are being redone to look like the donors' own sprites ({sum(1 for p in parts if cut.drawn_views(p))}
+> of {len(parts)} so far). What each part does in battle is built and tested.
 
 With **MUTAGEN → RELICS** on, a species part used from the bag on a party Pokémon is *worn*: it shows
 on the Pokémon's battle sprite, front and back, and in its summary, and the Pokémon has what the part
@@ -91,9 +94,11 @@ moves); or a stat raised by a fifth while a wearer of the part's type has it on 
 both defenses by a tenth, for any wearer); or one thing of its own (the misc parts: more HP from
 draining moves, surer sleep moves, HP back in the sun, a hit lived through once a battle). Using another part asks to swap; the party menu's ITEM → TAKE OFF (or using the same part
 again) takes it off, and the part goes back to the bag. Nothing is written to the Pokémon but the
-part's index, so taking a part off gives it back exactly as it was. Every part is the donor
-species' own pixels, cut by `tools/relics/cut.py` (nothing is drawn); the ROM colours it with the
-donor's palette.
+part's index, so taking a part off gives it back exactly as it was. Every part starts as the donor
+species' own pixels, cut by `tools/relics/cut.py`; where a cut falls short (too big for the part's
+32-pixel cell, or cut away from the body without an outline), it is redrawn after the donor's sprite
+in the donor's own colours, AI-made and marked so below. The ROM colours each part with the donor's
+palette.
 
 Where they come from: a wild Pokémon of the donor species drops its part one time in four when it
 faints (RELICS on). **CHEAT SHELF → ALL** sells every part in every Poké Mart, and the sandbox build

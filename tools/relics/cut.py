@@ -1,12 +1,24 @@
 #!/usr/bin/env python3
-"""The species parts' art (BACKLOG SG-09), cut from the donors' own sprites; the cuts are never drawn
-over. Where the game has no pixels for a part (often its back), drawn art may fill the gap: the owner
-allows AI-made art (2026-11-10), each piece marked AI-made in docs/pokerom/PROVENANCE.md.
+"""The species parts' art (BACKLOG SG-09), cut from the donors' own sprites, and drawn over where a cut
+falls short. The owner allows AI-made art (2026-11-10: to fill the gaps) and drawing over the cuts
+(2026-11-15: "i want it to look like the original - but obv will be mostly ai edited or altered").
 
     tools/relics/cut.py                 # writes graphics/relics/<part>.png and graphics/items/icons/<part>.png
     tools/relics/cut.py --palettes OUT  # the donors' 16 colours with their indices, to write the keep lists
     tools/relics/cut.py --preview OUT   # every part's two cells at 4x, and each on a sample wearer
     tools/relics/cut.py --docs          # docs/pokerom/relics.md and its icons
+    tools/relics/cut.py --start PART    # the part's cut views into tools/relics/drawn/, to draw over
+
+Drawn art lives in tools/relics/drawn/, apart from what this script writes, so a rerun keeps it: a
+view there takes the place of the cut view of the same name. <part>.front.png and <part>.back.png
+are what the 32x32 cells show (trimmed and placed like a cut; a part whose back is the mirror of its
+front mirrors a drawn front too), <part>.icon.png is the 24x24 bag icon (without it, the front is
+shrunk to fit by whole pixels, which spoils anything much bigger than the icon). Each is an indexed
+PNG in the part's own palette, the one the ROM colours it with (the donor's, or the recolour
+species'), by index, and the script refuses one whose colours differ. The bar is the donor's own
+GBA look: its 16 colours only, a dark outline that closes where the cut left the body, no stray body
+pixels, the donor's shading and light, whole pixels with no smoothing. Every drawn file is AI-made
+unless docs/pokerom/PROVENANCE.md says otherwise, and has a row there.
 
 Each part is a box of the donor's first front frame (anim_front_gba.png, or anim_front.png where
 only DS art exists) and one of its back sprite, keeping only the palette indices named for it, so
@@ -29,6 +41,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 GRAPHICS = os.path.join(ROOT, "graphics/pokemon")
 OUT_RELICS = os.path.join(ROOT, "graphics/relics")
 OUT_ICONS = os.path.join(ROOT, "graphics/items/icons")
+DRAWN = os.path.join(ROOT, "tools/relics/drawn")
+VIEWS = ("front", "back", "icon")
 CELL = 32
 ICON = 24
 MIRROR = "mirror"  # the back view is the front cut flipped: a part the camera sees the same from behind
@@ -289,6 +303,37 @@ def write_indexed(path, cell, pal):
     im.save(path, optimize=True)
 
 
+def drawn_path(part, view):
+    return os.path.join(DRAWN, f"{part}.{view}.png")
+
+
+def read_drawn(part, pal):
+    """The part's drawn views, {view: rows}, each checked against the part's palette (index by index)."""
+    out = {}
+    for view in VIEWS:
+        path = drawn_path(part, view)
+        if not os.path.exists(path):
+            continue
+        im = Image.open(path)
+        if im.mode != "P":
+            sys.exit(f"{path}: not an indexed PNG; map the editor's export back onto the part's palette, "
+                     "by index, first (see tools/relics/drawn/README.md)")
+        flat = im.getpalette() or []
+        colours = [tuple(flat[i:i + 3]) for i in range(0, 48, 3)]
+        w, h = im.size
+        px = im.load()
+        rows = [[px[x, y] for x in range(w)] for y in range(h)]
+        used = {v for r in rows for v in r if v}
+        wrong = sorted(i for i in used if i >= len(pal) or i >= len(colours) or colours[i] != tuple(pal[i]))
+        if wrong:
+            sys.exit(f"{path}: indices {wrong} are not the part's palette colours ({part}: indices 1-15 of its palette)")
+        limit = ICON if view == "icon" else CELL
+        if w > limit or h > limit:
+            sys.exit(f"{path}: {w}x{h} is bigger than the {limit}x{limit} cell")
+        out[view] = trim(rows)
+    return out
+
+
 def build(part, spec):
     front_path, back_path, pal_path = donor_files(spec["donor"])
     pal = read_pal(pal_path)
@@ -305,10 +350,24 @@ def build(part, spec):
         front = [[m[v] for v in r] for r in front]
         back = [[m[v] for v in r] for r in back]
         pal = other_pal
+    if not spec.get("_cut_only"):
+        drawn = read_drawn(part, pal)
+        if "front" in drawn:
+            front = drawn["front"]
+            if spec["back"] == MIRROR:
+                back = mirror(front)
+        back = drawn.get("back", back)
+        icon_src = drawn.get("icon", front)
+    else:
+        icon_src = front
     bottom = spec["anchor"] == "HEAD"
     sheet = place(front, CELL, CELL, bottom) + place(back, CELL, CELL, bottom)
-    icon = place(front, ICON, ICON, bottom=False)
+    icon = place(icon_src, ICON, ICON, bottom=False)
     return sheet, icon, pal, (len(front[0]), len(front)), (len(back[0]), len(back))
+
+
+def drawn_views(part):
+    return [v for v in VIEWS if os.path.exists(drawn_path(part, v))]
 
 
 def write_all():
@@ -317,7 +376,28 @@ def write_all():
         sheet, icon, pal, fsize, bsize = build(part, spec)
         write_indexed(os.path.join(OUT_RELICS, part + ".png"), sheet, pal)
         write_indexed(os.path.join(OUT_ICONS, part + ".png"), icon, pal)
-        print(f"{part:18s} front {fsize[0]}x{fsize[1]}  back {bsize[0]}x{bsize[1]}  anchor {spec['anchor']}")
+        drawn = drawn_views(part)
+        print(f"{part:18s} front {fsize[0]}x{fsize[1]}  back {bsize[0]}x{bsize[1]}  anchor {spec['anchor']}"
+              + (f"  drawn: {', '.join(drawn)}" if drawn else ""))
+
+
+def start(part):
+    """The part's views as cut, untouched by any drawing, into tools/relics/drawn/ to draw over; a view
+    already drawn is left alone. The back is written only when it is a cut of its own (a mirrored back
+    follows the drawn front)."""
+    spec = dict(PARTS[part], _cut_only=True)
+    sheet, icon, pal, _, _ = build(part, spec)
+    os.makedirs(DRAWN, exist_ok=True)
+    views = {"front": trim(sheet[:CELL]), "icon": trim(icon)}
+    if spec["back"] != MIRROR:
+        views["back"] = trim(sheet[CELL:])
+    for view, rows in views.items():
+        path = drawn_path(part, view)
+        if os.path.exists(path):
+            print(f"{path}: kept, already drawn")
+            continue
+        write_indexed(path, rows, pal)
+        print(f"{path}: the cut, {len(rows[0])}x{len(rows)}, to draw over")
 
 
 def palettes_sheet(out):
@@ -413,8 +493,13 @@ def main():
     ap.add_argument("--wearer", default="treecko", help="the sample wearer for --preview")
     ap.add_argument("--only", nargs="*", help="preview these parts only")
     ap.add_argument("--docs", action="store_true", help="write docs/pokerom/relics.md")
+    ap.add_argument("--start", metavar="PART", help="copy the part's cut views into tools/relics/drawn/ to draw over")
     args = ap.parse_args()
-    if args.palettes:
+    if args.start:
+        if args.start not in PARTS:
+            sys.exit(f"no part {args.start!r}; the parts are the keys of PARTS")
+        start(args.start)
+    elif args.palettes:
         palettes_sheet(args.palettes)
     elif args.preview:
         preview(args.preview, args.wearer, args.only)

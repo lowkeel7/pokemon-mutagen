@@ -1,7 +1,8 @@
 # Relics: the species parts
 
 > **Work in progress.** The parts' sprites are a first pass, cut from the donors' own art by a script,
-> and they will be redone. What each part does in battle is built and tested.
+> and they are being redone to look like the donors' own sprites (1
+> of 52 so far). What each part does in battle is built and tested.
 
 With **MUTAGEN → RELICS** on, a species part used from the bag on a party Pokémon is *worn*: it shows
 on the Pokémon's battle sprite, front and back, and in its summary, and the Pokémon has what the part
@@ -11,9 +12,11 @@ moves); or a stat raised by a fifth while a wearer of the part's type has it on 
 both defenses by a tenth, for any wearer); or one thing of its own (the misc parts: more HP from
 draining moves, surer sleep moves, HP back in the sun, a hit lived through once a battle). Using another part asks to swap; the party menu's ITEM → TAKE OFF (or using the same part
 again) takes it off, and the part goes back to the bag. Nothing is written to the Pokémon but the
-part's index, so taking a part off gives it back exactly as it was. Every part is the donor
-species' own pixels, cut by `tools/relics/cut.py` (nothing is drawn); the ROM colours it with the
-donor's palette.
+part's index, so taking a part off gives it back exactly as it was. Every part starts as the donor
+species' own pixels, cut by `tools/relics/cut.py`; where a cut falls short (too big for the part's
+32-pixel cell, or cut away from the body without an outline), it is redrawn after the donor's sprite
+in the donor's own colours, AI-made and marked so below. The ROM colours each part with the donor's
+palette.
 
 Where they come from: a wild Pokémon of the donor species drops its part one time in four when it
 faints (RELICS on). **CHEAT SHELF → ALL** sells every part in every Poké Mart, and the sandbox build
@@ -67,7 +70,7 @@ Pokémon that faces you, so only what rises above or beside it shows. These are 
 <tr><td><img src="relics/mamoswine_tusk-icon.png" alt="" width="48" height="48"></td><td><b>MAMOSWINE TUSK</b><span class="sub">cut from Mamoswine's own sprites</span><span class="sub">lends Ice; sits over the face</span></td><td>stab moves ×1.2 (poached: no wild drop; the black market's, later)</td><td class="worn"><img src="relics/mamoswine_tusk-worn-front.png" alt="MAMOSWINE TUSK on Chikorita, facing you" width="128" height="128"><img src="relics/mamoswine_tusk-worn-back.png" alt="MAMOSWINE TUSK on Chikorita, from behind" width="128" height="128"><span class="sub">on Chikorita</span></td></tr>
 <tr><td><img src="relics/octillery_cannon-icon.png" alt="" width="48" height="48"></td><td><b>OCTILLERY CANNON</b><span class="sub">cut from Octillery's own sprites</span><span class="sub">lends Water; sits over the face</span></td><td>ballistic moves ×1.2</td><td class="worn"><img src="relics/octillery_cannon-worn-front.png" alt="OCTILLERY CANNON on Cyndaquil, facing you" width="128" height="128"><img src="relics/octillery_cannon-worn-back.png" alt="OCTILLERY CANNON on Cyndaquil, from behind" width="128" height="128"><span class="sub">on Cyndaquil</span></td></tr>
 <tr><td><img src="relics/haxorus_blade-icon.png" alt="" width="48" height="48"></td><td><b>HAXORUS BLADE</b><span class="sub">cut from Haxorus's own sprites</span><span class="sub">lends Dragon; sits over the face</span></td><td>slash moves ×1.2</td><td class="worn"><img src="relics/haxorus_blade-worn-front.png" alt="HAXORUS BLADE on Totodile, facing you" width="128" height="128"><img src="relics/haxorus_blade-worn-back.png" alt="HAXORUS BLADE on Totodile, from behind" width="128" height="128"><span class="sub">on Totodile</span></td></tr>
-<tr><td><img src="relics/tinkaton_hammer-icon.png" alt="" width="48" height="48"></td><td><b>TINKATON HAMMER</b><span class="sub">cut from Tinkaton's own sprites</span><span class="sub">lends Fairy; sits on the back (behind the Pokémon when it faces you)</span></td><td>blunt moves ×1.2</td><td class="worn"><img src="relics/tinkaton_hammer-worn-front.png" alt="TINKATON HAMMER on Chikorita, facing you" width="128" height="128"><img src="relics/tinkaton_hammer-worn-back.png" alt="TINKATON HAMMER on Chikorita, from behind" width="128" height="128"><span class="sub">on Chikorita</span></td></tr>
+<tr><td><img src="relics/tinkaton_hammer-icon.png" alt="" width="48" height="48"></td><td><b>TINKATON HAMMER</b><span class="sub">redrawn after Tinkaton's own sprite, in its colours (AI-made)</span><span class="sub">lends Fairy; sits on the back (behind the Pokémon when it faces you)</span></td><td>blunt moves ×1.2</td><td class="worn"><img src="relics/tinkaton_hammer-worn-front.png" alt="TINKATON HAMMER on Chikorita, facing you" width="128" height="128"><img src="relics/tinkaton_hammer-worn-back.png" alt="TINKATON HAMMER on Chikorita, from behind" width="128" height="128"><span class="sub">on Chikorita</span></td></tr>
 <tr><td><img src="relics/boxing_gloves-icon.png" alt="" width="48" height="48"></td><td><b>BOXING GLOVES</b><span class="sub">cut from Hitmonchan's own sprites</span><span class="sub">lends Fighting; sits around the body</span></td><td>punch moves ×1.1</td><td class="worn"><img src="relics/boxing_gloves-worn-front.png" alt="BOXING GLOVES on Cyndaquil, facing you" width="128" height="128"><img src="relics/boxing_gloves-worn-back.png" alt="BOXING GLOVES on Cyndaquil, from behind" width="128" height="128"><span class="sub">on Cyndaquil</span></td></tr>
 <tr><td><img src="relics/sceptile_tail-icon.png" alt="" width="48" height="48"></td><td><b>SCEPTILE TAIL</b><span class="sub">cut from Sceptile's own sprites</span><span class="sub">lends Grass; sits on the back (behind the Pokémon when it faces you)</span></td><td>Speed ×1.2 for a Grass-type wearer</td><td class="worn"><img src="relics/sceptile_tail-worn-front.png" alt="SCEPTILE TAIL on Totodile, facing you" width="128" height="128"><img src="relics/sceptile_tail-worn-back.png" alt="SCEPTILE TAIL on Totodile, from behind" width="128" height="128"><span class="sub">on Totodile</span></td></tr>
 <tr><td><img src="relics/bulbasaur_bulb-icon.png" alt="" width="48" height="48"></td><td><b>BULBASAUR BULB</b><span class="sub">cut from Bulbasaur's own sprites</span><span class="sub">lends Grass; sits on the back (behind the Pokémon when it faces you)</span></td><td>Sp. Def ×1.2 for a Grass-type wearer</td><td class="worn"><img src="relics/bulbasaur_bulb-worn-front.png" alt="BULBASAUR BULB on Chikorita, facing you" width="128" height="128"><img src="relics/bulbasaur_bulb-worn-back.png" alt="BULBASAUR BULB on Chikorita, from behind" width="128" height="128"><span class="sub">on Chikorita</span></td></tr>
