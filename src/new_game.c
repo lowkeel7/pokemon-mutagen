@@ -176,6 +176,18 @@ void SetDefaultChallengeSettings(void)
     // tab), and OPTION → BATTLE OPTIONS changes TYPE ICONS.
     gSaveblock3.challengeSettings.typeIcons               = 3; // ALL
     gSaveblock3.challengeSettings.tx_Features_SpriteStyle = 1; // DS
+    // The MUTAGEN tab as GAMEMODE → MUTAGEN sets it (ApplyMutagenPresets in challenge_menu.c). The
+    // new-game menu loads its rows from here, so each can still be turned off there.
+    gSaveblock3.mutagenSettings.pokerusOdds  = 2; // COMMON
+    gSaveblock3.mutagenSettings.trainerAi    = 1; // SMART
+    gSaveblock3.mutagenSettings.shinyTokens  = 1; // ON
+    gSaveblock3.mutagenSettings.starterPick  = 1; // ANY
+    gSaveblock3.mutagenSettings.shinyStarter = 1; // ASK
+    gSaveblock3.mutagenSettings.mutagen      = 1; // ON
+    gSaveblock3.mutagenSettings.newGamePlus  = 1; // KEEP LV
+    gSaveblock3.mutagenSettings.discovery    = 1; // ON
+    gSaveblock3.mutagenSettings.thirdType    = 1; // ON
+    gSaveblock3.mutagenSettings.relics       = 1; // ON
 #endif
 }
 

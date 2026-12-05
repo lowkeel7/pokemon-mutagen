@@ -42,6 +42,9 @@ Heart & Soul's own history see its documentation, and for the engine see `CHANGE
   "CHERRYGROVE CIT!" on a phone; names wider than the banner's clear area use the narrower face.
 - Alolan Dugtrio's Pokédex entry: "heir" → "their" (an unmerged Heart & Soul pull request).
 - Sandbox builds: the Pokémon stocked into the PC are now also seen and caught in the Pokédex.
+- Sandbox builds: a new game starts with every MUTAGEN row on, as GAMEMODE → MUTAGEN sets them.
+  RELICS and THIRD TYPE started off, so the species parts in the bag did nothing until both were
+  turned on.
 - Evolving into a species with a slower growth curve (Donphan into Great Tusk) no longer drops the
   level: the experience is re-mapped the way the randomizer's evolutions already were.
 
