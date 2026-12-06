@@ -25,6 +25,6 @@ BACKLOG row → exists? → design gate → branch → toggle → code → build
 ## Rules
 - One feature per branch. Several small QW rows may share a branch only if they share a toggle tab.
 - A feature that needs art waits for the space plan (BACKLOG "Space and save budgets").
-- AI-made art may fill gaps, marked as CLAUDE.md §5 says; no AI-generated music or story text. A placeholder is a solid-colour box.
+- AI-made art may fill gaps, and story text is drafted by the AI and edited by the owner, each marked as CLAUDE.md §5 says; no AI-generated music. A placeholder is a solid-colour box.
 - If the build or a test fails for a reason outside the feature, check `pokerom/dev` itself first.
   HnS+ reported `make check` and `test/save.c` broken upstream; confirm and record that on the baseline.
