@@ -397,7 +397,7 @@ def cover_a(size):
     wordmark_block(image, x, top, s, tagline=tagline)
     small = font("Silkscreen-Regular", 16)
     cx = x
-    for label in ("GBA · FLASH CART · mGBA", "PATCH, NEVER A ROM", "V0.1.0"):
+    for label in ("GBA · FLASH CART · mGBA", "PATCH, NEVER A ROM", "V0.2.0"):
         cx += chip(image, (cx, top + block_h + s), label, small) + 12
 
     label = font("Silkscreen-Regular", 16)
@@ -470,7 +470,7 @@ def cover_c(size):
     line = "A mutant strain of Pokérus. A second line of evolution."
     text(image, (w // 2 - text_width(line, tag) // 2, y0 + box_h + s * 2), line, tag, C["strain-soft"])
     small = font("Silkscreen-Regular", 16)
-    labels = ("GBA · FLASH CART · mGBA", "PATCH, NEVER A ROM", "V0.1.0")
+    labels = ("GBA · FLASH CART · mGBA", "PATCH, NEVER A ROM", "V0.2.0")
     total = sum(text_width(l, small) + 28 for l in labels) + 12 * (len(labels) - 1)
     cx = w // 2 - total // 2
     for l in labels:

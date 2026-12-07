@@ -4,7 +4,9 @@ Pokémon Mutagen is a fork of Pokémon Heart & Soul 2.0.6. Changes are listed ag
 Heart & Soul's own history see its documentation, and for the engine see `CHANGELOG.md`
 (pokeemerald-expansion).
 
-## Unreleased
+## 0.2.0
+
+Second release. Adds the Mutagen's full feature set — Relics, the Mutagen strain and its twin evolutions, New Game+, the CHEAT SHELF and the Mutagen tab, any-starter, shiny tokens, POKÉRUS odds and TRAINER AI — every new system behind its own in-game toggle — plus the fixes and the title moved to 0.2.0.
 
 ### Brand and documentation (no change to the ROM)
 - The species parts' page shows every part worn by a Pokémon (a Johto starter), facing you and from
